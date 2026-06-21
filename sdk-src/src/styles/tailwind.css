@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --color-theme-bg: var(--fv-theme-background, #fff);
+  --color-theme-fg: var(--fv-theme-foreground, #0f172a);
+  --color-theme-primary: var(--fv-theme-primary, #007145);
+  --color-theme-primary-fg: var(--fv-theme-primary-foreground, #fff);
+  --color-theme-muted: var(--fv-theme-muted, #f8f9fb);
+  --color-theme-muted-fg: var(--fv-theme-muted-foreground, #64748b);
+  --color-theme-border: var(--fv-theme-border, #e2e6ec);
+  --color-theme-input: var(--fv-theme-input, #ddd);
+  --color-theme-destructive: var(--fv-theme-destructive, #ef4444);
+  --color-theme-accent: var(--fv-theme-accent, #0f172a);
+  --color-theme-accent-fg: var(--fv-theme-accent-foreground, #fff);
+  --color-theme-card: var(--fv-theme-card, #fff);
+  --color-theme-card-fg: var(--fv-theme-card-foreground, #0f172a);
+  --color-theme-ring: var(--fv-theme-ring, #999);
+
+  --color-skeleton: #f0f1f3;
+  --color-skeleton-shimmer: #e4e5e7;
+
+  --radius-theme: var(--fv-theme-radius, 8px);
+
+  --font-theme: var(--fv-theme-font, system-ui, -apple-system, sans-serif);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    --tw-border-style: solid;
+  }
+}
+
+/* ---- Keyframe animations (can't be expressed as Tailwind utilities) ---- */
+
+@keyframes fv-shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes fv-pulse {
+  0% { transform: scale(0.6); opacity: 0.4; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes fv-viewIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fv-drawCircle { to { stroke-dashoffset: 0; } }
+@keyframes fv-drawCheck { to { stroke-dashoffset: 0; } }
+
+@keyframes fv-bubblePop {
+  0%   { transform: scale(0.4) translateY(6px); opacity: 0; }
+  6%   { transform: scale(1.06) translateY(0); opacity: 1; }
+  10%  { transform: scale(1) translateY(0); opacity: 1; }
+  78%  { transform: scale(1) translateY(0); opacity: 1; }
+  86%  { transform: scale(0.96) translateY(-2px); opacity: 0; }
+  100% { transform: scale(0.4) translateY(6px); opacity: 0; }
+}
+
+@keyframes fv-phoneBuzz {
+  0%, 4%   { transform: rotate(0); }
+  5%       { transform: rotate(-1.4deg); }
+  6%       { transform: rotate(1.4deg); }
+  7%       { transform: rotate(-1deg); }
+  8%       { transform: rotate(0.6deg); }
+  9%, 100% { transform: rotate(0); }
+}
+
+@keyframes fv-signalFade {
+  0%, 4%  { opacity: 0; transform: translateY(2px); }
+  8%      { opacity: 0.9; transform: translateY(0); }
+  18%     { opacity: 0; transform: translateY(-4px); }
+  100%    { opacity: 0; }
+}
+
+@keyframes fv-boxIdle {
+  0%, 88%, 100% { transform: scale(1); }
+  94%           { transform: scale(1.03); }
+}
+
+@keyframes fv-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- SVG animation classes ---- */
+
+.fv-check-circle {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: fv-drawCircle 1s ease 0.15s forwards;
+}
+
+.fv-check-mark {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: fv-drawCheck 0.5s ease 0.9s forwards;
+}
+
+.fv-bubble {
+  transform-origin: 78px 40px;
+  transform: scale(0.4);
+  opacity: 0;
+  animation: fv-bubblePop 4.5s ease-in-out 1.4s infinite;
+}
+
+.fv-phone-body {
+  transform-origin: 60px 70px;
+  animation: fv-phoneBuzz 4.5s ease-in-out 1.35s infinite;
+}
+
+.fv-signal {
+  opacity: 0;
+  animation: fv-signalFade 4.5s ease-in-out 1.2s infinite;
+}
+
+.fv-box-empty {
+  transform-origin: 60px 60px;
+  animation: fv-boxIdle 6s ease-in-out infinite;
+}
+
+/* ---- Focus ring using theme color ---- */
+
+.fv-focus-ring:focus {
+  border-color: var(--fv-theme-ring, #999);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fv-theme-ring, #999) 12%, transparent);
+}

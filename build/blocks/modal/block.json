@@ -1,0 +1,121 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "fvlc/modal",
+  "title": "FormVue Modal",
+  "category": "embed",
+  "icon": "external",
+  "description": "A button that opens the FormVue capture form in a modal popup.",
+  "keywords": [
+    "formvue",
+    "lead",
+    "phone",
+    "video",
+    "modal",
+    "popup"
+  ],
+  "textdomain": "formvue-lead-capture",
+  "attributes": {
+    "formId": {
+      "type": "string",
+      "default": ""
+    },
+    "embedId": {
+      "type": "string",
+      "default": ""
+    },
+    "locale": {
+      "type": "string",
+      "default": ""
+    },
+    "size": {
+      "type": "string",
+      "default": "md"
+    },
+    "width": {
+      "type": "string",
+      "default": "auto"
+    },
+    "text": {
+      "type": "string",
+      "default": ""
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "glass": {
+      "type": "boolean",
+      "default": false
+    },
+    "variant": {
+      "type": "string",
+      "default": "default"
+    },
+    "buttonColor": {
+      "type": "string",
+      "default": ""
+    },
+    "buttonTextColor": {
+      "type": "string",
+      "default": ""
+    },
+    "logoColor": {
+      "type": "string",
+      "default": ""
+    },
+    "logoIconColor": {
+      "type": "string",
+      "default": ""
+    },
+    "labelColor": {
+      "type": "string",
+      "default": ""
+    },
+    "borderRadius": {
+      "type": "number",
+      "default": 10
+    },
+    "buttonBorder": {
+      "type": "string",
+      "default": ""
+    },
+    "mobileNewTab": {
+      "type": "string",
+      "default": ""
+    },
+    "campaignId": {
+      "type": "string",
+      "default": ""
+    },
+    "campaignSlug": {
+      "type": "string",
+      "default": ""
+    },
+    "utmSource": {
+      "type": "string",
+      "default": ""
+    },
+    "utmMedium": {
+      "type": "string",
+      "default": ""
+    },
+    "utmCampaign": {
+      "type": "string",
+      "default": ""
+    },
+    "utmContent": {
+      "type": "string",
+      "default": ""
+    },
+    "utmTerm": {
+      "type": "string",
+      "default": ""
+    },
+    "passQueryParams": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "file:./index.js"
+}

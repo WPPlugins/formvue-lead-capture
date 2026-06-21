@@ -1,0 +1,68 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "fvlc/contact",
+  "title": "FormVue Contact Form",
+  "category": "embed",
+  "icon": "feedback",
+  "description": "An embedded FormVue contact form rendered directly on the page.",
+  "keywords": [
+    "formvue",
+    "lead",
+    "contact",
+    "form",
+    "video"
+  ],
+  "textdomain": "formvue-lead-capture",
+  "attributes": {
+    "formId": {
+      "type": "string",
+      "default": ""
+    },
+    "embedId": {
+      "type": "string",
+      "default": ""
+    },
+    "locale": {
+      "type": "string",
+      "default": ""
+    },
+    "mobileNewTab": {
+      "type": "string",
+      "default": ""
+    },
+    "campaignId": {
+      "type": "string",
+      "default": ""
+    },
+    "campaignSlug": {
+      "type": "string",
+      "default": ""
+    },
+    "utmSource": {
+      "type": "string",
+      "default": ""
+    },
+    "utmMedium": {
+      "type": "string",
+      "default": ""
+    },
+    "utmCampaign": {
+      "type": "string",
+      "default": ""
+    },
+    "utmContent": {
+      "type": "string",
+      "default": ""
+    },
+    "utmTerm": {
+      "type": "string",
+      "default": ""
+    },
+    "passQueryParams": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "file:./index.js"
+}

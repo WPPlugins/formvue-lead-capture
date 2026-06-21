@@ -1,0 +1,81 @@
+import * as v from "valibot";
+
+export const colorsSchema = v.object({
+  button: v.optional(v.string()),
+  buttonText: v.optional(v.string()),
+  logo: v.optional(v.string()),
+  logoIcon: v.optional(v.string()),
+  label: v.optional(v.string()),
+});
+
+export const utmSchema = v.object({
+  source: v.optional(v.string()),
+  medium: v.optional(v.string()),
+  campaign: v.optional(v.string()),
+  content: v.optional(v.string()),
+  term: v.optional(v.string()),
+});
+
+export const attributionSchema = v.object({
+  campaignId: v.optional(v.string()),
+  campaignSlug: v.optional(v.string()),
+  utm: v.optional(utmSchema),
+  passQueryParams: v.optional(v.boolean()),
+});
+
+export const baseOptionsSchema = v.object({
+  formId: v.pipe(v.string(), v.minLength(1)),
+  locale: v.optional(v.string()),
+  attribution: v.optional(attributionSchema),
+  /** Open the form in a new tab on mobile. Defaults to inline=true, modal=false. */
+  mobileNewTab: v.optional(v.boolean()),
+  /**
+   * Retarget the API to a local origin instead of the baked beta/prod URL.
+   * `true` → local web proxy (http://localhost:3000) with logo from
+   * http://localhost:5001. A string sets a custom origin used for both.
+   * The opaque proxy paths (/api/fs|fl|fr|fi) are unchanged.
+   */
+  dev: v.optional(v.union([v.boolean(), v.string()])),
+  /**
+   * Preview mode for builders. When true, no data is sent to the server:
+   * submissions invoke `onPreviewSubmit` with the payload and the UI advances
+   * as if it succeeded; impression/click tracking is suppressed.
+   */
+  preview: v.optional(v.boolean()),
+});
+
+export const buttonAppearanceSchema = v.object({
+  text: v.optional(v.string()),
+  label: v.optional(v.string()),
+  colors: v.optional(colorsSchema),
+  glass: v.optional(v.boolean()),
+  width: v.optional(v.picklist(["auto", "full"])),
+  size: v.optional(v.picklist(["sm", "md", "lg"])),
+  height: v.optional(v.pipe(v.number(), v.minValue(0))),
+  fontSize: v.optional(v.pipe(v.number(), v.minValue(0))),
+  borderRadius: v.optional(v.pipe(v.number(), v.minValue(0))),
+  buttonBorder: v.optional(v.string()),
+  variant: v.optional(v.picklist(["default", "primary", "outline"])),
+});
+
+export const inlineOptionsSchema = v.object({
+  ...baseOptionsSchema.entries,
+  ...buttonAppearanceSchema.entries,
+  inputBorder: v.optional(v.string()),
+});
+
+export const modalOptionsSchema = v.object({
+  ...baseOptionsSchema.entries,
+  ...buttonAppearanceSchema.entries,
+  id: v.optional(v.string()),
+});
+
+export const contactOptionsSchema = v.object({
+  ...baseOptionsSchema.entries,
+  id: v.optional(v.string()),
+});
+
+export const contentOptionsSchema = v.object({
+  ...baseOptionsSchema.entries,
+  id: v.optional(v.string()),
+});
