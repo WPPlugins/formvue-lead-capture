@@ -4,7 +4,7 @@ Tags: lead capture, contact form, video, phone, popup
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,10 @@ No. The widget runtime is bundled inside the plugin and served from your own sit
 
 == Changelog ==
 
+= 2.1.0 =
+* Add a FormVue button directly to navigation menus (Appearance → Menus) — ideal for replacing a header "Request a Quote" link
+* Hide the button label when it is set to an empty value (no leftover spacing)
+
 = 2.0.0 =
 * Renamed to "FormVue — Lead Capture" with the formvue-lead-capture text domain
 * Bundled the SDK runtime inside the plugin (no external CDN script loading)
@@ -133,6 +137,9 @@ No. The widget runtime is bundled inside the plugin and served from your own sit
 * Global settings page
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+Adds a FormVue button as a navigation menu item and lets you hide the button label. Configure under Appearance → Menus.
 
 = 2.0.0 =
 Adds modal, contact, and content modes, bundles the widget runtime locally, and renames the plugin. Review Settings → FormVue after upgrading.

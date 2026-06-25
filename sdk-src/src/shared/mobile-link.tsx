@@ -53,15 +53,17 @@ export function MobileLink({ config, newTab = true }: MobileLinkProps) {
       } : undefined}
     >
       {/* Label */}
-      <div
-        class={`font-medium ${config.variant !== "default" ? "text-center" : "text-left"} mb-2`}
-        style={{
-          color: config.colors.label,
-          fontSize: `${config.fontSize * 0.8}px`,
-        }}
-      >
-        {config.label}
-      </div>
+      {config.label && (
+        <div
+          class={`font-medium ${config.variant !== "default" ? "text-center" : "text-left"} mb-2`}
+          style={{
+            color: config.colors.label,
+            fontSize: `${config.fontSize * 0.8}px`,
+          }}
+        >
+          {config.label}
+        </div>
+      )}
 
       {/* Link styled as button */}
       <a

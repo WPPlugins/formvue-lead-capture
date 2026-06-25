@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FormVue — Lead Capture
  * Description: Add FormVue lead capture widgets (inline button, modal, contact, content) to your website. Works with Gutenberg, Elementor, and all page builders.
- * Version: 2.0.0
+ * Version: 2.1.0
  * Author: FormVue
  * Author URI: https://formvue.com
  * License: GPLv2 or later
@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FVLC_VERSION', '2.0.0');
+define('FVLC_VERSION', '2.1.0');
 define('FVLC_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('FVLC_PLUGIN_URL', plugin_dir_url(__FILE__));
 // Base URL for the bundled per-mode SDK scripts (formvue-{inline,modal,contact,content}.js),
@@ -27,6 +27,7 @@ define('FVLC_SDK_URL', FVLC_PLUGIN_URL . 'build/sdk');
 require_once FVLC_PLUGIN_DIR . 'includes/class-formvue-assets.php';
 require_once FVLC_PLUGIN_DIR . 'includes/class-formvue-settings.php';
 require_once FVLC_PLUGIN_DIR . 'includes/class-formvue-shortcode.php';
+require_once FVLC_PLUGIN_DIR . 'includes/class-formvue-nav-menu.php';
 require_once FVLC_PLUGIN_DIR . 'includes/class-formvue-onboarding.php';
 
 // Activation / deactivation: drive the post-activation welcome prompt.
@@ -38,6 +39,7 @@ add_action('init', function () {
     FVLC_Assets::init();
     FVLC_Shortcode::init();
     FVLC_Settings::init();
+    FVLC_Nav_Menu::init();
     FVLC_Onboarding::init();
 
     // Register the four Gutenberg blocks — one per mode — each with its own

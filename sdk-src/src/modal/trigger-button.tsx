@@ -23,15 +23,17 @@ export function TriggerButton({ config, logoUrl, onClick }: TriggerButtonProps) 
         boxShadow: "0 8px 32px 0 rgba(31,38,135,0.15)",
       } : undefined}
     >
-      <div
-        class={`font-medium ${isNewLayout ? "text-center" : "text-left"} mb-2`}
-        style={{
-          color: config.colors.label,
-          fontSize: `${config.fontSize * 0.8}px`,
-        }}
-      >
-        {config.label}
-      </div>
+      {config.label && (
+        <div
+          class={`font-medium ${isNewLayout ? "text-center" : "text-left"} mb-2`}
+          style={{
+            color: config.colors.label,
+            fontSize: `${config.fontSize * 0.8}px`,
+          }}
+        >
+          {config.label}
+        </div>
+      )}
 
       <div class="flex items-center w-full relative">
         <div

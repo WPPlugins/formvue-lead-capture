@@ -1,6 +1,6 @@
 {
   "name": "@formvue/embed-react",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "React components for embedding FormVue lead capture forms — Inline, Modal, Contact, Content widgets with Shadow DOM isolation.",
   "license": "MIT",
   "homepage": "https://formvue.com",

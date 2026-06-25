@@ -86,8 +86,12 @@ class FVLC_Shortcode
      */
     private static function render_for(string $mode, array $atts): string
     {
+        // Track which attributes the caller explicitly supplied (before defaults
+        // are merged in). This lets an explicit empty label ("") hide the label,
+        // while an absent label falls back to the settings / SDK default.
+        $provided = array_keys($atts);
         $atts = shortcode_atts(self::attribute_defaults($mode), $atts, 'fvlc_' . $mode);
-        return self::render($atts, $mode);
+        return self::render($atts, $mode, $provided);
     }
 
     /**
@@ -183,6 +187,12 @@ class FVLC_Shortcode
                 'label_color'       => $a['labelColor'] ?? '',
                 'button_border'     => $a['buttonBorder'] ?? '',
             ];
+            // Omit an empty label so the block falls back to the default rather
+            // than sending "" (which would explicitly hide it). The shortcode can
+            // still hide it via an explicit label="".
+            if (($atts['label'] ?? '') === '') {
+                unset($atts['label']);
+            }
             if ($mode === 'inline') {
                 $atts['input_border'] = $a['inputBorder'] ?? '';
             }
@@ -195,7 +205,7 @@ class FVLC_Shortcode
      * Core render logic shared by every mode. $mode is supplied by the caller
      * (shortcode or block callback), never read from attributes.
      */
-    private static function render(array $atts, string $mode): string
+    private static function render(array $atts, string $mode, array $provided = []): string
     {
         $mode = FVLC_Assets::normalize_mode($mode);
         $is_button = in_array($mode, self::BUTTON_MODES, true);
@@ -245,7 +255,7 @@ class FVLC_Shortcode
 
         // Button-appearance options only apply to inline/modal
         if ($is_button) {
-            self::apply_button_appearance($options, $atts, $settings, $mode);
+            self::apply_button_appearance($options, $atts, $settings, $mode, $provided);
         }
 
         // Generate unique ID for this instance
@@ -317,16 +327,20 @@ class FVLC_Shortcode
     /**
      * Add inline/modal button-appearance options to the SDK options array.
      */
-    private static function apply_button_appearance(array &$options, array $atts, array $settings, string $mode): void
+    private static function apply_button_appearance(array &$options, array $atts, array $settings, string $mode, array $provided = []): void
     {
         $text = !empty($atts['text']) ? $atts['text'] : $settings['text'];
         if (!empty($text)) {
             $options['text'] = $text;
         }
 
-        $label = !empty($atts['label']) ? $atts['label'] : $settings['label'];
-        if (!empty($label)) {
-            $options['label'] = $label;
+        // Label: an explicit attribute (even "") wins and can hide the label;
+        // otherwise fall back to the settings default. When neither is set the
+        // option is omitted so the SDK's default label applies.
+        if (in_array('label', $provided, true)) {
+            $options['label'] = (string) $atts['label'];
+        } elseif (!empty($settings['label'])) {
+            $options['label'] = $settings['label'];
         }
 
         $size = !empty($atts['size']) ? $atts['size'] : $settings['size'];

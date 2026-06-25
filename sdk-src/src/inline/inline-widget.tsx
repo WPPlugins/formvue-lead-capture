@@ -167,15 +167,17 @@ export function InlineWidget({ config }: InlineWidgetProps) {
       } : undefined}
     >
       {/* Label */}
-      <div
-        class={`font-medium ${isNewLayout ? "text-center" : "text-left"} mb-2`}
-        style={{
-          color: config.colors.label,
-          fontSize: `${config.fontSize * 0.8}px`,
-        }}
-      >
-        {config.label}
-      </div>
+      {config.label && (
+        <div
+          class={`font-medium ${isNewLayout ? "text-center" : "text-left"} mb-2`}
+          style={{
+            color: config.colors.label,
+            fontSize: `${config.fontSize * 0.8}px`,
+          }}
+        >
+          {config.label}
+        </div>
+      )}
 
       {/* Body */}
       <div class="flex items-center w-full relative">
