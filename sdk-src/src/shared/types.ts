@@ -92,10 +92,14 @@ export interface ModalConfig extends BaseConfig {
 
 export interface ContactConfig extends BaseConfig {
   id: string;
+  /** On mobile, redirect to the form instead of sending the SMS. Default true. */
+  mobileRedirect: boolean;
 }
 
 export interface ContentConfig extends BaseConfig {
   id: string;
+  /** On mobile, redirect to the form instead of sending the SMS. Default true. */
+  mobileRedirect: boolean;
 }
 
 export interface ValidationResult {

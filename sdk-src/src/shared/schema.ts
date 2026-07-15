@@ -70,12 +70,20 @@ export const modalOptionsSchema = v.object({
   id: v.optional(v.string()),
 });
 
+/**
+ * On mobile, create the form-link without an SMS and redirect straight to the
+ * form instead. Defaults to `true`. Set `false` to keep the SMS flow on mobile.
+ */
+const mobileRedirectSchema = v.optional(v.boolean());
+
 export const contactOptionsSchema = v.object({
   ...baseOptionsSchema.entries,
   id: v.optional(v.string()),
+  mobileRedirect: mobileRedirectSchema,
 });
 
 export const contentOptionsSchema = v.object({
   ...baseOptionsSchema.entries,
   id: v.optional(v.string()),
+  mobileRedirect: mobileRedirectSchema,
 });

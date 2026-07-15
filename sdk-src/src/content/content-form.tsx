@@ -13,7 +13,7 @@ interface ContentFormProps {
 }
 
 export function ContentForm({ config, containerRef }: ContentFormProps) {
-  const form = useEmbedForm({ config, containerRef, mode: "coupon" });
+  const form = useEmbedForm({ config, containerRef, mode: "coupon", redirectOnMobile: config.mobileRedirect });
 
   if (form.view === "loading") {
     return <ContentSkeleton />;
@@ -44,6 +44,7 @@ export function ContentForm({ config, containerRef }: ContentFormProps) {
         coupon={form.embedConfig!.config?.coupon}
         resending={form.view === "resending"}
         submitError={form.submitError}
+        willRedirect={form.willRedirect}
         onResend={form.submitResend}
       />
     );

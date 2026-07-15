@@ -5,15 +5,20 @@ interface ContentCouponProps {
   coupon?: CouponTextConfig;
   resending: boolean;
   submitError: string;
+  /** Mobile no-SMS flow: the CTA navigates to the form instead of texting a link. */
+  willRedirect?: boolean;
   onResend: () => void;
 }
 
 const DEFAULT_HEADLINE = "Get $50 off your job by shooting a video of your project";
 const DEFAULT_CTA_LABEL = "Get link sent to my phone";
+const DEFAULT_CTA_LABEL_REDIRECT = "Continue to your quote";
 
-export function ContentCoupon({ coupon, resending, submitError, onResend }: ContentCouponProps) {
+export function ContentCoupon({ coupon, resending, submitError, willRedirect, onResend }: ContentCouponProps) {
   const headline = coupon?.headline?.trim() || DEFAULT_HEADLINE;
-  const ctaLabel = coupon?.ctaLabel?.trim() || DEFAULT_CTA_LABEL;
+  const ctaLabel =
+    coupon?.ctaLabel?.trim() ||
+    (willRedirect ? DEFAULT_CTA_LABEL_REDIRECT : DEFAULT_CTA_LABEL);
   const offer = coupon?.offer?.trim();
   const subtext = coupon?.subtext?.trim();
 
@@ -76,7 +81,7 @@ export function ContentCoupon({ coupon, resending, submitError, onResend }: Cont
           {resending && (
             <div class="w-4 h-4 border-2 border-white/30 border-t-current rounded-full animate-[fv-spin_0.6s_linear_infinite]" />
           )}
-          <span>{resending ? "Sending..." : ctaLabel}</span>
+          <span>{resending ? (willRedirect ? "Opening..." : "Sending...") : ctaLabel}</span>
         </button>
         <PoweredBy />
       </div>

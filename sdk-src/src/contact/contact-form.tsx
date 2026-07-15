@@ -12,7 +12,7 @@ interface ContactFormProps {
 }
 
 export function ContactForm({ config, containerRef }: ContactFormProps) {
-  const form = useEmbedForm({ config, containerRef });
+  const form = useEmbedForm({ config, containerRef, redirectOnMobile: config.mobileRedirect });
 
   if (form.view === "loading") {
     return <ContactSkeleton />;

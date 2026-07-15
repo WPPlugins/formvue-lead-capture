@@ -156,6 +156,7 @@ export function resolveContactConfig(options: FormVueContactOptions): ContactCon
   return {
     ...base,
     id: options.id ?? "",
+    mobileRedirect: options.mobileRedirect ?? true,
   };
 }
 
@@ -165,5 +166,6 @@ export function resolveContentConfig(options: FormVueContentOptions): ContentCon
   return {
     ...base,
     id: options.id ?? "",
+    mobileRedirect: options.mobileRedirect ?? true,
   };
 }

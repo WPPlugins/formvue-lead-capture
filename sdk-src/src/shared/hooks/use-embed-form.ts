@@ -3,7 +3,9 @@ import { useState, useEffect, useRef } from "preact/hooks";
 import { fetchFormEmbed, submitPhoneNumber, resendFormLink, FormVueApiError } from "../api.js";
 import { validatePhoneNumber } from "../validation.js";
 import { applyTheme } from "../theme.js";
+import { isDesktop } from "../detect.js";
 import type { BaseConfig, FormEmbedConfig, FormEmbedField } from "../types.js";
+import type { FormLinkResponse } from "../schema-types.js";
 
 export type View = "loading" | "form" | "submitting" | "success" | "error" | "coupon" | "resending";
 
@@ -18,16 +20,27 @@ interface UseEmbedFormOptions {
    * when the user confirms via `submitResend`. Default mode is unchanged.
    */
   mode?: "default" | "coupon";
+  /**
+   * When true AND the device is mobile, the form-link is created without an SMS
+   * and the browser is redirected straight to the form (the same URL the SMS
+   * would contain). Desktop is unaffected — it keeps the SMS flow.
+   */
+  redirectOnMobile?: boolean;
 }
 
-export function useEmbedForm({ config, containerRef, onSuccessView, onResendView, mode }: UseEmbedFormOptions) {
+export function useEmbedForm({ config, containerRef, onSuccessView, onResendView, mode, redirectOnMobile }: UseEmbedFormOptions) {
   const couponMode = mode === "coupon";
+  // Resolve device once — `isDesktop()` reads the DOM and shouldn't re-run per render.
+  const [isMobile] = useState(() => !isDesktop());
+  const shouldRedirect = !!redirectOnMobile && isMobile;
   const [view, setView] = useState<View>("loading");
   const [embedConfig, setEmbedConfig] = useState<FormEmbedConfig | null>(null);
   const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [successName, setSuccessName] = useState("");
   const [formLinkId, setFormLinkId] = useState("");
+  // Full form-link response, kept so the coupon-redirect path can fire `onSuccess`.
+  const formLinkDataRef = useRef<FormLinkResponse | null>(null);
 
   function loadForm() {
     // Builder preview: use the injected config and skip the network fetch.
@@ -64,6 +77,23 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
 
   // Reload when the form changes or the builder pushes a new preview config.
   useEffect(() => { loadForm(); }, [config.id, config._formConfig]);
+
+  /**
+   * Mobile no-SMS flow: navigate straight to the form using the same URL the
+   * SMS would have contained (`shareUrl` + the new form-link id as `tid`).
+   */
+  function redirectToForm(linkId: string) {
+    try {
+      const url = new URL(config.shareUrl);
+      url.searchParams.set("tid", linkId);
+      window.location.href = url.toString();
+    } catch {
+      // Fallback if shareUrl is somehow invalid — show success so the user isn't stuck.
+      setSubmitting(false);
+      onSuccessView?.();
+      setView("success");
+    }
+  }
 
   function handleFormSubmit(values: Record<string, any>, fields: FormEmbedField[]) {
     if (submitting || !embedConfig) return;
@@ -125,7 +155,7 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
         ...config.embed,
         ...config.attribution.metadata,
       },
-      ...(couponMode ? { sendSMS: false } : {}),
+      ...(couponMode || shouldRedirect ? { sendSMS: false } : {}),
     };
 
     config.onSubmit?.(phoneFormatted ?? "");
@@ -148,10 +178,16 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
 
     submitPhoneNumber(config.embedApiUrl, payload)
       .then((data) => {
-        setFormLinkId(typeof data?.id === "string" ? data.id : "");
+        const linkId = typeof data?.id === "string" ? data.id : "";
+        setFormLinkId(linkId);
+        formLinkDataRef.current = data;
         if (couponMode) {
           setSubmitting(false);
           setView("coupon");
+        } else if (shouldRedirect && linkId) {
+          // Mobile: skip the SMS/success view and send the user to their form.
+          config.onSuccess?.(data);
+          redirectToForm(linkId);
         } else {
           onSuccessView?.();
           setView("success");
@@ -194,6 +230,15 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
 
     if (!couponMode || !formLinkId || view === "resending") return;
 
+    // Mobile: redirect to the form instead of sending the SMS. Fire `onSuccess`
+    // first so host-app conversion tracking matches the other success paths.
+    if (shouldRedirect) {
+      setView("resending");
+      if (formLinkDataRef.current) config.onSuccess?.(formLinkDataRef.current);
+      redirectToForm(formLinkId);
+      return;
+    }
+
     setSubmitError("");
     setView("resending");
 
@@ -225,6 +270,7 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
     submitting,
     successName,
     formLinkId,
+    willRedirect: shouldRedirect,
     loadForm,
     handleFormSubmit,
     handleResend,

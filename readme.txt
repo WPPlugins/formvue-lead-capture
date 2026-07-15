@@ -4,7 +4,7 @@ Tags: lead capture, contact form, video, phone, popup
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,10 @@ No. The widget runtime is bundled inside the plugin and served from your own sit
 
 == Changelog ==
 
+= 2.2.0 =
+* Support `/blog/<slug>` URLs in auto campaign slug resolution — embeds on blog post pages now attribute to the post slug automatically
+* Fix mobile redirect clickthrough for contact and content embeds
+
 = 2.1.0 =
 * Add a FormVue button directly to navigation menus (Appearance → Menus) — ideal for replacing a header "Request a Quote" link
 * Hide the button label when it is set to an empty value (no leftover spacing)
@@ -137,6 +141,9 @@ No. The widget runtime is bundled inside the plugin and served from your own sit
 * Global settings page
 
 == Upgrade Notice ==
+
+= 2.2.0 =
+Adds automatic campaign attribution for blog post pages when using the auto campaign slug setting.
 
 = 2.1.0 =
 Adds a FormVue button as a navigation menu item and lets you hide the button label. Configure under Appearance → Menus.
