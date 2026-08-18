@@ -223,6 +223,48 @@ export function PromoSection() {
 | `colors` | `Colors` | see [color defaults](#color-defaults) | Per-element colors. |
 | `inputBorder` | `string` *(Inline only)* | `'none'` | CSS border on the expanded phone input. |
 
+### CallRail attribution capture
+
+Sites with CallRail Form Tracking can opt in to FormVue's supported browser
+bridge:
+
+```tsx
+<FormVueContact
+  formId="your-form-id"
+  id="your-embed-id"
+  attribution={{
+    callrail: { enabled: true },
+  }}
+/>
+```
+
+After FormVue creates the FormLink, the SDK calls CallRail's documented
+`window.CallTrk.captureForm(...)` API with a temporary standard HTML form. The
+form contains the visitor's actual name, phone, and email values plus a hidden
+`formvue_capture_id`. The FormLink stores the matching correlation data as:
+
+```json
+{
+  "callrail": {
+    "schemaVersion": 1,
+    "captureId": "c3dfd6f0-5ff6-4bc2-a25a-023e9f30d587",
+    "status": "pending"
+  }
+}
+```
+
+Your CallRail form-submission webhook can use `formvue_capture_id` to associate
+CallRail's attribution with the FormVue lead. CallRail absence, blocking,
+exceptions, and callback timeouts never fail the FormVue submission.
+When the integration is enabled, `callrail` is a reserved metadata namespace;
+a page query parameter with that name is not forwarded.
+
+This capture works for Contact and Content embeds on all devices and for the
+desktop Inline and Modal widgets. Inline and Modal render a direct FormVue link
+on mobile and do not collect contact information on the host page, so those two
+mobile fallbacks cannot be captured by CallRail. The bridge does not read or
+depend on CallRail cookies.
+
 ### Size presets
 
 | Preset | `height` | `fontSize` | `borderRadius` | `logoSize` |

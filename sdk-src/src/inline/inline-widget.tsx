@@ -3,6 +3,10 @@ import type { InlineConfig } from "../shared/types.js";
 import { submitPhoneNumber, FormVueApiError } from "../shared/api.js";
 import { formatPhoneInput, validatePhoneNumber } from "../shared/validation.js";
 import { trackClick } from "../shared/tracking.js";
+import {
+  captureCallRail,
+  prepareCallRailCapture,
+} from "../shared/callrail.js";
 
 type WidgetState = "button" | "input" | "submitting" | "success" | "error";
 
@@ -95,6 +99,9 @@ export function InlineWidget({ config }: InlineWidgetProps) {
       return;
     }
 
+    const callRailCapture = prepareCallRailCapture(config.attribution.callrail, {
+      phone: validation.formatted,
+    });
     const payload = {
       formId: config.formId,
       entityId: validation.formatted,
@@ -106,6 +113,7 @@ export function InlineWidget({ config }: InlineWidgetProps) {
       metadata: {
         ...config.embed,
         ...config.attribution.metadata,
+        ...(callRailCapture ? { callrail: callRailCapture.metadata } : {}),
       },
     };
 
@@ -121,6 +129,9 @@ export function InlineWidget({ config }: InlineWidgetProps) {
     try {
       const data = await submitPhoneNumber(config.embedApiUrl, payload);
 
+      if (callRailCapture) {
+        void captureCallRail(callRailCapture);
+      }
       setState("success");
       config.onSuccess?.(data);
     } catch (err) {
@@ -232,6 +243,8 @@ export function InlineWidget({ config }: InlineWidgetProps) {
             type="tel"
             name="phoneNumber"
             autocomplete="tel"
+            inputmode="tel"
+            enterkeyhint="go"
             placeholder="Enter phone number"
             aria-label="Phone number"
             class="border-0 bg-transparent outline-none min-w-0 h-full"

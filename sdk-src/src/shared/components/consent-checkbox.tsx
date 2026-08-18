@@ -34,7 +34,7 @@ export function ConsentCheckbox({ text, required, input, errors, props, disabled
   const html = sanitizeHtml(replaceLegalLinks(text));
 
   return (
-    <div class="flex flex-col gap-1 w-full">
+    <div class="flex flex-col gap-1 w-full" data-fv-field="_consent">
       <div class="flex items-start gap-2.5 mt-1">
         {required && (
           <input

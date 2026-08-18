@@ -4,7 +4,7 @@ Tags: lead capture, contact form, video, phone, popup
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,7 +26,7 @@ You need a free FormVue account at [formvue.com](https://formvue.com/) to obtain
 **Features:**
 
 * Four independent widgets — inline button, modal, contact form, content (coupon) — each with only its relevant options
-* Works with Gutenberg, Elementor, and any builder that accepts shortcodes (Divi, WPBakery, Beaver Builder, etc.)
+* Works with Gutenberg, Elementor, Divi 5 (native modules), and any builder that accepts shortcodes (WPBakery, Beaver Builder, etc.)
 * Shortcodes: `[fvlc_inline]`, `[fvlc_modal]`, `[fvlc_contact]`, `[fvlc_content]`
 * Four native Gutenberg blocks, each with a live visual preview
 * Four Elementor widgets with drag & drop
@@ -97,7 +97,11 @@ Log in to your FormVue dashboard at formvue.com, select a form, and copy the ID 
 
 Yes. Look for "FormVue" in the Elementor widget panel under the General category.
 
-= Does it work with Divi / WPBakery / other builders? =
+= Does it work with Divi? =
+
+Yes. On Divi 5, native FormVue modules appear in the Visual Builder's module list with a live preview. On Divi 4, use a shortcode — `[fvlc_inline id="your-form-id"]`, `[fvlc_modal]`, `[fvlc_contact]`, or `[fvlc_content]` — in a Text or Code module.
+
+= Does it work with WPBakery / other builders? =
 
 Yes. Use a shortcode — `[fvlc_inline id="your-form-id"]`, `[fvlc_modal]`, `[fvlc_contact]`, or `[fvlc_content]` — in any text or HTML module.
 
@@ -116,6 +120,9 @@ No. The widget runtime is bundled inside the plugin and served from your own sit
 3. The global defaults settings page (Settings → FormVue).
 
 == Changelog ==
+
+= 2.3.0 =
+* Native Divi 5 modules — all four widgets (inline button, modal, contact, content) appear in the Divi 5 Visual Builder with a live preview and full appearance/attribution settings
 
 = 2.2.0 =
 * Support `/blog/<slug>` URLs in auto campaign slug resolution — embeds on blog post pages now attribute to the post slug automatically

@@ -17,11 +17,16 @@ export interface ResolvedUtm {
   term?: string;
 }
 
+export interface ResolvedCallRailAttribution {
+  enabled: true;
+}
+
 export interface ResolvedAttribution {
   campaignId?: string;
   campaignSlug?: string;
   utm: ResolvedUtm;
   metadata: Record<string, string>;
+  callrail?: ResolvedCallRailAttribution;
 }
 
 export interface BaseConfig {

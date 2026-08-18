@@ -20,6 +20,7 @@ export function RadioGroup({ field, input, errors, props, disabled, form }: Radi
   return (
     <div
       class={`flex flex-col gap-1 ${field.width === "half" ? "w-[calc(50%-6px)]" : "w-full"}`}
+      data-fv-field={field.name}
       role="radiogroup"
       aria-invalid={!!errors.value}
       aria-errormessage={`${props.name}-error`}

@@ -22,10 +22,12 @@ interface FieldRendererProps {
   props: FieldProps;
   disabled: boolean;
   form: FormStore;
+  /** Last field in the form — drives the mobile keyboard's action key. */
+  isLast?: boolean;
 }
 
-export function FieldRenderer({ field, input, errors, props, disabled, form }: FieldRendererProps) {
-  const common = { field, input, errors, props, disabled };
+export function FieldRenderer({ field, input, errors, props, disabled, form, isLast = false }: FieldRendererProps) {
+  const common = { field, input, errors, props, disabled, isLast };
 
   switch (field.type) {
     case "email":

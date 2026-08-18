@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: FormVue — Lead Capture
- * Description: Add FormVue lead capture widgets (inline button, modal, contact, content) to your website. Works with Gutenberg, Elementor, and all page builders.
- * Version: 2.2.0
+ * Description: Add FormVue lead capture widgets (inline button, modal, contact, content) to your website. Works with Gutenberg, Elementor, Divi, and all page builders.
+ * Version: 2.3.0
  * Author: FormVue
  * Author URI: https://formvue.com
  * License: GPLv2 or later
@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FVLC_VERSION', '2.2.0');
+define('FVLC_VERSION', '2.3.0');
 define('FVLC_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('FVLC_PLUGIN_URL', plugin_dir_url(__FILE__));
 // Base URL for the bundled per-mode SDK scripts (formvue-{inline,modal,contact,content}.js),
@@ -77,6 +77,10 @@ add_action('elementor/widgets/register', function ($widgets_manager) {
     $widgets_manager->register(new FVLC_Elementor_Contact());
     $widgets_manager->register(new FVLC_Elementor_Content());
 });
+
+// Divi 5 integration — registers one native module per mode. All hooks inside
+// are Divi-owned, so this is inert without Divi 5.
+require_once FVLC_PLUGIN_DIR . 'divi/class-formvue-divi.php';
 
 // Pass global settings + the bundled SDK base URL to the block/Elementor editors
 add_action('enqueue_block_editor_assets', function () {

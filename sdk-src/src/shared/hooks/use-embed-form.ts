@@ -4,6 +4,11 @@ import { fetchFormEmbed, submitPhoneNumber, resendFormLink, FormVueApiError } fr
 import { validatePhoneNumber } from "../validation.js";
 import { applyTheme } from "../theme.js";
 import { isDesktop } from "../detect.js";
+import {
+  captureCallRail,
+  collectCallRailContact,
+  prepareCallRailCapture,
+} from "../callrail.js";
 import type { BaseConfig, FormEmbedConfig, FormEmbedField } from "../types.js";
 import type { FormLinkResponse } from "../schema-types.js";
 
@@ -142,6 +147,11 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
     const rawName = nameField ? String(trimmed[nameField.name] ?? "").split(/\s+/)[0] : "";
     setSuccessName(rawName);
 
+    const callRailContact = collectCallRailContact(preData, fields, phoneFormatted);
+    const callRailCapture = prepareCallRailCapture(
+      config.attribution.callrail,
+      callRailContact,
+    );
     const payload = {
       formId: embedConfig.formId,
       entityId: phoneFormatted ?? "",
@@ -154,6 +164,7 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
       metadata: {
         ...config.embed,
         ...config.attribution.metadata,
+        ...(callRailCapture ? { callrail: callRailCapture.metadata } : {}),
       },
       ...(couponMode || shouldRedirect ? { sendSMS: false } : {}),
     };
@@ -177,18 +188,24 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
     setView("submitting");
 
     submitPhoneNumber(config.embedApiUrl, payload)
-      .then((data) => {
+      .then(async (data) => {
         const linkId = typeof data?.id === "string" ? data.id : "";
         setFormLinkId(linkId);
         formLinkDataRef.current = data;
+        const callRailResult = callRailCapture
+          ? captureCallRail(callRailCapture)
+          : null;
         if (couponMode) {
+          if (callRailResult) void callRailResult;
           setSubmitting(false);
           setView("coupon");
         } else if (shouldRedirect && linkId) {
-          // Mobile: skip the SMS/success view and send the user to their form.
+          // Give CallRail only its short bounded capture window before navigation.
           config.onSuccess?.(data);
+          if (callRailResult) await callRailResult;
           redirectToForm(linkId);
         } else {
+          if (callRailResult) void callRailResult;
           onSuccessView?.();
           setView("success");
           config.onSuccess?.(data);

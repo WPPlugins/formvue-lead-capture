@@ -30,15 +30,22 @@ function resolveOrigins(dev: boolean | string | undefined): { apiUrl: string; sh
 function resolveAttribution(options: BaseOptions): ResolvedAttribution {
   const defaults = { source: "embed-button", medium: "embed-button" };
   const passthrough = options.attribution?.passQueryParams !== false;
+  const callRailEnabled = options.attribution?.callrail?.enabled === true;
 
   let pageUtm: Record<string, string> = {};
   let metadata: Record<string, string> = {};
 
   if (passthrough) {
-    const page = collectPageParams();
+    const page = collectPageParams(callRailEnabled ? ["callrail"] : []);
     pageUtm = page.utm;
     metadata = page.metadata;
   }
+
+  // Host-supplied metadata wins on collision: the integrator naming a key in
+  // code is a stronger statement of intent than whatever rode in on the query
+  // string. Integrations that pass none are unaffected — this only adds keys.
+  // Note `passQueryParams: false` suppresses the URL half, never this half.
+  metadata = { ...metadata, ...options.attribution?.metadata };
 
   const staticUtm = options.attribution?.utm;
 
@@ -49,6 +56,7 @@ function resolveAttribution(options: BaseOptions): ResolvedAttribution {
   return {
     campaignId: options.attribution?.campaignId,
     campaignSlug,
+    callrail: callRailEnabled ? { enabled: true } : undefined,
     utm: {
       source: staticUtm?.source ?? pageUtm.source ?? defaults.source,
       medium: staticUtm?.medium ?? pageUtm.medium ?? defaults.medium,
@@ -59,6 +67,21 @@ function resolveAttribution(options: BaseOptions): ResolvedAttribution {
     metadata,
   };
 }
+
+/**
+ * Metadata keys that describe the *browser that rendered the embed* rather than
+ * the lead, and so must not travel on the share URL — that link is opened on a
+ * different device when it arrives by SMS.
+ *
+ * `fbp` is Meta's first-party browser cookie. Presenting the original browser's
+ * fbp from the recipient's phone is wrong-device data: it degrades match
+ * quality rather than helping, and it has no continuity value. `fbc` is not
+ * here on purpose — it is click-bound, not device-bound, so carrying it
+ * preserves the ad-click attribution the phone-side completion would otherwise
+ * lose. `meta_event_id` likewise stays, because the SMS path continues the same
+ * logical lead and sharing the id is exactly what makes Meta count it once.
+ */
+const DEVICE_BOUND_METADATA_KEYS = new Set(["fbp"]);
 
 function buildShareUrl(shareOrigin: string, formId: string, attribution: ResolvedAttribution): string {
   const base = `${shareOrigin}/${formId}`;
@@ -72,6 +95,7 @@ function buildShareUrl(shareOrigin: string, formId: string, attribution: Resolve
   if (utm.term) params.set("utm_term", utm.term);
 
   for (const [key, value] of Object.entries(metadata)) {
+    if (DEVICE_BOUND_METADATA_KEYS.has(key)) continue;
     params.set(key, value);
   }
 

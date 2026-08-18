@@ -16,7 +16,7 @@ export function Textarea({ field, input, errors, props, disabled }: TextareaProp
   const errorClass = errors.value ? "border-theme-destructive" : "border-theme-input";
 
   return (
-    <div class={`flex flex-col gap-1 ${field.width === "half" ? "w-[calc(50%-6px)]" : "w-full"}`}>
+    <div class={`flex flex-col gap-1 ${field.width === "half" ? "w-[calc(50%-6px)]" : "w-full"}`} data-fv-field={field.name}>
       <InputLabel label={field.label} required={field.required} description={field.description} />
       <textarea
         {...props}

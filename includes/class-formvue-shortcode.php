@@ -317,7 +317,13 @@ class FVLC_Shortcode
         }
 
         // Block editor REST render (ServerSideRender) sets this query var.
+        // Divi 5 also renders modules over REST inside the Visual Builder.
         if (defined('REST_REQUEST') && REST_REQUEST) {
+            return true;
+        }
+
+        // Divi Visual Builder (front-end builder) page load.
+        if (function_exists('et_core_is_fb_enabled') && et_core_is_fb_enabled()) {
             return true;
         }
 

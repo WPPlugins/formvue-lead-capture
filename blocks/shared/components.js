@@ -28,7 +28,9 @@ export function Preview({ mode, options, ready }) {
         }
         const target = document.createElement("div");
         previewRef.current.appendChild(target);
-        sdk[cfg.method](target, options);
+        // preview: true suppresses SDK tracking (impressions/submits) so
+        // editor sessions never pollute production analytics.
+        sdk[cfg.method](target, { ...options, preview: true });
       })
       .catch((err) => {
         console.error("FormVue: Failed to load SDK", err);

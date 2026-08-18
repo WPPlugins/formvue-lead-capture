@@ -17,7 +17,7 @@ interface CheckboxProps {
 
 export function Checkbox({ field, input, errors, props, disabled, form }: CheckboxProps) {
   return (
-    <div class={`flex flex-col gap-1 ${field.width === "half" ? "w-[calc(50%-6px)]" : "w-full"}`}>
+    <div class={`flex flex-col gap-1 ${field.width === "half" ? "w-[calc(50%-6px)]" : "w-full"}`} data-fv-field={field.name}>
       <label class="flex items-center gap-2 text-sm text-theme-fg cursor-pointer">
         <input
           {...props}

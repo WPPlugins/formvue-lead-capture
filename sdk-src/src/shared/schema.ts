@@ -16,11 +16,23 @@ export const utmSchema = v.object({
   term: v.optional(v.string()),
 });
 
+export const callRailAttributionSchema = v.object({
+  enabled: v.boolean(),
+});
+
 export const attributionSchema = v.object({
   campaignId: v.optional(v.string()),
   campaignSlug: v.optional(v.string()),
   utm: v.optional(utmSchema),
   passQueryParams: v.optional(v.boolean()),
+  callrail: v.optional(callRailAttributionSchema),
+  /**
+   * Attribution the host page knows but the URL doesn't carry — Meta CAPI
+   * dedup ids, first-party cookie values, which embed instance converted.
+   * Merged over anything picked up from query params and sent with the
+   * submission, so it lands in the lead record.
+   */
+  metadata: v.optional(v.record(v.string(), v.string())),
 });
 
 export const baseOptionsSchema = v.object({
