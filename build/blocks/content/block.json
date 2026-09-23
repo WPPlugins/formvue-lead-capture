@@ -62,6 +62,10 @@
     "passQueryParams": {
       "type": "string",
       "default": ""
+    },
+    "params": {
+      "type": "string",
+      "default": ""
     }
   },
   "editorScript": "file:./index.js"

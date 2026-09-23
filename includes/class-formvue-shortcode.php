@@ -20,6 +20,9 @@ class FVLC_Shortcode
     /** Modes that render an interactive button and accept button-appearance options. */
     private const BUTTON_MODES = ['inline', 'modal'];
 
+    /** Keys the dedicated UTM attributes own; ignored inside the params attribute. */
+    private const RESERVED_PARAM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+
     public static function init(): void
     {
         add_shortcode('fvlc_inline', [self::class, 'render_inline_shortcode']);
@@ -113,6 +116,7 @@ class FVLC_Shortcode
             'utm_content'       => '',
             'utm_term'          => '',
             'pass_query_params' => '',
+            'params'            => '',
         ];
 
         // embedId applies to modal/contact/content (not inline).
@@ -165,6 +169,7 @@ class FVLC_Shortcode
             'utm_content'       => $a['utmContent'] ?? '',
             'utm_term'          => $a['utmTerm'] ?? '',
             'pass_query_params' => $a['passQueryParams'] ?? '',
+            'params'            => $a['params'] ?? '',
         ];
 
         if ($mode !== 'inline') {
@@ -454,7 +459,55 @@ class FVLC_Shortcode
             $attribution['passQueryParams'] = $pass_query_params;
         }
 
+        // Attribution metadata is the same channel the SDK uses for params read
+        // off the page URL.
+        $params = array_merge(
+            self::parse_params($settings['params'] ?? ''),
+            self::parse_params($atts['params'] ?? '')
+        );
+        if (!empty($params)) {
+            $attribution['metadata'] = $params;
+        }
+
         return $attribution;
+    }
+
+    /**
+     * Parse a query-string attribute ("a=b&c=d", leading "?" optional) into a
+     * flat key/value map. Keys stay case-sensitive: they must match the form
+     * field names they prefill. UTM keys are dropped, or the share URL gets
+     * written twice.
+     *
+     * The pairs are split by hand. wp_parse_str() applies PHP's key mangling,
+     * which rewrites "contact.first_name" to "contact_first_name" and targets
+     * a field the editor preview never targets. Must stay in step with
+     * parseParams() in blocks/shared/sdk.js, which reads the same string with
+     * URLSearchParams.
+     */
+    private static function parse_params($raw): array
+    {
+        if (!is_string($raw) || trim($raw) === '') {
+            return [];
+        }
+
+        $params = [];
+        foreach (explode('&', ltrim(trim($raw), '?')) as $pair) {
+            if ($pair === '') {
+                continue;
+            }
+            $split = explode('=', $pair, 2);
+            $key = trim(urldecode($split[0]));
+            $value = isset($split[1]) ? urldecode($split[1]) : '';
+            if ($key === '' || !preg_match('/^[A-Za-z0-9_.-]+$/', $key)) {
+                continue;
+            }
+            if (in_array(strtolower($key), self::RESERVED_PARAM_KEYS, true)) {
+                continue;
+            }
+            $params[$key] = sanitize_text_field($value);
+        }
+
+        return $params;
     }
 
     /**

@@ -50,6 +50,7 @@ class FVLC_Settings
             'utm_content'       => '',
             'utm_term'          => '',
             'pass_query_params' => '',
+            'params'            => '',
         ];
 
         $saved = get_option(self::OPTION_NAME, []);
@@ -123,7 +124,7 @@ class FVLC_Settings
 
         // Attribution section
         add_settings_section('fvlc_attribution', __('Attribution & Tracking', 'formvue-lead-capture'), function () {
-            echo '<p>' . esc_html__('Optional campaign and UTM attribution sent with every lead. Per-instance attributes override these defaults.', 'formvue-lead-capture') . '</p>';
+            echo '<p>' . esc_html__('Optional campaign and UTM attribution sent with every lead. Per-instance attributes override these defaults. Extra Params takes a query string and prefills the form with it.', 'formvue-lead-capture') . '</p>';
         }, self::PAGE_SLUG);
 
         self::add_field('campaign_id', __('Campaign ID', 'formvue-lead-capture'), 'text', 'fvlc_attribution');
@@ -138,6 +139,7 @@ class FVLC_Settings
             'yes' => __('On', 'formvue-lead-capture'),
             'no'  => __('Off', 'formvue-lead-capture'),
         ]);
+        self::add_field('params', __('Extra Params', 'formvue-lead-capture'), 'text', 'fvlc_attribution', 'e.g. service_type=permanent_architectural_lighting&city=austin');
     }
 
     private static function add_field(string $key, string $title, string $type, string $section, string $placeholder = '', array $options = []): void
@@ -207,6 +209,7 @@ class FVLC_Settings
             'form_id', 'embed_id', 'locale', 'text', 'label', 'button_border', 'input_border',
             'campaign_id', 'campaign_slug',
             'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+            'params',
         ];
         foreach ($text_fields as $field) {
             $sanitized[$field] = sanitize_text_field($input[$field] ?? '');

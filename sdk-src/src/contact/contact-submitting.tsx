@@ -1,4 +1,8 @@
-export function ContactSubmitting() {
+interface ContactSubmittingProps {
+  willRedirect?: boolean;
+}
+
+export function ContactSubmitting({ willRedirect = false }: ContactSubmittingProps) {
   return (
     <div class="flex flex-col items-center justify-center gap-5 px-6 py-24 font-theme animate-[fv-viewIn_0.35s_cubic-bezier(0.2,0.7,0.2,1)_both]">
       <div class="relative w-12 h-12 flex items-center justify-center">
@@ -14,10 +18,14 @@ export function ContactSubmitting() {
       </div>
       <div class="text-center max-w-[320px]">
         <h3 class="m-0 mb-2 text-lg font-semibold tracking-[-0.02em] text-theme-fg">
-          Sending your secure link...
+          {willRedirect
+            ? "Redirecting you to complete your quote..."
+            : "Sending your secure link..."}
         </h3>
         <p class="m-0 text-[13.5px] text-theme-muted-fg leading-relaxed">
-          We're preparing a personalized link and sending it to your phone. This usually takes just a moment.
+          {willRedirect
+            ? "We're opening your personalized quote. This usually takes just a moment."
+            : "We're preparing a personalized link and sending it to your phone. This usually takes just a moment."}
         </p>
       </div>
     </div>

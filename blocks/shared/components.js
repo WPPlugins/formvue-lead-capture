@@ -208,6 +208,7 @@ export function AttributionPanel({ attributes, setAttributes }) {
     utmContent,
     utmTerm,
     passQueryParams,
+    params,
   } = attributes;
   return (
     <PanelBody title={__("Attribution & Tracking", "formvue-lead-capture")} initialOpen={false}>
@@ -237,6 +238,16 @@ export function AttributionPanel({ attributes, setAttributes }) {
           { label: __("Off", "formvue-lead-capture"), value: "no" },
         ]}
         onChange={(val) => setAttributes({ passQueryParams: val })}
+      />
+      <TextControl
+        label={__("Extra Params", "formvue-lead-capture")}
+        value={params}
+        onChange={(val) => setAttributes({ params: val })}
+        placeholder="service_type=permanent_architectural_lighting&city=austin"
+        help={__(
+          "A query string that prefills the form. Page query params are merged in first; these values win on a shared key.",
+          "formvue-lead-capture",
+        )}
       />
     </PanelBody>
   );

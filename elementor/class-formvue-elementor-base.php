@@ -202,6 +202,13 @@ abstract class FVLC_Elementor_Base extends \Elementor\Widget_Base
                 'no'  => __('Off', 'formvue-lead-capture'),
             ],
         ]);
+
+        $this->add_control('params', [
+            'label'       => __('Extra Params', 'formvue-lead-capture'),
+            'type'        => \Elementor\Controls_Manager::TEXT,
+            'placeholder' => 'service_type=permanent_architectural_lighting&city=austin',
+            'description' => __('A query string that prefills the form. Page query params are merged in first; these values win on a shared key.', 'formvue-lead-capture'),
+        ]);
     }
 
     /**
@@ -301,6 +308,9 @@ abstract class FVLC_Elementor_Base extends \Elementor\Widget_Base
         }
         if (!empty($s['pass_query_params'])) {
             $atts['pass_query_params'] = $s['pass_query_params'];
+        }
+        if (!empty($s['params'])) {
+            $atts['params'] = $s['params'];
         }
 
         // Render through the matching per-mode shortcode. The returned markup is

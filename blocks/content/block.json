@@ -20,7 +20,8 @@
     "utmCampaign": { "type": "string", "default": "" },
     "utmContent": { "type": "string", "default": "" },
     "utmTerm": { "type": "string", "default": "" },
-    "passQueryParams": { "type": "string", "default": "" }
+    "passQueryParams": { "type": "string", "default": "" },
+    "params": { "type": "string", "default": "" }
   },
   "editorScript": "file:./index.js"
 }

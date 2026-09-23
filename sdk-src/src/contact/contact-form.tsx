@@ -34,7 +34,7 @@ export function ContactForm({ config, containerRef }: ContactFormProps) {
   }
 
   if (form.view === "submitting") {
-    return <ContactSubmitting />;
+    return <ContactSubmitting willRedirect={form.willRedirect} />;
   }
 
   if (form.view === "success") {

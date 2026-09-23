@@ -116,6 +116,7 @@ function attributionFields() {
     utmContent: text("contentAttribution", "utmContent", 70, "UTM Content", ""),
     utmTerm: text("contentAttribution", "utmTerm", 80, "UTM Term", ""),
     passQueryParams: select("contentAttribution", "passQueryParams", 90, "Pass Page Query Params", "Forward the page's query parameters.", TRI_STATE),
+    params: text("contentAttribution", "params", 100, "Extra Params", "A query string that prefills the form, e.g. service_type=permanent_architectural_lighting&city=austin."),
   };
 }
 

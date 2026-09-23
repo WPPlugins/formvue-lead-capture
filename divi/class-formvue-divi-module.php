@@ -131,6 +131,9 @@ class FVLC_Divi_Module implements DependencyInterface
         if ($s('passQueryParams') !== '') {
             $atts['pass_query_params'] = $s('passQueryParams');
         }
+        if ($s('params') !== '') {
+            $atts['params'] = $s('params');
+        }
 
         // Same trusted-output rationale as the Elementor widgets: the shortcode
         // escapes every dynamic value at construction.

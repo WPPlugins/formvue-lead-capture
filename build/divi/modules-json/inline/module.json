@@ -562,6 +562,25 @@
                   }
                 }
               }
+            },
+            "params": {
+              "groupSlug": "contentAttribution",
+              "attrName": "fv.innerContent",
+              "subName": "params",
+              "label": "Extra Params",
+              "description": "A query string that prefills the form, e.g. service_type=permanent_architectural_lighting&city=austin.",
+              "render": true,
+              "priority": 100,
+              "features": {
+                "hover": false,
+                "sticky": false,
+                "responsive": false,
+                "dynamicContent": false
+              },
+              "component": {
+                "type": "field",
+                "name": "divi/text"
+              }
             }
           }
         }
