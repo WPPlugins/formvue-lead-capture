@@ -245,7 +245,7 @@ export function AttributionPanel({ attributes, setAttributes }) {
         onChange={(val) => setAttributes({ params: val })}
         placeholder="service_type=permanent_architectural_lighting&city=austin"
         help={__(
-          "A query string that prefills the form. Page query params are merged in first; these values win on a shared key.",
+          "A query string that prefills the form. Each key must match a field name on the form.",
           "formvue-lead-capture",
         )}
       />

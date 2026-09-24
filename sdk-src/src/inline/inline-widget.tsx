@@ -107,6 +107,7 @@ export function InlineWidget({ config }: InlineWidgetProps) {
       entityId: validation.formatted,
       phoneNumber: validation.formatted,
       utmSource: config.attribution.utm.source,
+      ...(Object.keys(config.prefill).length ? { preData: config.prefill } : {}),
       campaignId: config.attribution.campaignId,
       campaignSlug: config.attribution.campaignSlug,
       utm: config.attribution.utm,

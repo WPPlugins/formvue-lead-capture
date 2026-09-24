@@ -117,9 +117,10 @@ export function buildBaseOptions(mode, attributes) {
   if (Object.keys(utm).length) attribution.utm = utm;
   const pqp = triBool(a.passQueryParams, defaults.pass_query_params);
   if (pqp !== undefined) attribution.passQueryParams = pqp;
-  const params = { ...parseParams(defaults.params), ...parseParams(a.params) };
-  if (Object.keys(params).length) attribution.metadata = params;
   if (Object.keys(attribution).length) options.attribution = attribution;
+
+  const prefill = { ...parseParams(defaults.params), ...parseParams(a.params) };
+  if (Object.keys(prefill).length) options.prefill = prefill;
 
   return options;
 }

@@ -134,12 +134,13 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
       phoneFormatted = phoneValidation.formatted;
     }
 
-    const preData: Record<string, unknown> = {};
+    const preData: Record<string, unknown> = { ...config.prefill };
     for (const field of fields) {
-      if (field.type === "phone") {
-        preData[field.name] = phoneFormatted ?? "";
-      } else {
-        preData[field.name] = trimmed[field.name];
+      const value = field.type === "phone" ? (phoneFormatted ?? "") : trimmed[field.name];
+      // An optional field left blank submits "". It must not erase a prefill.
+      const blank = value === "" || value === undefined;
+      if (!blank || !(field.name in preData)) {
+        preData[field.name] = value;
       }
     }
 

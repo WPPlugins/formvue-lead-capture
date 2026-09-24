@@ -83,7 +83,12 @@ function resolveAttribution(options: BaseOptions): ResolvedAttribution {
  */
 const DEVICE_BOUND_METADATA_KEYS = new Set(["fbp"]);
 
-function buildShareUrl(shareOrigin: string, formId: string, attribution: ResolvedAttribution): string {
+function buildShareUrl(
+  shareOrigin: string,
+  formId: string,
+  attribution: ResolvedAttribution,
+  prefill: Record<string, string>,
+): string {
   const base = `${shareOrigin}/${formId}`;
   const params = new URLSearchParams();
 
@@ -99,6 +104,12 @@ function buildShareUrl(shareOrigin: string, formId: string, attribution: Resolve
     params.set(key, value);
   }
 
+  // The mobile link opens the form with no submission. The URL is the only
+  // path for the prefill there.
+  for (const [key, value] of Object.entries(prefill)) {
+    params.set(key, value);
+  }
+
   const qs = params.toString();
   return qs ? `${base}?${qs}` : base;
 }
@@ -109,15 +120,17 @@ function resolveBase(options: BaseOptions): BaseConfig {
   const logoParams = new URLSearchParams({ formId: options.formId, fill: logoFill }).toString();
   const attribution = resolveAttribution(options);
   const { apiUrl, shareUrl: shareOrigin } = resolveOrigins(options.dev);
+  const prefill = { ...options.prefill };
 
   return {
     formId: options.formId,
     embedApiUrl: shareOrigin,
-    shareUrl: buildShareUrl(shareOrigin, options.formId, attribution),
+    shareUrl: buildShareUrl(shareOrigin, options.formId, attribution, prefill),
     logoUrl: `${apiUrl}/logo.svg?${logoParams}`,
     locale: options.locale ?? DEFAULTS.locale,
     embed: collectContext(options._platform ?? DEFAULTS.platform),
     attribution,
+    prefill,
     mobileNewTab: options.mobileNewTab,
     _formConfig: options._formConfig,
     preview: options.preview,

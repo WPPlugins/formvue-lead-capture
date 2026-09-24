@@ -4,7 +4,7 @@ Tags: lead capture, contact form, video, phone, popup
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.3.2
+Stable tag: 2.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,7 +43,8 @@ This plugin connects to the FormVue service (operated by FormVue) to capture and
 What is sent, and when:
 
 * When a widget is shown, an impression event and, on interaction, a click event are sent to `https://formvue.com` (proxied to FormVue's API). Each event includes the configured Form ID, optional campaign/UTM attribution, the page URL, page title, referrer, and screen width.
-* These same two events also carry the Extra Params you set on the widget or on the settings page, and — when query-param passthrough is on — the query parameters from the page URL. Both are sent when the widget renders, before the visitor submits anything. Do not put personal or confidential values in the Extra Params field.
+* When query-param passthrough is on, these same two events also carry the query parameters from the page URL. They are sent when the widget renders, before the visitor submits anything.
+* The Extra Params you set on the widget or on the settings page are sent only with the submission and in the form link, as prefilled answers. They are not sent with impression or click events. Do not put personal or confidential values in the Extra Params field.
 * When a visitor submits the form (e.g. a phone number or contact fields), those values are sent to `https://formvue.com` to create a lead and trigger the SMS/email with the personalized form link.
 * The widget logo image is loaded from `https://api.formvue.com`.
 
@@ -121,6 +122,10 @@ No. The widget runtime is bundled inside the plugin and served from your own sit
 3. The global defaults settings page (Settings → FormVue).
 
 == Changelog ==
+
+= 2.3.3 =
+* Fix Extra Params so they prefill the form when a visitor submits a phone number on desktop
+* Stop sending Extra Params with impression and click events
 
 = 2.3.2 =
 * Add an Extra Params field to every widget, the Settings page, and the Elementor and Divi controls — give it a query string such as `service_type=permanent_architectural_lighting` and the form opens with those values prefilled

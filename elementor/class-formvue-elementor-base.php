@@ -207,7 +207,7 @@ abstract class FVLC_Elementor_Base extends \Elementor\Widget_Base
             'label'       => __('Extra Params', 'formvue-lead-capture'),
             'type'        => \Elementor\Controls_Manager::TEXT,
             'placeholder' => 'service_type=permanent_architectural_lighting&city=austin',
-            'description' => __('A query string that prefills the form. Page query params are merged in first; these values win on a shared key.', 'formvue-lead-capture'),
+            'description' => __('A query string that prefills the form. Each key must match a field name on the form.', 'formvue-lead-capture'),
         ]);
     }
 

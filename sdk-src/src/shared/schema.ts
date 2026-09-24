@@ -39,6 +39,12 @@ export const baseOptionsSchema = v.object({
   formId: v.pipe(v.string(), v.minLength(1)),
   locale: v.optional(v.string()),
   attribution: v.optional(attributionSchema),
+  /**
+   * Answers to prefill, keyed by form field name. Sent as `preData` with the
+   * submission and added to the form URL. Do not merge it with
+   * `attribution.metadata`: tracking keys must not reach the form fields.
+   */
+  prefill: v.optional(v.record(v.string(), v.string())),
   /** Open the form in a new tab on mobile. Defaults to inline=true, modal=false. */
   mobileNewTab: v.optional(v.boolean()),
   /**

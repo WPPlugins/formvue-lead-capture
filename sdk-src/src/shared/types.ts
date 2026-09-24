@@ -37,6 +37,8 @@ export interface BaseConfig {
   locale: string;
   embed: EmbedContext;
   attribution: ResolvedAttribution;
+  /** Answers keyed by form field name; sent as `preData`. */
+  prefill: Record<string, string>;
   /** Whether the mobile form link opens in a new tab. Undefined = per-mode default. */
   mobileNewTab?: boolean;
   /** @internal Builder preview — short-circuits the server form-embed fetch. */

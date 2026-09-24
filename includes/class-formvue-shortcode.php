@@ -258,6 +258,16 @@ class FVLC_Shortcode
             $options['attribution'] = $attribution;
         }
 
+        // Keep prefill out of attribution metadata. Tracking keys must not
+        // reach the form fields.
+        $prefill = array_merge(
+            self::parse_params($settings['params'] ?? ''),
+            self::parse_params($atts['params'] ?? '')
+        );
+        if (!empty($prefill)) {
+            $options['prefill'] = $prefill;
+        }
+
         // Button-appearance options only apply to inline/modal
         if ($is_button) {
             self::apply_button_appearance($options, $atts, $settings, $mode, $provided);
@@ -457,16 +467,6 @@ class FVLC_Shortcode
         $pass_query_params = self::tri_state($atts['pass_query_params'] ?? '', $settings['pass_query_params'] ?? '');
         if ($pass_query_params !== null) {
             $attribution['passQueryParams'] = $pass_query_params;
-        }
-
-        // Attribution metadata is the same channel the SDK uses for params read
-        // off the page URL.
-        $params = array_merge(
-            self::parse_params($settings['params'] ?? ''),
-            self::parse_params($atts['params'] ?? '')
-        );
-        if (!empty($params)) {
-            $attribution['metadata'] = $params;
         }
 
         return $attribution;
