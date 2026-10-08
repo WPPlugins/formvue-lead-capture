@@ -76,11 +76,128 @@ describe("evaluateCondition", () => {
 
 describe("reachableScreenIds", () => {
   it("takes the default edge while the question is unanswered", () => {
-    expect([...reachableScreenIds(navigation, {})]).toEqual(["intro", "install", "phone"]);
+    expect(reachableScreenIds(navigation, {})).toEqual(new Set(["intro", "install", "phone"]));
   });
 
   it("follows the branch the answer selects", () => {
-    expect([...reachableScreenIds(navigation, { install: "diy" })]).toEqual(["intro", "install", "measuring", "phone"]);
+    expect(reachableScreenIds(navigation, { install: "diy" })).toEqual(new Set(["intro", "install", "measuring", "phone"]));
+  });
+
+  it("shows where branches converge before the question that splits them is answered", () => {
+    // The glass-quote form: both service answers lead on to the name and
+    // address, and the question has no default edge.
+    const converging: FormEmbedNavigation = {
+      entryScreenId: "entry",
+      edges: [
+        { id: "1", sourceScreenId: "entry", targetScreenId: "service", priority: 0 },
+        { id: "2", sourceScreenId: "service", targetScreenId: "cutting", priority: 1, condition: equal("service", "cutting") },
+        { id: "3", sourceScreenId: "service", targetScreenId: "other", priority: 2, condition: equal("service", "other") },
+        { id: "4", sourceScreenId: "cutting", targetScreenId: "cutting_details", priority: 0 },
+        { id: "5", sourceScreenId: "cutting_details", targetScreenId: "name", priority: 0 },
+        { id: "6", sourceScreenId: "other", targetScreenId: "name", priority: 0 },
+        { id: "7", sourceScreenId: "name", targetScreenId: "address", priority: 0 },
+      ],
+    };
+
+    expect(reachableScreenIds(converging, {})).toEqual(new Set(["entry", "service", "name", "address"]));
+    expect(reachableScreenIds(converging, { service: "cutting" })).toEqual(new Set([
+      "entry", "service", "cutting", "cutting_details", "name", "address",
+    ]));
+  });
+
+  it("follows an answered question with no match to its default edge", () => {
+    expect(reachableScreenIds(navigation, { install: "other" })).toEqual(new Set(["intro", "install", "phone"]));
+  });
+
+  it("decides each question on its own when several are unanswered", () => {
+    const nested: FormEmbedNavigation = {
+      entryScreenId: "a",
+      edges: [
+        { id: "1", sourceScreenId: "a", targetScreenId: "b", priority: 0, condition: equal("a", "x") },
+        { id: "2", sourceScreenId: "a", targetScreenId: "c", priority: 1 },
+        { id: "3", sourceScreenId: "b", targetScreenId: "d", priority: 0, condition: equal("b", "y") },
+        { id: "4", sourceScreenId: "b", targetScreenId: "e", priority: 1 },
+        { id: "5", sourceScreenId: "d", targetScreenId: "e", priority: 0 },
+        { id: "6", sourceScreenId: "c", targetScreenId: "e", priority: 0 },
+      ],
+    };
+
+    expect(reachableScreenIds(nested, {})).toEqual(new Set(["a", "e"]));
+    expect(reachableScreenIds(nested, { a: "x" })).toEqual(new Set(["a", "b", "e"]));
+    expect(reachableScreenIds(nested, { a: "x", b: "y" })).toEqual(new Set(["a", "b", "d", "e"]));
+  });
+
+  it("drops a branch an answer already rules out", () => {
+    // `pro AND size = large` can't match once the visitor said DIY, even with
+    // `size` unanswered — so it can't take them past the address.
+    const ruledOut: FormEmbedNavigation = {
+      entryScreenId: "service",
+      edges: [
+        {
+          id: "1",
+          sourceScreenId: "service",
+          targetScreenId: "done",
+          priority: 0,
+          condition: {
+            all: [
+              { path: "$.service", operator: "equal", value: "pro" },
+              { path: "$.size", operator: "equal", value: "large" },
+            ],
+          },
+        },
+        { id: "2", sourceScreenId: "service", targetScreenId: "address", priority: 1 },
+        { id: "3", sourceScreenId: "address", targetScreenId: "done", priority: 0 },
+      ],
+    };
+
+    expect(reachableScreenIds(ruledOut, { service: "diy" })).toEqual(new Set(["service", "address", "done"]));
+    expect(reachableScreenIds(ruledOut, {})).toEqual(new Set(["service", "done"]));
+  });
+
+  it("keeps the screens after a loop's exit, whichever branch reaches it", () => {
+    // a splits on an unanswered question into b or c; b leads to c, and c
+    // either loops back to b ("add another") or exits to d.
+    for (const order of [["b", "c"], ["c", "b"]]) {
+      const loop: FormEmbedNavigation = {
+        entryScreenId: "a",
+        edges: [
+          { id: "1", sourceScreenId: "a", targetScreenId: order[0], priority: 0, condition: equal("a", "x") },
+          { id: "2", sourceScreenId: "a", targetScreenId: order[1], priority: 1, condition: equal("a", "y") },
+          { id: "3", sourceScreenId: "b", targetScreenId: "c", priority: 0 },
+          { id: "4", sourceScreenId: "c", targetScreenId: "b", priority: 0, condition: equal("again", "yes") },
+          { id: "5", sourceScreenId: "c", targetScreenId: "d", priority: 1 },
+        ],
+      };
+      expect(reachableScreenIds(loop, {})).toEqual(new Set(["a", "c", "d"]));
+      // Taking the branch into b passes every screen; the one into c skips b.
+      const intoB = order[0] === "b" ? "x" : "y";
+      expect(reachableScreenIds(loop, { a: intoB, again: "no" })).toEqual(new Set(["a", "b", "c", "d"]));
+    }
+  });
+
+  it("stays fast when unanswered splits pile up and loop back", () => {
+    // 30 diamonds in a row, each splitting on an unanswered question, then a
+    // loop back to the start. Walking every path would be 2^30 walks.
+    const edges: FormEmbedNavigation["edges"] = [];
+    for (let i = 0; i < 30; i++) {
+      edges.push(
+        { id: `l${i}`, sourceScreenId: `s${i}`, targetScreenId: `l${i}`, priority: 0, condition: equal(`q${i}`, "l") },
+        { id: `r${i}`, sourceScreenId: `s${i}`, targetScreenId: `r${i}`, priority: 1, condition: equal(`q${i}`, "r") },
+        { id: `lj${i}`, sourceScreenId: `l${i}`, targetScreenId: `s${i + 1}`, priority: 0 },
+        { id: `rj${i}`, sourceScreenId: `r${i}`, targetScreenId: `s${i + 1}`, priority: 0 },
+      );
+    }
+    edges.push(
+      { id: "back", sourceScreenId: "s30", targetScreenId: "s0", priority: 0, condition: equal("again", "yes") },
+      { id: "end", sourceScreenId: "s30", targetScreenId: "end", priority: 1 },
+    );
+
+    const started = performance.now();
+    const reached = reachableScreenIds({ entryScreenId: "s0", edges }, {});
+    expect(performance.now() - started).toBeLessThan(500);
+    expect(reached.has("s15")).toBe(true);
+    expect(reached.has("end")).toBe(true);
+    expect(reached.has("l15")).toBe(false);
   });
 
   it("ignores skip edges and stops on a cycle", () => {
@@ -92,7 +209,7 @@ describe("reachableScreenIds", () => {
         { id: "2", sourceScreenId: "b", targetScreenId: "a", priority: 0 },
       ],
     };
-    expect([...reachableScreenIds(cyclic, {})]).toEqual(["a", "b"]);
+    expect(reachableScreenIds(cyclic, {})).toEqual(new Set(["a", "b"]));
   });
 });
 

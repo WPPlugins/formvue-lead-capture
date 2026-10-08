@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FormVue — Lead Capture
  * Description: Add FormVue lead capture widgets (inline button, modal, contact, content) to your website. Works with Gutenberg, Elementor, Divi, and all page builders.
- * Version: 2.4.0
+ * Version: 2.4.1
  * Author: FormVue
  * Author URI: https://formvue.com
  * License: GPLv2 or later
@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FVLC_VERSION', '2.4.0');
+define('FVLC_VERSION', '2.4.1');
 define('FVLC_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('FVLC_PLUGIN_URL', plugin_dir_url(__FILE__));
 // Base URL for the bundled per-mode SDK scripts (formvue-{inline,modal,contact,content}.js),

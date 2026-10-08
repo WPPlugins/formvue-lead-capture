@@ -4,7 +4,7 @@ Tags: lead capture, contact form, video, phone, popup
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.4.0
+Stable tag: 2.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -129,6 +129,10 @@ No. The widget runtime is bundled inside the plugin and served from your own sit
 
 == Changelog ==
 
+= 2.4.1 =
+* Questions that every branch of a form leads to now show right away, before the question that branches is answered
+* A failed submit no longer clears the form: after a network or server error the visitor is back on the form with every answer, the picked address and its USPS check intact, and can submit again
+
 = 2.4.0 =
 * Address fields suggest matching street addresses as the visitor types. Picking one also sends the street, city, state, and ZIP with the lead, so a submission that never opens the form link still carries a structured address
 * A typed address that is not picked from the list settles on the suggestion it stands for, on Enter or on submit
@@ -172,6 +176,9 @@ No. The widget runtime is bundled inside the plugin and served from your own sit
 * Global settings page
 
 == Upgrade Notice ==
+
+= 2.4.1 =
+Fixes for branching forms and failed submits: shared questions show right away, and a failed submit keeps the visitor's answers.
 
 = 2.4.0 =
 Address fields suggest and verify street addresses, and forms follow their branching. Address verification uses a new external service (Lob, for USPS) — see "External services".

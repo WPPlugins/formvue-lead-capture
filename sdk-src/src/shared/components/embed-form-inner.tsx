@@ -20,6 +20,13 @@ interface EmbedFormInnerProps {
     addressPicks: ReadonlyMap<string, AddressPick>,
     addressVerification?: AddressVerificationRecordMap,
   ) => void;
+  /**
+   * A submit attempt starts, before validation and address verification.
+   * The previous attempt's error no longer describes the form: clear it here,
+   * or it stays in place of a validation message or beside a verification
+   * prompt that holds this attempt.
+   */
+  onSubmitAttempt?: () => void;
   /** Embed `prefill` answers; branching conditions can depend on them. */
   prefill?: Record<string, string>;
   /** Web proxy base for address search (`config.embedApiUrl`). */
@@ -53,6 +60,7 @@ export function EmbedFormInner({
   submitting,
   submitError,
   onSubmit,
+  onSubmitAttempt,
   prefill,
   addressSearchUrl,
   formClass,
@@ -196,6 +204,9 @@ export function EmbedFormInner({
   return (
     <Form of={form} id={formId} onSubmitCapture={() => {
       // Capture phase: runs before formisch reads and validates the values.
+      // Every attempt clears the previous one's error first, including one
+      // that validation or address verification then holds.
+      onSubmitAttempt?.();
       for (const autoSelect of addressAutoSelects.current.values()) autoSelect();
       revealFirstInvalidField();
     }} onSubmit={(output) => void submitVerified(output as Record<string, any>)} class={formClass ?? "flex flex-col gap-4 px-6 pt-5 pb-6 font-theme"}>

@@ -311,6 +311,7 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
     willRedirect: shouldRedirect,
     loadForm,
     handleFormSubmit,
+    clearSubmitError: () => setSubmitError(""),
     handleResend,
     submitResend,
   };

@@ -11,9 +11,9 @@ import type { FormEmbedConfig, FormEmbedField, FormEmbedNavigation, FormEmbedScr
  * (`src/shared/widget/utils/graph-navigation.ts`) and its condition evaluator
  * (`src/lib/graph/graph-utils.ts`) — keep them in sync.
  *
- * Screens the embed doesn't show are walked through too: their questions are
- * unanswered, so their conditional edges fail and the walk takes the default.
- * A branch screen picked without the question that leads to it is therefore
+ * Screens the embed doesn't show are walked through too. Their questions are
+ * unanswered, so the walk keeps only what every branch from them leads to. A
+ * branch screen picked without the question that leads to it is therefore
  * never reached — the form author has to include that question.
  */
 
@@ -41,11 +41,14 @@ function resolvePath(data: Answers, path: unknown): unknown {
     );
 }
 
-function evaluateLeaf(leaf: ConditionLeaf, answers: Answers): boolean {
+/** A condition's outcome; `undefined` while it reads a question nobody has answered yet. */
+type Outcome = boolean | undefined;
+
+function evaluateLeaf(leaf: ConditionLeaf, answers: Answers): Outcome {
   if (typeof leaf.path !== "string" || typeof leaf.operator !== "string") return false;
 
   const value = resolvePath(answers, leaf.path);
-  if (value === undefined) return false;
+  if (value === undefined) return undefined;
 
   switch (leaf.operator) {
     case "equal":
@@ -73,46 +76,138 @@ function evaluateLeaf(leaf: ConditionLeaf, answers: Answers): boolean {
   }
 }
 
-/** json-rules-engine `all`/`any` condition. Never throws — a malformed condition doesn't match. */
-export function evaluateCondition(condition: unknown, answers: Answers): boolean {
+/**
+ * json-rules-engine `all`/`any` condition, decided as far as the answers allow:
+ * `false` once an answered part rules it out, `true` once the answered parts
+ * settle it, `undefined` while it still hangs on an unanswered question.
+ * Never throws — a malformed condition is `false`.
+ */
+function conditionOutcome(condition: unknown, answers: Answers): Outcome {
   if (condition === null || typeof condition !== "object" || Array.isArray(condition)) return false;
 
   const group = condition as ConditionGroup;
-  if ("all" in group || "any" in group) {
-    const all = Array.isArray(group.all) ? group.all.every((c) => evaluateCondition(c, answers)) : true;
-    const any = Array.isArray(group.any) ? group.any.some((c) => evaluateCondition(c, answers)) : true;
-    return all && any;
-  }
+  if (!("all" in group || "any" in group)) return evaluateLeaf(condition as ConditionLeaf, answers);
 
-  return evaluateLeaf(condition as ConditionLeaf, answers);
+  let all: Outcome = true;
+  if (Array.isArray(group.all)) {
+    for (const child of group.all) {
+      const outcome = conditionOutcome(child, answers);
+      if (outcome === false) return false;
+      if (outcome === undefined) all = undefined;
+    }
+  }
+  let any: Outcome = true;
+  if (Array.isArray(group.any)) {
+    any = false;
+    for (const child of group.any) {
+      const outcome = conditionOutcome(child, answers);
+      if (outcome === true) {
+        any = true;
+        break;
+      }
+      if (outcome === undefined) any = undefined;
+    }
+  }
+  if (any === false) return false;
+  return all === true && any === true ? true : undefined;
 }
 
-function nextScreenId(screenId: string, navigation: FormEmbedNavigation, answers: Answers): string | null {
+/** json-rules-engine `all`/`any` condition. Never throws — a malformed condition doesn't match. */
+export function evaluateCondition(condition: unknown, answers: Answers): boolean {
+  return conditionOutcome(condition, answers) === true;
+}
+
+/**
+ * The screens a visitor may go to next, in the widget's edge order: the first
+ * matching conditional edge, else the default. While a condition hangs on an
+ * unanswered question, every route still open is listed — that edge, and the
+ * ones after it. A route that would dead-end is left out: the visitor answers
+ * so that some edge matches.
+ */
+function nextScreens(screenId: string, navigation: FormEmbedNavigation, answers: Answers): string[] {
   const outgoing = navigation.edges
     .filter((e) => e.sourceScreenId === screenId && e.label !== "skip")
     .sort((a, b) => a.priority - b.priority || a.id.localeCompare(b.id));
 
+  const open = new Set<string>();
   let fallback: string | null = null;
   for (const edge of outgoing) {
     if (!edge.condition) {
       fallback ??= edge.targetScreenId;
-    } else if (evaluateCondition(edge.condition, answers)) {
-      return edge.targetScreenId;
+      continue;
     }
+    const outcome = conditionOutcome(edge.condition, answers);
+    if (outcome === true) {
+      // Matches unless an earlier, undecided edge matches first.
+      open.add(edge.targetScreenId);
+      return [...open];
+    }
+    if (outcome === undefined) open.add(edge.targetScreenId);
   }
-  return fallback;
+  if (fallback) open.add(fallback);
+  return [...open];
 }
 
-/** Ids of the screens a visitor with these answers would pass through. */
+/**
+ * Ids of the screens a visitor with these answers is sure to pass through.
+ *
+ * Where the route hangs on an unanswered question, only the screens every
+ * open branch leads to count: the paths may converge on the same questions
+ * later (both answers lead on to the address), while a screen on one branch
+ * alone waits for the answer that picks it.
+ *
+ * Solved as a fixpoint over the reachable screens rather than by walking
+ * every path, which would double the work at each unanswered split.
+ */
 export function reachableScreenIds(navigation: FormEmbedNavigation, answers: Answers): Set<string> {
-  const reached = new Set<string>();
-  let current: string | null = navigation.entryScreenId;
-  // The visited check doubles as the cycle guard: a loop back can't add screens.
-  while (current && !reached.has(current)) {
-    reached.add(current);
-    current = nextScreenId(current, navigation, answers);
+  // Every screen the visitor may still reach, with its open routes.
+  const routes = new Map<string, string[]>();
+  const queue = [navigation.entryScreenId];
+  while (queue.length > 0) {
+    const id = queue.pop()!;
+    if (routes.has(id)) continue;
+    const next = nextScreens(id, navigation, answers);
+    routes.set(id, next);
+    queue.push(...next);
   }
-  return reached;
+
+  // A route counts only if the form can end along it — a loop with no way
+  // out is a dead end, not a path every visitor takes. A screen with nothing
+  // but such routes (a malformed graph) keeps them all, so nothing is hidden.
+  const ending = new Set([...routes].filter(([, next]) => next.length === 0).map(([id]) => id));
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const [id, next] of routes) {
+      if (!ending.has(id) && next.some((target) => ending.has(target))) {
+        ending.add(id);
+        grew = true;
+      }
+    }
+  }
+
+  // must(s) = {s} ∪ ⋂ must(t) over s's open routes, from "everything" down
+  // to the greatest fixpoint: the screens on every way to the end. Each pass
+  // only shrinks the sets, so it settles within as many passes as screens.
+  const ids = [...routes.keys()];
+  const must = new Map(ids.map((id) => [id, new Set(ids)]));
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const id of ids) {
+      const next = routes.get(id)!;
+      const ends = next.filter((target) => ending.has(target));
+      const [first, ...rest] = (ends.length > 0 ? ends : next).map((target) => must.get(target)!);
+      const result = new Set([id]);
+      for (const screen of first ?? []) {
+        if (rest.every((branch) => branch.has(screen))) result.add(screen);
+      }
+      if (result.size !== must.get(id)!.size) {
+        must.set(id, result);
+        changed = true;
+      }
+    }
+  }
+
+  return must.get(navigation.entryScreenId)!;
 }
 
 /**
