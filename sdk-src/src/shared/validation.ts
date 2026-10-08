@@ -94,6 +94,15 @@ export function getFieldSchema(
         v.number(MESSAGES.number),
       );
 
+    // The answer is whatever a pick puts there — street, city, state, ZIP and
+    // country — so a length limit authored for a short text box would refuse a
+    // valid suggestion. Required is the only rule.
+    case "address": {
+      return required
+        ? v.pipe(v.string(), v.nonEmpty(requiredMessage))
+        : v.optional(v.string());
+    }
+
     case "textarea":
     case "text": {
       const actions: v.PipeAction<string, string, v.BaseIssue<unknown>>[] = [];
@@ -126,17 +135,59 @@ export function getFieldSchema(
   }
 }
 
-export function buildFormSchema(fields: FormEmbedField[], consentRequired = false): v.GenericSchema {
+/**
+ * @param isVisible For branching forms: whether a field shows right now. A
+ *   hidden field is never validated — a required question on a branch the
+ *   visitor didn't take must not block the submit. It must judge the raw form
+ *   input, as rendering does: the values handed to the schema's checks are
+ *   already transformed (a blank number reads as `0`), so they could route
+ *   differently from what the visitor sees.
+ */
+export function buildFormSchema(
+  fields: FormEmbedField[],
+  consentRequired = false,
+  isVisible?: (name: string) => boolean,
+): v.GenericSchema {
   const entries: Record<string, v.GenericSchema> = {};
+  const branchChecks: v.PipeAction<any, any, v.BaseIssue<unknown>>[] = [];
 
   for (const field of fields) {
-    entries[field.name] = getFieldSchema(field.type, {
+    const schema = getFieldSchema(field.type, {
       required: field.required,
       minLength: field.minLength,
       maxLength: field.maxLength,
       fieldName: field.name,
       errorMessage: field.errorMessage,
     });
+
+    if (!isVisible) {
+      entries[field.name] = schema;
+      continue;
+    }
+
+    // Visibility depends on the other answers, which a field schema can't see.
+    // The field itself accepts anything (still transforming a valid value), and
+    // an object-level check — reported on the field — applies the real rules
+    // while it shows. `partialCheck` runs even when other fields are invalid,
+    // so its error appears alongside theirs.
+    entries[field.name] = v.union([schema, v.any()]);
+    let message = "";
+    branchChecks.push(
+      v.forward(
+        v.partialCheck(
+          [[field.name]] as any,
+          (input: any) => {
+            if (!isVisible(field.name)) return true;
+            const result = v.safeParse(schema, input[field.name]);
+            if (result.success) return true;
+            message = result.issues[0].message;
+            return false;
+          },
+          () => message,
+        ),
+        [field.name] as any,
+      ),
+    );
   }
 
   if (consentRequired) {
@@ -148,5 +199,6 @@ export function buildFormSchema(fields: FormEmbedField[], consentRequired = fals
     entries._consent = v.optional(v.boolean());
   }
 
-  return v.object(entries);
+  const object = v.object(entries);
+  return branchChecks.length > 0 ? v.pipe(object, ...branchChecks) : object;
 }

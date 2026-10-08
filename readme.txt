@@ -4,7 +4,7 @@ Tags: lead capture, contact form, video, phone, popup
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.3.3
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,11 +47,17 @@ What is sent, and when:
 * The Extra Params you set on the widget or on the settings page are sent only with the submission and in the form link, as prefilled answers. They are not sent with impression or click events. Do not put personal or confidential values in the Extra Params field.
 * When a visitor submits the form (e.g. a phone number or contact fields), those values are sent to `https://formvue.com` to create a lead and trigger the SMS/email with the personalized form link.
 * The widget logo image is loaded from `https://api.formvue.com`.
+* When a form has an address question, the address the visitor types is sent to `https://formvue.com` as they type, to suggest matching street addresses. FormVue looks the address up with Mapbox, so the typed text is passed on to Mapbox to find the suggestions. If the visitor picks a suggestion, its street, city, state, and ZIP are submitted with the lead.
+* When the form requires a verified address (set per form in FormVue), the address is checked with the US Postal Service when the visitor submits: its street, unit, city, state, and ZIP are sent to `https://formvue.com`, which verifies them with Lob (a USPS address-verification provider). The outcome is submitted with the lead. Forms that do not require a verified address send nothing for this.
 
 No data is sent until a widget actually renders on a page. The plugin itself loads no JavaScript from any third-party server — the widget runtime ships inside the plugin.
 
 * FormVue terms of service: https://formvue.com/legals/terms-of-service
 * FormVue privacy policy: https://formvue.com/legals/privacy
+* Mapbox terms of service: https://www.mapbox.com/legal/tos
+* Mapbox privacy policy: https://www.mapbox.com/legal/privacy
+* Lob terms of service: https://www.lob.com/terms
+* Lob privacy policy: https://www.lob.com/privacy
 
 == Third-party libraries ==
 
@@ -123,6 +129,12 @@ No. The widget runtime is bundled inside the plugin and served from your own sit
 
 == Changelog ==
 
+= 2.4.0 =
+* Address fields suggest matching street addresses as the visitor types. Picking one also sends the street, city, state, and ZIP with the lead, so a submission that never opens the form link still carries a structured address
+* A typed address that is not picked from the list settles on the suggestion it stands for, on Enter or on submit
+* Address verification: when the form requires it, the address is checked with USPS on submit. A missing street number or apartment is asked for right below the address; an address USPS cannot confirm shows one warning and goes through on the next submit. A verification outage never holds a lead
+* Forms follow their branching: a question shows only once the answer that leads to it is given, and questions on a branch the visitor did not take are neither required nor sent
+
 = 2.3.3 =
 * Fix Extra Params so they prefill the form when a visitor submits a phone number on desktop
 * Stop sending Extra Params with impression and click events
@@ -160,6 +172,9 @@ No. The widget runtime is bundled inside the plugin and served from your own sit
 * Global settings page
 
 == Upgrade Notice ==
+
+= 2.4.0 =
+Address fields suggest and verify street addresses, and forms follow their branching. Address verification uses a new external service (Lob, for USPS) — see "External services".
 
 = 2.3.1 =
 Clarifies the mobile contact-form handoff with quote-specific redirect messaging.

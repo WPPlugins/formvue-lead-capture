@@ -120,6 +120,8 @@ export interface FormLinkPayload {
   phoneNumber: string;
   utmSource: string;
   preData?: Record<string, unknown>;
+  /** Short id of the embed the link was requested from. */
+  embedId?: string;
   campaignId?: string;
   campaignSlug?: string;
   utm: ResolvedUtm;
@@ -136,7 +138,8 @@ export type FormEmbedFieldType =
   | "textarea"
   | "select"
   | "radio"
-  | "checkbox";
+  | "checkbox"
+  | "address";
 
 export interface FieldOption {
   label: string;
@@ -167,6 +170,23 @@ export interface FormEmbedScreen {
     type: "question";
     field: FormEmbedField;
   };
+}
+
+export interface FormEmbedEdge {
+  id: string;
+  sourceScreenId: string;
+  targetScreenId: string;
+  /** json-rules-engine `all`/`any` condition on answers by field name. Null = default edge. */
+  condition?: Record<string, unknown> | null;
+  priority: number;
+  /** `"skip"` edges back the widget's skip button; they never route answers. */
+  label?: string | null;
+}
+
+/** The branching graph of a graph-mode form. Absent for linear forms. */
+export interface FormEmbedNavigation {
+  entryScreenId: string;
+  edges: FormEmbedEdge[];
 }
 
 export interface CustomThemeColors {
@@ -214,11 +234,19 @@ export interface FormEmbedTextConfig {
 }
 
 export interface FormEmbedConfig {
+  /**
+   * The published form's minimum address resolution (platform, form-embeds
+   * `/p/{shortId}`). `street`/`building` turn on USPS verification of address
+   * fields; absent (an older platform) leaves it off.
+   */
+  minimumAddressResolution?: "state" | "zip" | "street" | "building";
   id: string;
   name: string;
   formId: string;
   customTheme?: CustomTheme;
   screens: FormEmbedScreen[];
+  /** Fields whose screen the visitor's answers don't reach are hidden. */
+  navigation?: FormEmbedNavigation | null;
   logo?: FormEmbedLogo;
   optInConsentRequired?: boolean;
   optInConsent?: string;

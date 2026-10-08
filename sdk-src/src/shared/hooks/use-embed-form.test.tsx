@@ -29,7 +29,11 @@ const FORM_CONFIG: FormEmbedConfig = {
   })),
 };
 
-function submit(prefill: Record<string, string>, values: Record<string, string>): FormLinkPayload {
+function submit(
+  prefill: Record<string, string>,
+  values: Record<string, string>,
+  submittedFields: FormEmbedField[] = FIELDS,
+): FormLinkPayload {
   const onPreviewSubmit = vi.fn();
   const config = resolveContactConfig({
     formId: "form_test",
@@ -48,7 +52,7 @@ function submit(prefill: Record<string, string>, values: Record<string, string>)
 
   const container = document.createElement("div");
   act(() => render(<Probe />, container));
-  act(() => form.handleFormSubmit(values, FIELDS));
+  act(() => form.handleFormSubmit(values, submittedFields));
 
   expect(onPreviewSubmit).toHaveBeenCalledTimes(1);
   return onPreviewSubmit.mock.calls[0][0];
@@ -81,5 +85,17 @@ describe("useEmbedForm submission", () => {
     const payload = submit({ city: "austin" }, { "first name": "Ryan", city: "", phone: "5126216356" });
 
     expect(payload.preData?.city).toBe("austin");
+  });
+
+  it("drops a prefill for an embed question on a branch the visitor didn't take", () => {
+    // `city` is hidden by branching, so the form submits without it.
+    const payload = submit(
+      { city: "austin", source: "Google" },
+      { "first name": "Ryan", phone: "5126216356" },
+      FIELDS.filter((f) => f.name !== "city"),
+    );
+
+    expect(payload.preData).not.toHaveProperty("city");
+    expect(payload.preData?.source).toBe("Google");
   });
 });

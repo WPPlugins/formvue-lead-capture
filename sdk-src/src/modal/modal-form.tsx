@@ -56,6 +56,8 @@ export function ModalForm({ config, containerRef }: ModalFormProps) {
         submitting={form.submitting}
         submitError={form.submitError}
         onSubmit={form.handleFormSubmit}
+        prefill={config.prefill}
+        addressSearchUrl={form.addressSearchUrl}
         formId="fv-embed-form"
         formClass="flex flex-col gap-6 px-9 py-6 border-t border-b border-theme-border font-theme"
         header={

@@ -1,5 +1,6 @@
 import { createApiClient } from "./api/client.js";
 import type { FormLinkPayload, FormEmbedConfig } from "./types.js";
+import type { components } from "./api/v1.js";
 import type { FormLinkResponse } from "./schema-types.js";
 
 export class FormVueApiError extends Error {
@@ -70,13 +71,40 @@ export async function fetchFormEmbed(
   throw new FormVueApiError(response.status, extracted.message, extracted.code);
 }
 
+type CreateFormLinkBody = components["schemas"]["CreateFormLinkDto"];
+
+/**
+ * Shapes the SDK payload as the platform's generated `CreateFormLinkDto`, so a
+ * payload field the platform does not accept fails to compile here. UTM keys
+ * the page did not carry are dropped rather than sent as undefined.
+ */
+export function toCreateFormLinkBody(payload: FormLinkPayload): CreateFormLinkBody {
+  const utm: Record<string, string> = {};
+  for (const [key, value] of Object.entries(payload.utm)) {
+    if (typeof value === "string") utm[key] = value;
+  }
+  return {
+    formId: payload.formId,
+    entityId: payload.entityId,
+    phoneNumber: payload.phoneNumber,
+    utmSource: payload.utmSource,
+    preData: payload.preData,
+    embedId: payload.embedId,
+    campaignId: payload.campaignId,
+    campaignSlug: payload.campaignSlug,
+    utm,
+    metadata: payload.metadata,
+    sendSMS: payload.sendSMS,
+  };
+}
+
 export async function submitPhoneNumber(
   embedApiUrl: string,
   payload: FormLinkPayload
 ): Promise<FormLinkResponse> {
   const client = createApiClient(embedApiUrl);
   const { data, error, response } = await client.POST("/api/v1/form-links", {
-    body: payload as any,
+    body: toCreateFormLinkBody(payload),
   });
 
   if (data) return data as unknown as FormLinkResponse;

@@ -100,6 +100,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/forms/{id}/import-screens": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["FormsController_importScreens"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/forms": {
         parameters: {
             query?: never;
@@ -132,6 +148,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/forms/favorites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FormsController_findFavorites"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/forms/{id}/favorite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["FormsController_addFavorite"];
+        delete: operations["FormsController_removeFavorite"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/forms/{id}": {
         parameters: {
             query?: never;
@@ -156,6 +204,58 @@ export interface paths {
             cookie?: never;
         };
         get: operations["FormsController_findOnePublic"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/forms/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["FormsController_publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/forms/{id}/discard-changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Discards the draft's unpublished edits: the live draft is overwritten with
+         *     the latest published version, so the editor shows what visitors see.
+         */
+        post: operations["FormsController_discardChanges"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/forms/{id}/graph-set-status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FormsController_getGraphSetStatus"];
         put?: never;
         post?: never;
         delete?: never;
@@ -228,6 +328,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/forms/{id}/submissions/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FormsController_exportSubmissions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/forms/{id}/links": {
         parameters: {
             query?: never;
@@ -236,6 +352,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["FormsController_getLinks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/forms/{id}/links-v2": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FormsController_getLinksV2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -372,6 +504,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/forms/{id}/branches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FormsController_getBranches"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/forms/{id}/default-pixels": {
         parameters: {
             query?: never;
@@ -413,7 +561,55 @@ export interface paths {
         };
         get: operations["AdminFormsController_list"];
         put?: never;
+        post: operations["AdminFormsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/forms/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminFormsController_getById"];
+        put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AdminFormsController_update"];
+        trace?: never;
+    };
+    "/api/v1/admin/forms/{id}/graph-set-status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminFormsController_getGraphSetStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/forms/{id}/generate-context": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminFormsController_generateContext"];
         delete?: never;
         options?: never;
         head?: never;
@@ -498,6 +694,22 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/accounts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminAccountsController_getOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AdminAccountsController_update"];
         trace?: never;
     };
     "/api/v1/form-entries": {
@@ -820,6 +1032,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/form-entries/cross-env-copy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Copy a form entry from another FormVue environment
+         * @description Pulls a FormEntry (form data, video references, integration responses, media) from the source environment over HTTP and creates a copy in the target form on this environment. Media and video references continue to point at the source environment storage. No integrations or notifications are fired.
+         */
+        post: operations["AdminFormEntriesController_crossEnvCopy"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/form-entries/{id}/fire-event": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Fire a conversion event for this entry, by hand
+         * @description Replays the lead send for an existing entry and returns what the provider said. The event is REAL: it reaches the customer live pixel and Meta counts it unless an event with the same id already arrived. Recorded as a `manual` dispatch row, so it never settles the entry and can be run more than once. Set force to send past the score threshold.
+         */
+        post: operations["AdminFormEntriesController_fireEvent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/form-entries": {
         parameters: {
             query?: never;
@@ -876,6 +1128,26 @@ export interface paths {
             cookie?: never;
         };
         get: operations["AdminFormEntriesController_getIntegrations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/form-entries/{id}/conversions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Every conversion FormVue reported for an entry
+         * @description Includes the dispatch log, the pixels the form reports to, the ServiceTitan follow-up state, and the providers nothing can send to. Holds raw click ids and provider error text, so it is superAdmin only.
+         */
+        get: operations["AdminFormEntriesController_getConversions"];
         put?: never;
         post?: never;
         delete?: never;
@@ -996,6 +1268,32 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/form-visits/{id}/videos/discard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description A prospect discarded one or more takes — delete them from Cloudflare.
+         *
+         *     The browser cannot: Cloudflare rejects the TUS terminate over CORS, so the
+         *     client swallows the failure and the superseded video stays in Stream
+         *     forever, billed, with nothing referencing it.
+         *
+         *     Always 200, never 404 on "nothing matched": a 404 here is precisely what
+         *     trains a client to ignore the response, which is how the orphans started.
+         */
+        post: operations["FormVisitsController_discardVideos"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/form-visits/{id}": {
         parameters: {
             query?: never;
@@ -1054,6 +1352,38 @@ export interface paths {
         get: operations["FormVisitsController_getActivities"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/form-visits/{id}/roomscan/token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["FormVisitsController_mintRoomScanToken"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/form-visits/{id}/roomscan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FormVisitsController_getRoomScan"];
+        put?: never;
+        post: operations["FormVisitsController_submitRoomScan"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1166,6 +1496,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["FormLinksController_resend"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/form-links/{id}/convert-to-entry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["FormLinksController_convertToEntry"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1652,6 +1998,477 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/integrations/servicetitan/connect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ServiceTitanController_connect"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/servicetitan/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ServiceTitanController_status"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/servicetitan/{connectionId}/booking-provider": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the ServiceTitan booking provider for a connection
+         * @description Returns the booking provider id (always) and human-readable name (when the ST listing scope is approved). The id comes from the JWT `booking_provider` claim captured at connect time. One connection = one booking provider.
+         */
+        get: operations["ServiceTitanController_getBookingProvider"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/microsoft/authorize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MicrosoftController_authorize"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/microsoft/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MicrosoftController_callback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/form-campaigns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["CampaignsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/form-campaigns/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["CampaignsController_findOne"];
+        put?: never;
+        post?: never;
+        delete: operations["CampaignsController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["CampaignsController_update"];
+        trace?: never;
+    };
+    "/api/v1/form-branches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["BranchesController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/form-branches/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["BranchesController_findOne"];
+        put?: never;
+        post?: never;
+        delete: operations["BranchesController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["BranchesController_update"];
+        trace?: never;
+    };
+    "/api/v1/form-default-pixels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["DefaultPixelsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/form-default-pixels/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["DefaultPixelsController_findOne"];
+        put?: never;
+        post?: never;
+        delete: operations["DefaultPixelsController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["DefaultPixelsController_update"];
+        trace?: never;
+    };
+    "/api/v1/marketing-provider-configs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MarketingProviderConfigsController_findAll"];
+        put?: never;
+        post: operations["MarketingProviderConfigsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/marketing-provider-configs/meta/connect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Check a Meta System User token against its pixel, then store it.
+         *
+         *     Returns the connection id only. Attach it to a `facebook_app` config with
+         *     the create or update route.
+         */
+        post: operations["MarketingProviderConfigsController_connectMeta"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/marketing-provider-configs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MarketingProviderConfigsController_findOne"];
+        put?: never;
+        post?: never;
+        /** @description Soft-deletes the config. For webhook providers this permanently invalidates the webhook URL built from webhookKey — a new config gets a new key. To pause a provider, set enabled=false instead. */
+        delete: operations["MarketingProviderConfigsController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["MarketingProviderConfigsController_update"];
+        trace?: never;
+    };
+    "/api/v1/marketing-provider-configs/{id}/forms/{formId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["MarketingProviderConfigsController_enrollForm"];
+        delete: operations["MarketingProviderConfigsController_unenrollForm"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GroupsController_findAll"];
+        put?: never;
+        post: operations["GroupsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/groups/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GroupsController_findOne"];
+        put?: never;
+        post?: never;
+        delete: operations["GroupsController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["GroupsController_update"];
+        trace?: never;
+    };
+    "/api/v1/groups/{id}/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GroupsController_getMembers"];
+        put?: never;
+        post: operations["GroupsController_addMembers"];
+        delete: operations["GroupsController_removeMembers"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/groups/{id}/forms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GroupsController_getForms"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/form-screens/edges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["FormScreensController_createEdge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/form-screens/edges/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["FormScreensController_deleteEdge"];
+        options?: never;
+        head?: never;
+        patch: operations["FormScreensController_updateEdge"];
+        trace?: never;
+    };
+    "/api/v1/form-screens/graph/{formId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FormScreensController_getFormGraph"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/form-screens/graph/{formId}/validate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Validates the full graph structure (reachability, terminal/SUCCESS rules,
+         *     path-to-SUCCESS, etc.) and returns 400 with a descriptive `graph` error if
+         *     invalid.
+         *
+         *     RELEASE GATE — FE CONTRACT: edge CRUD only runs lightweight per-edge checks,
+         *     so the persisted graph can be transiently invalid while the builder edits.
+         *     The frontend MUST call this endpoint and get a 2xx before switching a form
+         *     into (or keeping it in) graph mode for visitors. The backend does NOT
+         *     re-validate on the visit path — an unvalidated invalid graph can strand a
+         *     visitor mid-flow (unreachable screen / dead-end with no path to SUCCESS).
+         */
+        post: operations["FormScreensController_validateFormGraph"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/form-screens": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["FormScreensController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/form-screens/bulk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["FormScreensController_createMany"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/form-screens/form/{formId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FormScreensController_findByFormId"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/form-screens/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["FormScreensController_findOne"];
+        put?: never;
+        post?: never;
+        delete: operations["FormScreensController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["FormScreensController_update"];
+        trace?: never;
+    };
+    "/api/v1/form-screens/positions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["FormScreensController_updatePositions"];
+        trace?: never;
+    };
     "/api/v1/integrations/hubspot-app": {
         parameters: {
             query?: never;
@@ -1806,134 +2623,6 @@ export interface paths {
          * @description Fetches all lists (segments) from HubSpot for data source configuration
          */
         post: operations["HubspotAdminController_getLists"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/form-campaigns": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["CampaignsController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/form-campaigns/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["CampaignsController_findOne"];
-        put?: never;
-        post?: never;
-        delete: operations["CampaignsController_remove"];
-        options?: never;
-        head?: never;
-        patch: operations["CampaignsController_update"];
-        trace?: never;
-    };
-    "/api/v1/form-default-pixels": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["DefaultPixelsController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/form-default-pixels/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["DefaultPixelsController_findOne"];
-        put?: never;
-        post?: never;
-        delete: operations["DefaultPixelsController_remove"];
-        options?: never;
-        head?: never;
-        patch: operations["DefaultPixelsController_update"];
-        trace?: never;
-    };
-    "/api/v1/groups": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["GroupsController_findAll"];
-        put?: never;
-        post: operations["GroupsController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/groups/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["GroupsController_findOne"];
-        put?: never;
-        post?: never;
-        delete: operations["GroupsController_remove"];
-        options?: never;
-        head?: never;
-        patch: operations["GroupsController_update"];
-        trace?: never;
-    };
-    "/api/v1/groups/{id}/members": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["GroupsController_getMembers"];
-        put?: never;
-        post: operations["GroupsController_addMembers"];
-        delete: operations["GroupsController_removeMembers"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/groups/{id}/forms": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["GroupsController_getForms"];
-        put?: never;
-        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2492,6 +3181,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/webhooks/stripe-thin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WebhookController_stripeWebhookThin"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/webhooks/livekit": {
         parameters: {
             query?: never;
@@ -2565,7 +3270,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/form-screens": {
+    "/api/v1/n/{code}/open": {
         parameters: {
             query?: never;
             header?: never;
@@ -2574,37 +3279,21 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["FormScreensController_create"];
+        post: operations["SubmissionLinkController_open"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/v1/form-screens/bulk": {
+    "/api/v1/form-entries/{id}/viewers": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get?: never;
-        put?: never;
-        post: operations["FormScreensController_createMany"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/form-screens/form/{formId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["FormScreensController_findByFormId"];
+        get: operations["SubmissionTrackingController_getViewers"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2613,20 +3302,20 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/form-screens/{id}": {
+    "/api/v1/form-entries/{id}/notification-links": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["FormScreensController_findOne"];
+        get: operations["SubmissionTrackingController_getNotificationLinks"];
         put?: never;
         post?: never;
-        delete: operations["FormScreensController_remove"];
+        delete?: never;
         options?: never;
         head?: never;
-        patch: operations["FormScreensController_update"];
+        patch?: never;
         trace?: never;
     };
     "/api/v1/livekit/room-connect": {
@@ -2948,54 +3637,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/integrations/meta-conversions/authorize": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["MetaConversionsOAuthController_authorize"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/integrations/meta-conversions/callback": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["MetaConversionsOAuthController_callback"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/integrations/meta-conversions/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["MetaConversionsOAuthController_status"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/integrations/salesforce-app": {
         parameters: {
             query?: never;
@@ -3014,6 +3655,106 @@ export interface paths {
          * @description Receives calls from Salesforce when a user triggers form send from a record. Fetches record data, builds preData, creates a FormLink, and sends SMS. Requires X-API-Key header matching the integration apiKey.
          */
         post: operations["SalesforceAppController_handleSalesforceApp"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/salesforce-app/external-records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up FormEntry by Salesforce recordType+recordId
+         * @description Returns ExternalRecord rows tying a Salesforce record to a FormEntry. Auth via X-API-Key against the integration apiKey. Scoped to the caller integration’s Form; cross-form matches return 404.
+         */
+        get: operations["SalesforceAppController_lookupExternalRecord"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/salesforce-app/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List recent FormLinks org-wide (dashboard)
+         * @description Paginated family rollups (root + reminders) of Salesforce-originated FormLinks for the caller integration’s Form. Auth via X-API-Key; 404 when the key does not resolve an integration.
+         */
+        get: operations["SalesforceAppController_listDashboardLinks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/salesforce-app/leaderboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Sender leaderboard (dashboard)
+         * @description Links sent and submitted per Salesforce sender, with conversion rate. Rows with senderExternalId=null are the unattributed bucket (links created before sender attribution shipped). Names are resolved Salesforce-side by the caller.
+         */
+        get: operations["SalesforceAppController_getLeaderboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/salesforce-app/groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List FormVue Groups (dashboard location filter)
+         * @description Groups of the caller integration's account, for filtering the dashboard by branch/location.
+         */
+        get: operations["SalesforceAppController_getGroups"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/salesforce-app/link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create a FormLink for a phone number (no SF record required)
+         * @description Resolves the Form via X-API-Key and creates a FormLink with the provided phone number pre-populated. recordId/recordType optional for SF record association.
+         */
+        post: operations["SalesforceAppController_createLinkFromPhone"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3100,6 +3841,114 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/integrations/servicetitan/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Test ServiceTitan connection */
+        post: operations["ServiceTitanAdminController_testConnection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/servicetitan/fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Canonical ServiceTitan field-mapping schema for the settings UI
+         * @description Returns mappable booking-payload slots (`targets`), valid address sub-keys, default address mapping, _geocoded source hints, and enum option arrays in one payload. Replaces FE-side hardcoded ST_TARGETS / ST_ADDRESS_SLOTS / DEFAULT_ADDRESS_MAPPING / GEOCODED_SOURCE_HINTS constants. Other providers still return CrmFieldDescriptor[] from their /fields endpoint — ST returns a superset because its mapping surface (address directives, value maps, splits) needs more than a flat field list.
+         */
+        get: operations["ServiceTitanAdminController_getFields"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/servicetitan/booking-providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List ServiceTitan Booking Providers for the connected tenant */
+        get: operations["ServiceTitanAdminController_listBookingProviders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/servicetitan/business-units": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Business Units (requires Settings - Business Units Read scope) */
+        get: operations["ServiceTitanAdminController_listBusinessUnits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/servicetitan/job-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Job Types (requires Job Types Read scope) */
+        get: operations["ServiceTitanAdminController_listJobTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/servicetitan/debug": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Debug ST client_credentials exchange (admin-only)
+         * @description POSTs grant_type=client_credentials to auth.servicetitan.io/connect/token from the running app-server process. Returns the full upstream response plus diagnostics (Node version, fetch source) so we can compare against shell-based calls. Strip after the 403 issue is resolved.
+         */
+        get: operations["ServiceTitanAdminController_debugTokenExchange"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/integrations/gohighlevel/test": {
         parameters: {
             query?: never;
@@ -3149,7 +3998,7 @@ export interface paths {
         };
         /**
          * Get available GoHighLevel contact fields
-         * @description Returns the list of GoHighLevel contact fields available for field mapping configuration
+         * @description Returns the static list of GoHighLevel standard contact fields plus the location's actual custom fields (queried live from GoHighLevel). Custom fields are returned with name="customField:<fieldId>". Pass `formId` to scope the lookup to the form's accountId.
          */
         get: operations["GoHighLevelAdminController_getContactFields"];
         put?: never;
@@ -3194,6 +4043,154 @@ export interface paths {
         get: operations["ServiceFusionAdminController_getCustomerFields"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/microsoft/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Check Microsoft Teams connection status */
+        get: operations["MicrosoftAdminController_status"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/microsoft/chats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List chats available to the connected user
+         * @description Returns 1:1 and group chats from the connected user's perspective, ordered by most recent message. Meeting chats are excluded (noise). Teams team-channels are not included by design — different Graph endpoint and rarely used by customers.
+         */
+        get: operations["MicrosoftAdminController_listChats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/microsoft/notification-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List notification types this account can configure
+         * @description Internal-only notification types (e.g. payment_failed, abandoned_checkout) are filtered out for customer accounts. The same gate is enforced server-side on any write, so the client cannot bypass by sending an unlisted type.
+         */
+        get: operations["MicrosoftAdminController_listNotificationTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/microsoft/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send a test message to a Teams chat
+         * @description Posts an Adaptive Card to the given chatId to verify the integration and the chat selection. Returns the Graph messageId on success.
+         */
+        post: operations["MicrosoftAdminController_testPost"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/integrations/microsoft/disconnect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Disconnect Microsoft Teams from this account
+         * @description Soft-deletes the OAuthConnection. Any FormIntegration rows referencing it will start returning reconnect-required on next post; cleanup of those rows is handled by the same revoked-connection cleanup path used by other providers.
+         */
+        post: operations["MicrosoftAdminController_disconnect"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/internal/form-entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["InternalFormEntriesController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/internal/form-entries/restamp-entries-with-widget-responses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Touch entries whose widget responses are newer than the entry, so the
+         *     cursor feed above selects them again.
+         *
+         *     Two modes. Default compares timestamps: a child NEWER than its parent means
+         *     the parent never learned about it. That is the right ongoing predicate, and
+         *     it skips a child older than its parent on the sound inference that the
+         *     parent's own later bump already carried it to the consumer.
+         *
+         *     `responsesBefore=<ISO>` drops the inference for the ONE case where it
+         *     matters — the backlog. It re-stamps every entry with a widget response
+         *     written before the cutoff that has not been stamped since, which is exactly
+         *     the population stranded by shipping the inline touch, whatever their
+         *     relative timestamps are. Run it once with the deploy time.
+         *
+         *     Both modes are paged and idempotent: stamping moves the entry out of the
+         *     selected set, so re-running a repaired window is a no-op. Loop until
+         *     `remaining` is false.
+         */
+        post: operations["InternalFormEntriesController_restampEntriesWithWidgetResponses"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3278,6 +4275,342 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["ButtonImpressionsController_update"];
+        trace?: never;
+    };
+    "/api/v1/internal/cleanliness-analyses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create the analysis row for a run
+         * @description Always a fresh row, with no adopt short-circuit. An explicit rerun buys inference, which is a deliberate human action.
+         */
+        post: operations["CleanlinessInternalController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/internal/cleanliness-analyses/{id}/stage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Report stage progress and this stage’s spend
+         * @description Progress and cost only. No stage payload is stored, because nothing replays from one.
+         */
+        patch: operations["CleanlinessInternalController_recordStage"];
+        trace?: never;
+    };
+    "/api/v1/internal/cleanliness-analyses/{id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Deliver the result
+         * @description Triggers scope reconciliation, pricing, then publication or the review queue. Replaces the room and evidence sets, so a re-delivered result does not duplicate rows.
+         */
+        post: operations["CleanlinessInternalController_complete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/internal/cleanliness-analyses/{id}/fail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Report a terminal failure
+         * @description Usage is still recorded. A run that failed after buying the scout must report what it spent.
+         */
+        post: operations["CleanlinessInternalController_fail"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cleanliness-analyses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Review queue */
+        get: operations["CleanlinessController_findAll"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cleanliness-analyses/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One analysis with its rooms, evidence pointers and corrections
+         * @description Signed URLs are fetched one frame at a time, so a queue page does not mint dozens of signatures it may never use.
+         */
+        get: operations["CleanlinessController_findOne"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cleanliness-analyses/{id}/evidence/{frameId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Fetch one evidence frame
+         * @description Redirects to a short-lived signed CloudFront URL. A redirect rather than a JSON wrapper, so the frame works directly in an <img src> and the signed URL never has to pass through the browser's JavaScript.
+         */
+        get: operations["CleanlinessController_findEvidenceFrame"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cleanliness-analyses/{id}/corrections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record a human correction
+         * @description Append a correction. A corrected pricing input recalculates inline and returns
+         *     the new quote, so the reviewer does not save and reload.
+         */
+        post: operations["CleanlinessController_createCorrection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cleanliness-analyses/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Publish a reviewed estimate to the widget
+         * @description Publish after review. Flips `reviewState`, which lets the shared gate
+         *     admit the analysis without clearing `needsReview`.
+         */
+        post: operations["CleanlinessController_publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cleanliness-analyses/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reject a reviewed estimate
+         * @description The gate refuses a rejected analysis, so this keeps a bad quote off the widget.
+         */
+        post: operations["CleanlinessController_reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/form-entries/{id}/estimate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Replace the cleaning estimate for a submission
+         * @description An idempotent replace, so PUT. Without dryRun it writes a new IntegrationResponse and a new insights row; rows accumulate per adjustment and every reader resolves the newest per widgetId by createdAt. formEntry.formData is never written.
+         */
+        put: operations["EstimateController_replace"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/auth/methods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description POST rather than GET so the address stays out of URLs, access logs, browser
+         *     history and referrer headers. This endpoint reports whether an address uses SSO,
+         *     and the caller is not signed in.
+         */
+        post: operations["AuthWorkosController_getMethods"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/auth/sso/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AuthWorkosController_complete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/accounts/{accountId}/workos-sync/onboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WorkosSyncController_onboard"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/accounts/{accountId}/workos-sync/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WorkosSyncController_sync"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/accounts/{accountId}/workos-sync/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WorkosSyncController_pause"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/accounts/{accountId}/workos-sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["WorkosSyncController_status"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/accounts/{accountId}/workos-sync/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["WorkosSyncController_events"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/health": {
@@ -3870,13 +5203,6 @@ export interface components {
             /** @example https://example.com/path/to/file.jpg */
             readonly path: string;
         };
-        ThemeDto: {
-            primaryColor: string;
-            primaryTextColor: string;
-            secondaryColor: string;
-            secondaryTextColor: string;
-            borderRadius: number;
-        };
         AccountSubscriptionDto: {
             /**
              * @description Stripe customer ID
@@ -3909,9 +5235,11 @@ export interface components {
             deletedAt: string;
             teamName: string;
             isActive: boolean;
+            workosOrganizationId?: string;
             url?: string;
             industries?: string[];
             enableGroups?: boolean;
+            allowSmsList?: string[];
             subscription?: components["schemas"]["AccountSubscriptionDto"];
             founderAccount?: boolean;
         };
@@ -3923,10 +5251,19 @@ export interface components {
             updatedAt: string;
             name?: string;
             /** @enum {string} */
-            type: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos";
+            type: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos" | "reminder" | "decision" | "room_scan";
             config: Record<string, never>;
-            order: string;
+            /** @description Canvas position of the screen in the graph builder */
+            position?: Record<string, never> | null;
+            order?: string;
+            /** @default false */
+            isEntryPoint: boolean;
             formId: string;
+            /**
+             * @description Which navigation set this screen belongs to (linear or graph). Screens are fully separated by mode.
+             * @enum {string}
+             */
+            navigationMode: "linear" | "graph";
             isDynamic: boolean;
             /**
              * @description When true, screen is always hidden regardless of preData
@@ -3954,9 +5291,6 @@ export interface components {
             /** @example Submit a short video and we will get back to you within 24 hours. */
             readonly description: string;
             readonly image: components["schemas"]["FileType"];
-            readonly formSchema: Record<string, never>;
-            readonly uiSchema: Record<string, never>;
-            readonly theme: components["schemas"]["ThemeDto"];
             /** @example Thanks for your submission, we will get back to you soon! */
             readonly successMessage: string;
             /** @example https://example.com/thank-you */
@@ -3966,12 +5300,8 @@ export interface components {
             locale?: string;
             readonly optInConsentRequired: boolean;
             optInConsent?: string;
-            readonly enableScenes: boolean;
             readonly allowCameraFlip: boolean;
             readonly allowFileUpload: boolean;
-            readonly skipFormData: boolean;
-            allowAdhocPhotos?: boolean;
-            allowAdhocVideos?: boolean;
             /**
              * @default none
              * @enum {string}
@@ -3984,7 +5314,7 @@ export interface components {
             /** @enum {string} */
             videoSource: "livekit" | "uppy" | "webrtc" | "ant" | "pion" | "red5" | "cloudflare";
             /** @enum {number} */
-            videoRetentionDays: 30 | 60 | 90 | 365;
+            videoRetentionDays: 0 | 30 | 60 | 90 | 365;
             readonly videoPlaybackMuted: boolean;
             readonly videoPlaybackAutoPlay: boolean;
             /** @example You received a new FormVue submission for ${formShortName}. ${entryUrl} */
@@ -3995,6 +5325,8 @@ export interface components {
             context?: string;
             /** @description HTML embed code to show on form success */
             successEmbed?: string;
+            /** @description Per-form override for the media server URL. When set, the widget uses this instead of the env default. */
+            mediaServerUrl?: string | null;
             /**
              * @description UX version number for the form
              * @default 1
@@ -4002,6 +5334,8 @@ export interface components {
             uxVersion: number;
             readonly account: components["schemas"]["Account"];
             readonly accountId: string;
+            /** @description Subset of FormEntryStatus values selectable on entries of this form */
+            enabledStatuses?: ("open" | "in_progress" | "working" | "qualified" | "unqualified" | "no_bid" | "completed")[];
             /** @description Total number of submissions for this form */
             totalSubmissions?: number;
             /** @description Secret key used to encrypt/decrypt preData in form links (admin-only field, never exposed in public APIs) */
@@ -4018,11 +5352,17 @@ export interface components {
              * @default public
              * @enum {string}
              */
-            submissionAuthStrategy: "public" | "userAuthenticated";
+            submissionAuthStrategy?: "public" | "userAuthenticated";
             /** @description Widget version identifier for the form */
             widgetVersion?: string;
             /** @description FormBuilder Theme */
             customTheme?: Record<string, never>;
+            /**
+             * @description Navigation mode: linear (order-based) or graph (edge-based branching)
+             * @default linear
+             * @enum {string}
+             */
+            navigationMode?: "linear" | "graph";
             /** @description Form screen configurations (V2+ forms) */
             screens?: components["schemas"]["FormScreen"][];
             /**
@@ -4030,19 +5370,25 @@ export interface components {
              * @default street
              * @enum {string}
              */
-            minimumAddressResolution: "state" | "zip" | "street" | "building";
+            minimumAddressResolution?: "state" | "zip" | "street" | "building";
             /**
              * @description Enable re-engagement SMS for abandoned form submissions
              * @default false
              */
-            enableReengagementSMS: boolean;
+            enableReengagementSMS?: boolean;
             /**
              * @description Automatically submit abandoned form sessions after inactivity
              * @default false
              */
-            autoSubmitAbandonedSession: boolean;
+            autoSubmitAbandonedSession?: boolean;
+            /** @description Minutes after the reminder SMS before an unopened FormLink becomes a partial FormEntry. Null disables it. */
+            autoSubmitFormLinkAfterMinutes?: number | null;
+            /** @description User who created the form */
+            createdById?: string;
             campaigns?: Record<string, never>[];
             defaultPixels?: Record<string, never>[];
+            /** @description Whether the live draft has edits not yet published (editor indicator). Only populated on authenticated single-form fetches. */
+            hasUnpublishedChanges?: boolean;
         };
         TemplateResponseDto: {
             id: string;
@@ -4129,9 +5475,9 @@ export interface components {
             routeId: string;
             template: Record<string, never>;
             /** @default false */
-            published: boolean;
+            published?: boolean;
             /** @default 1.0 */
-            schemaVersion: string;
+            schemaVersion?: string;
             /** @description Path to the email template HBS file for user receipts */
             mailTemplatePath?: string;
             /** @description Custom theme configuration for the template */
@@ -4148,9 +5494,9 @@ export interface components {
             routeId?: string;
             template?: Record<string, never>;
             /** @default false */
-            published: boolean;
+            published?: boolean;
             /** @default 1.0 */
-            schemaVersion: string;
+            schemaVersion?: string;
             /** @description Path to the email template HBS file for user receipts */
             mailTemplatePath?: string;
             /** @description Custom theme configuration for the template */
@@ -4176,7 +5522,7 @@ export interface components {
          * @description Video retention period options
          * @enum {number}
          */
-        VideoRetentionDays: 30 | 60 | 90 | 365;
+        VideoRetentionDays: 0 | 30 | 60 | 90 | 365;
         VideoRetentionDaysDto: {
             videoRetentionDays: components["schemas"]["VideoRetentionDays"];
         };
@@ -4196,6 +5542,55 @@ export interface components {
         DatePeriodDto: {
             datePeriod: components["schemas"]["DatePeriod"];
         };
+        ImportFormScreensDto: {
+            /** @description Source form to copy screens/edges from. Accepts a form UUID or shortName. */
+            sourceFormId: string;
+            /**
+             * @description Navigation set to copy. Defaults to the source form's current mode. Must equal the target form's navigation mode.
+             * @enum {string}
+             */
+            navigationMode?: "linear" | "graph";
+            /**
+             * @description Copy edges along with screens.
+             * @default true
+             */
+            includeEdges?: boolean;
+            /**
+             * @description Re-host referenced Cloudflare Images assets into fresh URLs so the target no longer depends on the source form assets.
+             * @default false
+             */
+            rehostAssets?: boolean;
+            /**
+             * @description Validate and report what the import would delete and copy without writing anything.
+             * @default false
+             */
+            dryRun?: boolean;
+            /**
+             * @description Publish the target form after a successful import so the copied screens go live. Ignored on dry runs.
+             * @default true
+             */
+            publish?: boolean;
+        };
+        ImportFormScreensResponseDto: {
+            sourceFormId: string;
+            targetFormId: string;
+            /** @enum {string} */
+            navigationMode: "linear" | "graph";
+            /** @description True when nothing was written (dry run). */
+            dryRun: boolean;
+            /** @description Target screens in this mode removed by the import (or that a dry run would remove). */
+            screensDeleted: number;
+            /** @description Target edges in this mode removed by the import (or that a dry run would remove). */
+            edgesDeleted: number;
+            screensCopied: number;
+            edgesCopied: number;
+            /** @description Number of unique Cloudflare Images assets re-hosted (0 when rehostAssets is false). */
+            assetsRehosted: number;
+            /** @description Map of source screen id → newly created screen id. */
+            screenIdMap: Record<string, never>;
+            /** @description Version published after the import. Absent on dry runs or when publish=false. */
+            publishedVersion?: number;
+        };
         FileDto: {
             id: string;
             /**
@@ -4203,7 +5598,6 @@ export interface components {
              * @example 3de683f7-31e4-446a-0ffb-30d83e2a9b00
              */
             entityId: string;
-            path: string;
         };
         CreateFormDto: {
             /** @example Lead Form */
@@ -4213,9 +5607,6 @@ export interface components {
             /** @example Submit a short video and we will get back to you within 24 hours. */
             description?: string | null;
             image?: components["schemas"]["FileDto"] | null;
-            formSchema: Record<string, never>;
-            uiSchema: Record<string, never>;
-            theme?: components["schemas"]["ThemeDto"];
             /** @description Custom theme configuration for the form */
             customTheme?: Record<string, never>;
             /** @example Thanks for your submission, we will get back to you soon! */
@@ -4224,16 +5615,11 @@ export interface components {
             collectPreciseGeo?: boolean;
             locale?: string | null;
             /** @default false */
-            optInConsentRequired: boolean;
+            optInConsentRequired?: boolean;
             /** @description Opt-in consent text template with {{ account.teamName }} and {{ formShortName }} support for Twilio A2P compliance */
             optInConsent?: string | null;
-            /** @default false */
-            enableScenes: boolean;
             allowCameraFlip?: boolean;
             allowFileUpload?: boolean;
-            skipFormData?: boolean;
-            allowAdhocPhotos?: boolean;
-            allowAdhocVideos?: boolean;
             /** @example https://example.com/thank-you */
             successUrl?: string | null;
             /**
@@ -4250,8 +5636,11 @@ export interface components {
             defaultCameraFacingMode: "environment" | "user";
             /** @enum {string} */
             videoSource: "livekit" | "uppy" | "webrtc" | "ant" | "pion" | "red5" | "cloudflare";
-            /** @enum {number} */
-            videoRetentionDays: 30 | 60 | 90 | 365;
+            /**
+             * @description Omit to retain indefinitely (the default for new forms).
+             * @enum {number}
+             */
+            videoRetentionDays?: 0 | 30 | 60 | 90 | 365;
             videoPlaybackMuted?: boolean;
             videoPlaybackAutoPlay?: boolean;
             /**
@@ -4259,7 +5648,7 @@ export interface components {
              * @default You received a new FormVue submission for {{formShortName}}. {{entryUrl}}
              * @example You received a new FormVue submission for {{formShortName}}. {{entryUrl}}
              */
-            smsNotificationTemplate: string;
+            smsNotificationTemplate?: string;
             /** @description SMS template with {{url}} placeholder for FormLink invitations */
             smsLinkTemplate?: string;
             /** @description SMS template with {{url}} placeholder for FormLink reminders */
@@ -4268,6 +5657,8 @@ export interface components {
             context?: string | null;
             /** @description HTML embed code to show on form success */
             successEmbed?: string | null;
+            /** @description Per-form override for the media server URL. When set, the widget uses this instead of the env default. */
+            mediaServerUrl?: string | null;
             /**
              * @description UX version number for the form
              * @default 1
@@ -4280,19 +5671,22 @@ export interface components {
              * @default public
              * @enum {string}
              */
-            submissionAuthStrategy: "public" | "userAuthenticated";
+            submissionAuthStrategy?: "public" | "userAuthenticated";
             /**
              * @description Minimum address resolution required for geo collection (state, zip, street, building)
              * @default street
              * @enum {string}
              */
-            minimumAddressResolution: "state" | "zip" | "street" | "building";
+            minimumAddressResolution?: "state" | "zip" | "street" | "building";
             /** @default false */
-            enableReengagementSMS: boolean;
+            enableReengagementSMS?: boolean;
             /** @default false */
-            autoSubmitAbandonedSession: boolean;
+            autoSubmitAbandonedSession?: boolean;
+            /** @description Minutes after the reminder SMS before an unopened FormLink becomes a partial FormEntry. Null disables it. */
+            autoSubmitFormLinkAfterMinutes?: number | null;
+            /** @description Subset of FormEntryStatus values selectable on entries of this form */
+            enabledStatuses?: ("open" | "in_progress" | "working" | "qualified" | "unqualified" | "no_bid" | "completed")[];
             accountId: string;
-            account: components["schemas"]["Account"];
         };
         CreateFormAttemptDto: {
             readonly available: boolean;
@@ -4305,6 +5699,13 @@ export interface components {
             readonly hasNextPage: boolean;
             readonly totalCount: number;
             readonly totalPages: number;
+        };
+        FormFavorite: {
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            formId: string;
+            userId: string;
         };
         /**
          * @description Authentication strategy required for this token
@@ -4329,10 +5730,19 @@ export interface components {
             updatedAt: string;
             name?: string;
             /** @enum {string} */
-            type: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos";
+            type: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos" | "reminder" | "decision" | "room_scan";
             config: Record<string, never>;
-            order: string;
+            /** @description Canvas position of the screen in the graph builder */
+            position?: Record<string, never> | null;
+            order?: string;
+            /** @default false */
+            isEntryPoint: boolean;
             formId: string;
+            /**
+             * @description Which navigation set this screen belongs to (linear or graph). Screens are fully separated by mode.
+             * @enum {string}
+             */
+            navigationMode: "linear" | "graph";
             isDynamic: boolean;
             /**
              * @description When true, screen is always hidden regardless of preData
@@ -4347,6 +5757,27 @@ export interface components {
             deletedAt?: Record<string, never>;
             /** @description Whether this screen should be visible (false if pre-filled via predata) */
             visible?: boolean;
+        };
+        ScreenEdgeResponseDto: {
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            formId: string;
+            /** @enum {string} */
+            navigationMode: "linear" | "graph";
+            sourceScreenId: string;
+            targetScreenId: string;
+            condition?: Record<string, never>;
+            priority: number;
+            label?: string;
+        };
+        PublicAccountDto: {
+            id: string;
+            teamName: string;
+            url?: string;
+            enableGroups?: boolean;
         };
         PixelConfigDto: {
             /** @description Meta Pixel ID */
@@ -4373,7 +5804,7 @@ export interface components {
             /** @description The platform-specific event name (e.g., "Lead", "PageView", "CompleteRegistration") */
             platformEvent: string;
             /** @description JSONata firing rule. null = always fire when formEvent occurs */
-            firingRule?: string | null;
+            firingRule?: string;
             /** @description Custom data passed to the platform SDK */
             customData?: Record<string, never>;
         };
@@ -4402,8 +5833,6 @@ export interface components {
             source?: string;
             /** @description utm_medium equivalent */
             medium?: string;
-            /** @description Campaign-level JSONata firing rule. null = always active. */
-            firingRule?: string;
             /** @description JSONata rule controlling whether form-level default pixels fire via this campaign. null = defaults fire normally. */
             defaultPixelRule?: string;
             readonly pixels: components["schemas"]["FormCampaignPixel"][];
@@ -4428,26 +5857,20 @@ export interface components {
             deletedAt: string | null;
             formId: string;
         };
-        PublicFormDto: {
+        FormDetailResponseDto: {
             id: string;
             name: string;
             shortName: string;
             description?: string | null;
             image?: components["schemas"]["FileType"] | null;
-            formSchema: Record<string, never>;
-            uiSchema: Record<string, never>;
-            theme?: components["schemas"]["ThemeDto"];
             /** @description Custom theme configuration for the form */
             customTheme?: Record<string, never>;
             successMessage?: string | null;
             successUrl?: string | null;
             successEmbed?: string | null;
-            enableScenes?: boolean;
+            mediaServerUrl?: string | null;
             allowCameraFlip?: boolean;
             allowFileUpload?: boolean;
-            skipFormData?: boolean;
-            allowAdhocPhotos?: boolean;
-            allowAdhocVideos?: boolean;
             /** @enum {string} */
             defaultCameraFacingMode: "environment" | "user";
             /** @enum {string} */
@@ -4463,10 +5886,108 @@ export interface components {
             optInConsent?: string | null;
             publicAuthStrategy?: components["schemas"]["AuthStrategy"];
             submissionAuthStrategy?: components["schemas"]["SubmissionAuthStrategy"];
+            /**
+             * @description Navigation mode: linear (order-based) or graph (edge-based)
+             * @default linear
+             * @enum {string}
+             */
+            navigationMode?: "linear" | "graph";
             minimumAddressResolution?: components["schemas"]["MinimumAddressResolution"];
             screens?: components["schemas"]["FormScreenResponseDto"][];
-            campaigns?: components["schemas"]["FormCampaign"][];
-            defaultPixels?: components["schemas"]["FormDefaultPixel"][];
+            /** @description Graph navigation edges. Carried on the cached payload so the capture path (form-visits) renders the graph without a separate live read. */
+            edges?: components["schemas"]["ScreenEdgeResponseDto"][];
+            accountId: string;
+            account?: components["schemas"]["PublicAccountDto"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            collectGeoFromIP?: boolean;
+            smsNotificationTemplate?: string | null;
+            smsLinkTemplate?: string | null;
+            smsLinkReminderTemplate?: string | null;
+            userNotification: string;
+            defaultSort: string;
+            videoRetentionDays: number;
+            enabledStatuses?: ("open" | "in_progress" | "working" | "qualified" | "unqualified" | "no_bid" | "completed")[];
+            totalSubmissions?: number;
+            waterMarkId?: string | null;
+            enableReengagementSMS?: boolean;
+            autoSubmitAbandonedSession?: boolean;
+            autoSubmitFormLinkAfterMinutes?: number | null;
+            campaigns: components["schemas"]["FormCampaign"][];
+            defaultPixels: components["schemas"]["FormDefaultPixel"][];
+            hasUnpublishedChanges: boolean;
+            /**
+             * Format: date-time
+             * @description When the form was last published; null when it has never been published (so there is no live version to discard changes back to).
+             */
+            lastPublishedAt?: string | null;
+        };
+        PublicFormDto: {
+            id: string;
+            name: string;
+            shortName: string;
+            description?: string | null;
+            image?: components["schemas"]["FileType"] | null;
+            /** @description Custom theme configuration for the form */
+            customTheme?: Record<string, never>;
+            successMessage?: string | null;
+            successUrl?: string | null;
+            successEmbed?: string | null;
+            mediaServerUrl?: string | null;
+            allowCameraFlip?: boolean;
+            allowFileUpload?: boolean;
+            /** @enum {string} */
+            defaultCameraFacingMode: "environment" | "user";
+            /** @enum {string} */
+            videoSource: "livekit" | "uppy" | "webrtc" | "ant" | "pion" | "red5" | "cloudflare";
+            videoPlaybackMuted?: boolean;
+            videoPlaybackAutoPlay?: boolean;
+            uxVersion: number;
+            widgetVersion?: string | null;
+            collectPreciseGeo?: boolean;
+            locale?: string | null;
+            optInConsentRequired?: boolean;
+            /** @description Rendered opt-in consent text with account branding */
+            optInConsent?: string | null;
+            publicAuthStrategy?: components["schemas"]["AuthStrategy"];
+            submissionAuthStrategy?: components["schemas"]["SubmissionAuthStrategy"];
+            /**
+             * @description Navigation mode: linear (order-based) or graph (edge-based)
+             * @default linear
+             * @enum {string}
+             */
+            navigationMode?: "linear" | "graph";
+            minimumAddressResolution?: components["schemas"]["MinimumAddressResolution"];
+            screens?: components["schemas"]["FormScreenResponseDto"][];
+            /** @description Graph navigation edges. Carried on the cached payload so the capture path (form-visits) renders the graph without a separate live read. */
+            edges?: components["schemas"]["ScreenEdgeResponseDto"][];
+            accountId: string;
+            account?: components["schemas"]["PublicAccountDto"] | null;
+        };
+        PublishFormDto: {
+            /** @description Optional note describing this publish */
+            note?: string;
+        };
+        PublishedFormResponseDto: {
+            formId: string;
+            version: number;
+            /** Format: date-time */
+            publishedAt: string;
+        };
+        DiscardFormChangesResponseDto: {
+            formId: string;
+            /** @description The published version the draft was restored to */
+            version: number;
+            /** Format: date-time */
+            publishedAt: string;
+            /** @description Screens written back from the published version */
+            screensRestored: number;
+            /** @description Draft screens added since the publish that were removed */
+            screensRemoved: number;
+            /** @description Connections written back from the published version */
+            edgesRestored: number;
         };
         UpdateFormDto: {
             /** @example Lead Form */
@@ -4476,9 +5997,6 @@ export interface components {
             /** @example Submit a short video and we will get back to you within 24 hours. */
             description?: string | null;
             image?: components["schemas"]["FileDto"] | null;
-            formSchema?: Record<string, never>;
-            uiSchema?: Record<string, never>;
-            theme?: components["schemas"]["ThemeDto"];
             /** @description Custom theme configuration for the form */
             customTheme?: Record<string, never>;
             /** @example Thanks for your submission, we will get back to you soon! */
@@ -4487,34 +6005,32 @@ export interface components {
             collectPreciseGeo?: boolean;
             locale?: string | null;
             /** @default false */
-            optInConsentRequired: boolean;
+            optInConsentRequired?: boolean;
             /** @description Opt-in consent text template with {{ account.teamName }} and {{ formShortName }} support for Twilio A2P compliance */
             optInConsent?: string | null;
-            /** @default false */
-            enableScenes: boolean;
             allowCameraFlip?: boolean;
             allowFileUpload?: boolean;
-            skipFormData?: boolean;
-            allowAdhocPhotos?: boolean;
-            allowAdhocVideos?: boolean;
             /** @example https://example.com/thank-you */
             successUrl?: string | null;
             /**
              * @default none
              * @enum {string}
              */
-            userNotification: "promotional" | "none";
+            userNotification?: "promotional" | "none";
             /**
              * @default formSubmittedAt
              * @enum {string}
              */
-            defaultSort: "formSubmittedAt" | "score";
+            defaultSort?: "formSubmittedAt" | "score";
             /** @enum {string} */
             defaultCameraFacingMode?: "environment" | "user";
             /** @enum {string} */
             videoSource?: "livekit" | "uppy" | "webrtc" | "ant" | "pion" | "red5" | "cloudflare";
-            /** @enum {number} */
-            videoRetentionDays?: 30 | 60 | 90 | 365;
+            /**
+             * @description Omit to retain indefinitely (the default for new forms).
+             * @enum {number}
+             */
+            videoRetentionDays?: 0 | 30 | 60 | 90 | 365;
             videoPlaybackMuted?: boolean;
             videoPlaybackAutoPlay?: boolean;
             /**
@@ -4522,7 +6038,7 @@ export interface components {
              * @default You received a new FormVue submission for {{formShortName}}. {{entryUrl}}
              * @example You received a new FormVue submission for {{formShortName}}. {{entryUrl}}
              */
-            smsNotificationTemplate: string;
+            smsNotificationTemplate?: string;
             /** @description SMS template with {{url}} placeholder for FormLink invitations */
             smsLinkTemplate?: string;
             /** @description SMS template with {{url}} placeholder for FormLink reminders */
@@ -4531,11 +6047,13 @@ export interface components {
             context?: string | null;
             /** @description HTML embed code to show on form success */
             successEmbed?: string | null;
+            /** @description Per-form override for the media server URL. When set, the widget uses this instead of the env default. */
+            mediaServerUrl?: string | null;
             /**
              * @description UX version number for the form
              * @default 1
              */
-            uxVersion: number;
+            uxVersion?: number;
             /** @description Widget version identifier for the form */
             widgetVersion?: string | null;
             /**
@@ -4543,31 +6061,45 @@ export interface components {
              * @default public
              * @enum {string}
              */
-            submissionAuthStrategy: "public" | "userAuthenticated";
+            submissionAuthStrategy?: "public" | "userAuthenticated";
             /**
              * @description Minimum address resolution required for geo collection (state, zip, street, building)
              * @default street
              * @enum {string}
              */
-            minimumAddressResolution: "state" | "zip" | "street" | "building";
+            minimumAddressResolution?: "state" | "zip" | "street" | "building";
             /** @default false */
-            enableReengagementSMS: boolean;
+            enableReengagementSMS?: boolean;
             /** @default false */
-            autoSubmitAbandonedSession: boolean;
+            autoSubmitAbandonedSession?: boolean;
+            /** @description Minutes after the reminder SMS before an unopened FormLink becomes a partial FormEntry. Null disables it. */
+            autoSubmitFormLinkAfterMinutes?: number | null;
+            /** @description Subset of FormEntryStatus values selectable on entries of this form */
+            enabledStatuses?: ("open" | "in_progress" | "working" | "qualified" | "unqualified" | "no_bid" | "completed")[];
             accountId?: string;
             /** @description ID of the watermark to apply to videos in this form */
             waterMarkId?: string | null;
-            account?: components["schemas"]["Account"];
+            /**
+             * @description Switch the form between linear and graph navigation. Switching to graph bootstraps a separate graph screen set cloned from the linear screens; the linear set is preserved.
+             * @enum {string}
+             */
+            navigationMode?: "linear" | "graph";
+        };
+        GraphSetStatusDto: {
+            /** @description Whether a graph screen set has been cloned for this form */
+            exists: boolean;
+            /** @description Whether the linear screens changed after the graph set was cloned — promotion would rebuild the graph set */
+            stale: boolean;
         };
         FormGroupResponseDto: {
             groupId: string;
             groupName: string;
-            smsLinkTemplate?: string | null;
-            smsLinkReminderTemplate?: string | null;
+            smsLinkTemplate?: string;
+            smsLinkReminderTemplate?: string;
             /** @description Shareable form link with predata that routes submissions to this group via Cortex rules */
-            shareableLink?: string | null;
+            shareableLink?: string;
             /** @description Pre-populated data to include when creating form_links for this group. Use this when sending personalized SMS links. */
-            preData?: Record<string, never> | null;
+            preData?: Record<string, never>;
         };
         AssignGroupsDto: {
             /** @description Array of group IDs to assign to the form */
@@ -4588,7 +6120,7 @@ export interface components {
             name?: string;
         };
         SubmissionsGeoDataDto: {
-            form: components["schemas"]["Form"];
+            form: components["schemas"]["PublicFormDto"] | null;
             featureCollection: components["schemas"]["FeatureCollection"];
         };
         PublicUserResponseDto: {
@@ -4623,7 +6155,7 @@ export interface components {
              */
             cancelledAt?: string;
             readonly form: components["schemas"]["Form"];
-            utmSource: string;
+            utmSource?: string | null;
             metadata?: {
                 [key: string]: unknown;
             };
@@ -4649,16 +6181,20 @@ export interface components {
             formEntryId?: string;
             /** @description URL to access the form entry content if available */
             formEntryUrl?: string;
-            /** @description Timezone for scheduling SMS reminders (defaults to America/Los_Angeles) */
+            /** @description IANA timezone for scheduling SMS reminders. */
             timezone?: string;
             /** @description Pre-populated data from HubSpot contact */
-            preData?: Record<string, never>;
+            preData?: {
+                [key: string]: unknown;
+            };
             /** @description Origin group ID for tracking which franchise/group this link belongs to */
             groupId?: string;
             /** @description Resolved campaign ID. Set server-side from the inbound campaignSlug. */
             campaignId?: string;
             /** @description ID of the user who created this form link */
             createdById?: string;
+            /** @description External (Salesforce) User Id of the sender, canonical 15-char. Set server-side by the salesforce-app surface — never client-writable. */
+            createdByExternalId?: string;
             /** @description User who created this form link */
             createdBy?: components["schemas"]["PublicUserResponseDto"];
         };
@@ -4676,9 +6212,9 @@ export interface components {
             numVideosReceived?: number;
             videoIds?: unknown[][];
             logRocketUrl?: string;
-            /** @default false */
-            skipFormData: boolean;
-            readonly predata: Record<string, never>;
+            predata?: {
+                [key: string]: unknown;
+            };
             videoMap?: Record<string, never>;
             referrer?: string;
             ipAddress?: string;
@@ -4687,12 +6223,13 @@ export interface components {
             geoIpLatitude?: number;
             geoIpLongitude?: number;
             campaignId?: string;
+            campaign?: Record<string, never>;
         };
         /**
          * @default open
          * @enum {string}
          */
-        FormEntryStatus: "open" | "in_progress" | "completed";
+        FormEntryStatus: "open" | "in_progress" | "working" | "qualified" | "unqualified" | "no_bid" | "completed";
         FormEntryGroupAssignmentDto: {
             /** @description Assignment ID */
             id: string;
@@ -4708,6 +6245,24 @@ export interface components {
              */
             createdAt: string;
         };
+        FormFieldOptionDto: {
+            label: string;
+            value: string;
+            description?: string;
+        };
+        FormFieldDto: {
+            /** @description Field key as used in formData */
+            name: string;
+            /** @description Human-readable field label */
+            label: string;
+            /** @description Field type (text, email, phone, address, ...) */
+            type: string;
+            /** @description Zero-based position in the form as presented */
+            order: number;
+            /** @description Submitted value for this field */
+            value?: Record<string, never>;
+            options?: components["schemas"]["FormFieldOptionDto"][];
+        };
         FormEntryListResponseDto: {
             id: string;
             /** Format: date-time */
@@ -4717,6 +6272,7 @@ export interface components {
             /** Format: date-time */
             deletedAt: string | null;
             readonly formData: Record<string, never>;
+            fieldsSnapshot?: Record<string, never>[] | null;
             videoId?: string;
             /** @enum {string} */
             videoProvider?: "cloudflare" | "aws";
@@ -4732,10 +6288,16 @@ export interface components {
             formSubmitted?: boolean;
             /** Format: date-time */
             formSubmittedAt?: string | null;
+            /**
+             * Format: date-time
+             * @description When FormVue converted this entry into a lead without a submit press: an abandoned visit or an unopened link.
+             */
+            autoConvertedAt?: string | null;
             formId: string;
-            readonly form: components["schemas"]["Form"];
             formVisitId: string;
             readonly formVisit: components["schemas"]["FormVisit"];
+            formLinkId?: string | null;
+            readonly formLink: components["schemas"]["FormLink"];
             latitude?: number;
             longitude?: number;
             location?: components["schemas"]["Point"] | null;
@@ -4745,14 +6307,31 @@ export interface components {
             collectedVideos?: string[];
             status?: components["schemas"]["FormEntryStatus"];
             timezone?: string | null;
+            /** @description Form information */
+            form: components["schemas"]["PublicFormDto"];
             /** @description Summary from markdown integration response with widgetId "summary" */
             summary?: string;
             /** @description Score value from insights integration response with widgetId "sales-insights" */
             score?: string;
             /** @description Reference score value from insights integration response with widgetId "sales-insights" */
             referenceScore?: string;
+            /**
+             * @description Which widget supplied `score`. A lead score and a cleanliness score share the same range but not the same vocabulary, so a client cannot label the number without this. Absent when no score exists.
+             * @enum {string}
+             */
+            scoreMetric?: "sales-insights" | "cleanliness";
             /** @description Description from summary description */
             description?: string;
+            /**
+             * @description Human-readable attribution source resolved from the visit link, branch, UTM params or referrer. Also the value the `attribution` sort orders by.
+             * @example Embed Button
+             */
+            attribution?: string;
+            /**
+             * @description Where the row came from: a respondent submission, a lead converted from an unopened link, or an abandoned visit. Derived from the entry, not stored. Absent when the row predates any of them.
+             * @enum {string}
+             */
+            entrySource?: "submission" | "auto_link" | "auto_visit";
             /**
              * @description Groups this entry has been assigned to via Cortex routing
              * @example [
@@ -4766,6 +6345,8 @@ export interface components {
              *     ]
              */
             groupAssignments?: components["schemas"]["FormEntryGroupAssignmentDto"][];
+            /** @description Ordered, typed form fields with resolved values. Single source of truth for rendering submission data in the order it was presented. */
+            fields?: components["schemas"]["FormFieldDto"][];
         };
         PagedPaginationFormEntryListResponseDtoResponseDto: {
             readonly data: components["schemas"]["FormEntryListResponseDto"][];
@@ -4780,6 +6361,107 @@ export interface components {
             readonly hasNextPage: boolean;
             readonly totalCount: number;
             readonly totalPages: number;
+        };
+        FormLinkMemberDto: {
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            sendAt?: string | null;
+            /** Format: date-time */
+            sentAt?: string | null;
+            /** Format: date-time */
+            cancelledAt?: string | null;
+            error?: string | null;
+            /** @description 8-state per-link computed status (ERROR / CANCELLED / SCHEDULED / PENDING / SKIPPED / SENT / OPENED / SUBMITTED). */
+            status: string;
+            /**
+             * Format: date-time
+             * @description MAX(form_visit.createdAt) for THIS link (not the family).
+             */
+            openedAt?: string | null;
+            /** Format: date-time */
+            submittedAt?: string | null;
+            /** @description Latest submitted FormEntry id tied to THIS link. */
+            formEntryId?: string | null;
+            utmSource?: string | null;
+            campaignId?: string | null;
+            groupId?: string | null;
+            /** @description Data pre-populated on the link before the recipient opened the form (same shape as the eventual formData). Null when the link carried none. */
+            preData?: Record<string, never> | null;
+        };
+        FormLinkFamilyResponseDto: {
+            /** @description Root FormLink id (parentId IS NULL). */
+            formLinkId: string;
+            /**
+             * @description Rolled-up family lifecycle. Terminal states on the root (errored, cancelled) take precedence over submission states from reminders.
+             * @enum {string}
+             */
+            derivedStatus: "initial_pending" | "initial_scheduled" | "initial_skipped" | "initial_sent" | "initial_submitted" | "reminder_sent" | "reminder_submitted" | "initial_cancelled" | "initial_errored";
+            /** @description 8-state per-link status of the root FormLink. */
+            status: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            cancelledAt?: string | null;
+            phoneNumber?: string | null;
+            /** @description IANA timezone to use when rendering the family's timestamps. May be null, in which case clients should fall back to the viewer's local zone. */
+            timezone?: string | null;
+            /**
+             * Format: date-time
+             * @description MIN(form_visit.createdAt) across the family. Stable against re-clicks of older SMS sends — always reflects the original engagement.
+             */
+            openedAt?: string | null;
+            /**
+             * Format: date-time
+             * @description formSubmittedAt of the latest submitted FormEntry across the family (root + reminders).
+             */
+            submittedAt?: string | null;
+            /** @description Latest submitted FormEntry id across the family. */
+            formEntryId?: string | null;
+            /** @description Direct URL to view the submitted FormEntry: `/s/{formEntryId}`. Null when no submission exists yet. */
+            formEntryUrl?: string | null;
+            /** @description True when the latest submission belongs to a reminder rather than the root link. */
+            submittedViaReminder: boolean;
+            /** @description Number of reminder FormLinks under this root. */
+            reminderCount: number;
+            /**
+             * Format: date-time
+             * @description `sentAt` of the most recently delivered reminder. Null when no reminder has been delivered yet (all reminders pending / scheduled / skipped, or no reminders at all).
+             */
+            lastReminderSentAt?: string | null;
+            /** @description The root FormLink as a member (per-link fields only). */
+            parent: components["schemas"]["FormLinkMemberDto"];
+            /** @description Reminders ordered newest-first. */
+            reminders: components["schemas"]["FormLinkMemberDto"][];
+        };
+        PagedPaginationFormLinkFamilyResponseDtoResponseDto: {
+            readonly data: components["schemas"]["FormLinkFamilyResponseDto"][];
+            /** @example true */
+            readonly hasNextPage: boolean;
+            readonly totalCount: number;
+            readonly totalPages: number;
+        };
+        HttpErrorResponse: {
+            /**
+             * @description HTTP status code
+             * @example 401
+             */
+            status: number;
+            /**
+             * @description Error message
+             * @example Unauthorized
+             */
+            message?: string;
+            /**
+             * @description Error type/code
+             * @example Unauthorized
+             */
+            error?: string;
+            /** @description Field-specific validation errors */
+            errors?: Record<string, never>;
+            /** @description Additional error context data */
+            data?: Record<string, never>;
         };
         IntegrationReferenceImage: {
             id: string;
@@ -4857,8 +6539,7 @@ export interface components {
             readonly createdAt: string;
             /** Format: date-time */
             readonly updatedAt: string;
-            /** Format: date-time */
-            readonly deletedAt: string;
+            readonly deletedAt: Record<string, never>;
         };
         FormNotification: {
             id: string;
@@ -4915,7 +6596,7 @@ export interface components {
         GenerateContextResponseDto: {
             id: string;
             shortName: string;
-            context: string | null;
+            context: Record<string, never> | null;
             message?: string;
         };
         CreateWatermarkResponseDto: {
@@ -5030,6 +6711,12 @@ export interface components {
             id: string;
             teamName: string;
         };
+        AdminFormImageDto: {
+            id: string;
+            /** @description External image ID (e.g., Cloudflare image ID) */
+            entityId?: string | null;
+            path?: string | null;
+        };
         AdminFormResponseDto: {
             id: string;
             /** Format: date-time */
@@ -5045,9 +6732,26 @@ export interface components {
             videoSource: "livekit" | "uppy" | "webrtc" | "ant" | "pion" | "red5" | "cloudflare";
             uxVersion: number;
             widgetVersion?: string | null;
-            enableScenes?: boolean | null;
             optInConsentRequired: boolean;
+            /** @description Opt-in consent text shown to the prospect */
+            optInConsent?: string | null;
+            /** @enum {string} */
+            submissionAuthStrategy: "public" | "userAuthenticated";
+            /** @enum {string} */
+            navigationMode: "linear" | "graph";
+            /** @enum {string} */
+            minimumAddressResolution: "state" | "zip" | "street" | "building";
+            autoSubmitAbandonedSession: boolean;
+            autoSubmitFormLinkAfterMinutes: number | null;
+            enableReengagementSMS: boolean;
             account?: components["schemas"]["AdminFormAccountDto"] | null;
+            /** @description Additional context or instructions for the form */
+            context?: string | null;
+            image?: components["schemas"]["AdminFormImageDto"] | null;
+            /** @description Per-form override for the media server URL */
+            mediaServerUrl?: string | null;
+            /** @enum {number} */
+            videoRetentionDays: 0 | 30 | 60 | 90 | 365;
             /** @description Number of form entries (submitted + video ready) */
             entryCount: number;
             /** @description Number of form links */
@@ -5059,6 +6763,44 @@ export interface components {
             readonly hasNextPage: boolean;
             readonly totalCount: number;
             readonly totalPages: number;
+        };
+        AdminCreateFormDto: {
+            /** @example Lead Form */
+            name: string;
+            /** @example leads */
+            shortName: string;
+            /** @example 00000000-0000-0000-0000-000000000000 */
+            accountId: string;
+        };
+        AdminUpdateFormDto: {
+            name?: string;
+            /** @description Additional context or instructions for the form */
+            context?: string | null;
+            /** @description Per-form override for the media server URL */
+            mediaServerUrl?: string | null;
+            /** @enum {string} */
+            videoSource?: "livekit" | "uppy" | "webrtc" | "ant" | "pion" | "red5" | "cloudflare";
+            /**
+             * @description 0 retains indefinitely — no automatic deletion is scheduled.
+             * @enum {number}
+             */
+            videoRetentionDays?: 0 | 30 | 60 | 90 | 365;
+            uxVersion?: number;
+            widgetVersion?: string | null;
+            /** @enum {string} */
+            submissionAuthStrategy?: "public" | "userAuthenticated";
+            /**
+             * @description Switching to graph bootstraps a separate graph screen set cloned from the linear screens; the linear set is preserved.
+             * @enum {string}
+             */
+            navigationMode?: "linear" | "graph";
+            optInConsentRequired?: boolean;
+            optInConsent?: string | null;
+            /** @enum {string} */
+            minimumAddressResolution?: "state" | "zip" | "street" | "building";
+            autoSubmitAbandonedSession?: boolean;
+            autoSubmitFormLinkAfterMinutes?: number | null;
+            enableReengagementSMS?: boolean;
         };
         FileResponseDto: {
             readonly file: components["schemas"]["FileType"];
@@ -5136,6 +6878,61 @@ export interface components {
              *     ]
              */
             industries?: string[];
+            /**
+             * @description Phone numbers exempt from the per-form SMS rate limit. Server normalizes each entry to E.164 via libphonenumber-js; unparseable entries cause a 400.
+             * @example [
+             *       "+12025551234",
+             *       "+15555550100"
+             *     ]
+             */
+            allowSmsList?: string[];
+        };
+        PaymentMethodDto: {
+            /**
+             * @description Card brand (e.g., "visa", "mastercard")
+             * @example visa
+             */
+            brand?: string | null;
+            /**
+             * @description Last 4 digits of the card
+             * @example 4242
+             */
+            last4?: string | null;
+        };
+        StripeSubscriptionDto: {
+            /**
+             * @description Stripe subscription ID
+             * @example sub_1234567890
+             */
+            subscriptionId?: string | null;
+            /**
+             * @description Subscription status
+             * @example active
+             * @enum {string}
+             */
+            status: "active" | "canceled" | "incomplete" | "incomplete_expired" | "past_due" | "paused" | "trialing" | "unpaid" | "none";
+            /**
+             * @description Stripe price ID
+             * @example price_1234567890
+             */
+            priceId?: string | null;
+            /**
+             * @description Unix timestamp of current period start
+             * @example 1704067200
+             */
+            currentPeriodStart?: number | null;
+            /**
+             * @description Unix timestamp of current period end
+             * @example 1706745600
+             */
+            currentPeriodEnd?: number | null;
+            /**
+             * @description Whether subscription will be canceled at period end
+             * @example false
+             */
+            cancelAtPeriodEnd?: boolean;
+            /** @description Payment method information */
+            paymentMethod?: components["schemas"]["PaymentMethodDto"] | null;
         };
         AdminAccountResponseDto: {
             id: string;
@@ -5151,8 +6948,11 @@ export interface components {
             url?: string | null;
             industries?: string[] | null;
             enableGroups?: boolean | null;
+            /** @description E.164 phone numbers exempt from the per-form SMS rate limit */
+            allowSmsList: string[];
             /** @description Stripe subscription status */
             paymentStatus?: string | null;
+            stripeSubscription?: components["schemas"]["StripeSubscriptionDto"] | null;
             /** @description Number of users in this account */
             userCount: number;
             /** @description Number of forms in this account */
@@ -5164,6 +6964,16 @@ export interface components {
             readonly hasNextPage: boolean;
             readonly totalCount: number;
             readonly totalPages: number;
+        };
+        AdminUpdateAccountDto: {
+            teamName?: string;
+            isActive?: boolean;
+            enableGroups?: boolean;
+            url?: string;
+            industries?: string[];
+            allowSmsList?: string[];
+            /** @description Stripe Customer ID. Pass null to detach. Admin-only — never editable via /accounts/:id. */
+            stripeCustomerId?: string | null;
         };
         CreateFormEntryDto: {
             /** @default {} */
@@ -5191,6 +7001,9 @@ export interface components {
              *     ]
              */
             collectedVideos?: string[];
+            /** @description Ordered, typed fields as presented to the respondent (with values). Persisted on the entry so submissions always render in the correct order, independent of later form edits. */
+            fields?: components["schemas"]["FormFieldDto"][];
+            fieldsSnapshot?: components["schemas"]["FormFieldDto"][];
         };
         FormEntryCreateResponseDto: {
             id: string;
@@ -5201,6 +7014,7 @@ export interface components {
             /** Format: date-time */
             deletedAt: string | null;
             readonly formData: Record<string, never>;
+            fieldsSnapshot?: Record<string, never>[] | null;
             videoId?: string;
             /** @enum {string} */
             videoProvider?: "cloudflare" | "aws";
@@ -5216,10 +7030,17 @@ export interface components {
             formSubmitted?: boolean;
             /** Format: date-time */
             formSubmittedAt?: string | null;
+            /**
+             * Format: date-time
+             * @description When FormVue converted this entry into a lead without a submit press: an abandoned visit or an unopened link.
+             */
+            autoConvertedAt?: string | null;
             formId: string;
             readonly form: components["schemas"]["Form"];
             formVisitId: string;
             readonly formVisit: components["schemas"]["FormVisit"];
+            formLinkId?: string | null;
+            readonly formLink: components["schemas"]["FormLink"];
             latitude?: number;
             longitude?: number;
             location?: components["schemas"]["Point"] | null;
@@ -5287,6 +7108,14 @@ export interface components {
              */
             createdAt: string;
         };
+        FormVueAiWidgetsDto: {
+            /** @description The intent-to-buy score. Off for a cleaning form. */
+            salesInsights: boolean;
+            /** @description The short written summary of the walkthrough. */
+            summary: boolean;
+            /** @description The statement of work. */
+            statementOfWork: boolean;
+        };
         TemplateDataDto: {
             /**
              * @description Template JSON configuration
@@ -5342,6 +7171,10 @@ export interface components {
              */
             createdAt: string;
         };
+        BranchDto: {
+            id: string;
+            name: string;
+        };
         FormEntryResponseDto: {
             id: string;
             /** Format: date-time */
@@ -5351,6 +7184,7 @@ export interface components {
             /** Format: date-time */
             deletedAt: string | null;
             readonly formData: Record<string, never>;
+            fieldsSnapshot?: Record<string, never>[] | null;
             videoId?: string;
             /** @enum {string} */
             videoProvider?: "cloudflare" | "aws";
@@ -5366,10 +7200,16 @@ export interface components {
             formSubmitted?: boolean;
             /** Format: date-time */
             formSubmittedAt?: string | null;
+            /**
+             * Format: date-time
+             * @description When FormVue converted this entry into a lead without a submit press: an abandoned visit or an unopened link.
+             */
+            autoConvertedAt?: string | null;
             formId: string;
-            readonly form: components["schemas"]["Form"];
             formVisitId: string;
             readonly formVisit: components["schemas"]["FormVisit"];
+            formLinkId?: string | null;
+            readonly formLink: components["schemas"]["FormLink"];
             latitude?: number;
             longitude?: number;
             location?: components["schemas"]["Point"] | null;
@@ -5379,6 +7219,8 @@ export interface components {
             collectedVideos?: string[];
             status?: components["schemas"]["FormEntryStatus"];
             timezone?: string | null;
+            /** @description Form information */
+            form: components["schemas"]["PublicFormDto"];
             /**
              * @description Array of media items (photos, videos) associated with this form entry
              * @example [
@@ -5401,6 +7243,13 @@ export interface components {
             score?: string;
             /** @description Reference score value from insights integration response with widgetId "sales-insights" */
             referenceScore?: string;
+            /**
+             * @description Which widget supplied `score`. A lead score and a cleanliness score share the same range but not the same vocabulary, so a client cannot label the number without this. Absent when no score exists.
+             * @enum {string}
+             */
+            scoreMetric?: "sales-insights" | "cleanliness";
+            /** @description Which AI widgets to render. Booleans only — the integration settings behind them hold credentials and never leave the server. */
+            displayPolicy?: components["schemas"]["FormVueAiWidgetsDto"];
             /** @description Description from summary description as fallback */
             description?: string;
             /** @description Template data from access token (only present when accessing via token with templateId) */
@@ -5427,6 +7276,8 @@ export interface components {
              *     ]
              */
             pendingVideos?: string[];
+            /** @description Marketing branch / campaign attribution for this entry, derived from the FormVisit.campaign relation. Null when the visit had no campaign. */
+            branch?: components["schemas"]["BranchDto"] | null;
             /**
              * @description Groups this entry has been assigned to via Cortex routing
              * @example [
@@ -5440,6 +7291,13 @@ export interface components {
              *     ]
              */
             groupAssignments?: components["schemas"]["FormEntryGroupAssignmentDto"][];
+            /** @description Ordered, typed form fields with resolved values. Single source of truth for rendering submission data in the order it was presented. */
+            fields?: components["schemas"]["FormFieldDto"][];
+            /**
+             * @description Where the entry came from: a respondent submission, a lead converted from an unopened link, or an abandoned visit. Derived from the entry, not stored. Absent when the row predates any of them.
+             * @enum {string}
+             */
+            entrySource?: "submission" | "auto_link" | "auto_visit";
         };
         PagedPaginationFormEntryResponseDtoResponseDto: {
             readonly data: components["schemas"]["FormEntryResponseDto"][];
@@ -5457,6 +7315,7 @@ export interface components {
             /** Format: date-time */
             deletedAt: string | null;
             readonly formData: Record<string, never>;
+            fieldsSnapshot?: Record<string, never>[] | null;
             videoId?: string;
             /** @enum {string} */
             videoProvider?: "cloudflare" | "aws";
@@ -5472,10 +7331,17 @@ export interface components {
             formSubmitted?: boolean;
             /** Format: date-time */
             formSubmittedAt?: string | null;
+            /**
+             * Format: date-time
+             * @description When FormVue converted this entry into a lead without a submit press: an abandoned visit or an unopened link.
+             */
+            autoConvertedAt?: string | null;
             formId: string;
             readonly form: components["schemas"]["Form"];
             formVisitId: string;
             readonly formVisit: components["schemas"]["FormVisit"];
+            formLinkId?: string | null;
+            readonly formLink: components["schemas"]["FormLink"];
             latitude?: number;
             longitude?: number;
             location?: components["schemas"]["Point"] | null;
@@ -5540,10 +7406,13 @@ export interface components {
             readonly responseData: Record<string, never>;
             integrationId: string;
             readonly integration: components["schemas"]["FormIntegration"];
-            entryId: string;
+            entryId?: Record<string, never> | null;
             readonly entry: components["schemas"]["FormEntry"];
+            /** @description FormLink FK. Set on rows written by a partial-submission fire at FormLink creation; null on rows written by a full form submission. */
+            linkId?: Record<string, never> | null;
+            readonly link: components["schemas"]["FormLink"];
             /** @enum {string} */
-            status: "pending" | "processing" | "completed" | "failed";
+            status: "pending" | "processing" | "completed" | "failed" | "skipped";
             readonly markdownResponses: components["schemas"]["MarkdownIntegrationResponse"][];
             readonly imageResponses: components["schemas"]["ImageIntegrationResponse"][];
             readonly insightsResponses: components["schemas"]["InsightsIntegrationResponse"][];
@@ -5630,7 +7499,7 @@ export interface components {
              * @description Also send to the form's configured notification recipients (default: false)
              * @default false
              */
-            notifyFormRecipients: boolean;
+            notifyFormRecipients?: boolean;
         };
         SendReceiptDto: {
             /** @description Override recipient emails. If not provided, uses email from form data based on integration settings. */
@@ -5659,7 +7528,7 @@ export interface components {
              * @default true
              * @example true
              */
-            blocking: boolean;
+            blocking?: boolean;
             /**
              * @description Optional reference image ID to run the integration with only this specific image (for FormVue-AI integrations)
              * @example 123e4567-e89b-12d3-a456-426614174000
@@ -5811,7 +7680,7 @@ export interface components {
         };
         UpdateFormEntryDto: {
             /** @default {} */
-            formData: {
+            formData?: {
                 [key: string]: unknown;
             };
             formId?: string;
@@ -5836,6 +7705,8 @@ export interface components {
              *     ]
              */
             collectedVideos?: string[];
+            /** @description Ordered, typed fields as presented to the respondent (with values). Persisted on the entry so submissions always render in the correct order, independent of later form edits. */
+            fields?: components["schemas"]["FormFieldDto"][];
             videoId?: string;
             /** @enum {string} */
             videoProvider?: "cloudflare" | "aws";
@@ -5847,6 +7718,7 @@ export interface components {
             /** @example true */
             videoReady?: boolean;
             status?: components["schemas"]["FormEntryStatus"];
+            fieldsSnapshot?: components["schemas"]["FormFieldDto"][];
         };
         TransferFormEntryDto: {
             /** @description UUID of the target form */
@@ -5946,6 +7818,79 @@ export interface components {
              */
             deletedAt?: Record<string, never> | null;
         };
+        CrossEnvCopyFormEntryDto: {
+            /**
+             * @description Base URL of the source FormVue environment, e.g. https://beta-api.formvue.com
+             * @example https://beta-api.formvue.com
+             */
+            sourceBaseUrl: string;
+            /** @description UUID of the FormEntry on the source environment */
+            sourceEntryId: string;
+            /** @description JWT access token for the SOURCE environment. Only needed when the source endpoints reject unauthenticated requests; an admin token additionally enables copying scene media and visit metadata. */
+            sourceJwt?: string;
+            /** @description UUID of the target form on THIS environment */
+            targetFormId: string;
+            /** @description Replace PII fields with realistic fake data (default false) */
+            mockPii?: boolean;
+        };
+        CrossEnvCopyFormEntryResponseDto: {
+            sourceBaseUrl: string;
+            sourceEntryId: string;
+            newEntryId: string;
+            /** @description Non-fatal issues encountered while copying, e.g. admin-only source data that could not be fetched with the provided JWT */
+            warnings: string[];
+            entry: components["schemas"]["FormEntryResponseDto"];
+        };
+        FireConversionEventDto: {
+            /**
+             * @description The marketing provider to report to.
+             * @example facebook_app
+             * @enum {string}
+             */
+            provider: "callrail" | "facebook_app" | "google_app";
+            /**
+             * @description Send even when the configured score threshold would hold this lead back. Left off, the call mirrors production and reports the gate decision instead.
+             * @default false
+             */
+            force?: boolean;
+        };
+        ManualConversionScoreDto: {
+            value?: string | null;
+            reference?: string | null;
+        };
+        ConversionResponseSummaryDto: {
+            ok: boolean;
+            /** @description Provider trace id, for raising a support case */
+            providerTraceId?: string | null;
+            eventsReceived?: number | null;
+            errorCode?: number | null;
+            errorMessage?: string | null;
+        };
+        ManualConversionResultDto: {
+            configId: string;
+            destinationId?: string | null;
+            eventName?: string | null;
+            minScore?: number | null;
+            /** @description Whether this config threshold would have held the lead back */
+            wouldGate?: boolean;
+            /** @description Where the pixel came from: 'branch', 'form_default', 'config' */
+            pixelSource?: string | null;
+            /** @enum {string} */
+            outcome: "sent" | "skipped" | "failed" | "manual";
+            /** @enum {string} */
+            reasonCode: "sent" | "not_enrolled" | "no_connection" | "no_pixel_id" | "no_visit" | "already_sent" | "estimate_pending" | "score_missing" | "score_unparseable" | "score_out_of_bounds" | "threshold_above_scale" | "score_below_threshold" | "no_estimate_no_job" | "provider_rejected" | "provider_unavailable" | "token_unavailable" | "manual_fire" | "provider_timeout";
+            reason?: string | null;
+            dispatchId?: string | null;
+            providerResponse?: components["schemas"]["ConversionResponseSummaryDto"] | null;
+        };
+        ManualConversionReportDto: {
+            formEntryId: string;
+            eventId?: string | null;
+            /** @enum {string} */
+            provider: "callrail" | "facebook_app" | "google_app";
+            score?: components["schemas"]["ManualConversionScoreDto"] | null;
+            results: components["schemas"]["ManualConversionResultDto"][];
+        };
         AdminFormEntryFormDto: {
             id: string;
             name: string;
@@ -5954,6 +7899,14 @@ export interface components {
         AdminFormEntryAccountDto: {
             id: string;
             teamName: string;
+        };
+        AdminVisitCampaignDto: {
+            id: string;
+            name: string;
+            /** @description 6-char Crockford Base32 slug */
+            slug: string;
+            source?: string | null;
+            medium?: string | null;
         };
         AdminFormEntryResponseDto: {
             id: string;
@@ -5975,11 +7928,12 @@ export interface components {
             /** Format: date-time */
             formSubmittedAt?: string | null;
             /** @enum {string} */
-            status: "open" | "in_progress" | "completed";
+            status: "open" | "in_progress" | "working" | "qualified" | "unqualified" | "no_bid" | "completed";
             lowBandwidth?: boolean | null;
             timezone?: string | null;
             form?: components["schemas"]["AdminFormEntryFormDto"] | null;
             account?: components["schemas"]["AdminFormEntryAccountDto"] | null;
+            campaign?: components["schemas"]["AdminVisitCampaignDto"] | null;
         };
         PagedPaginationAdminFormEntryResponseDtoResponseDto: {
             readonly data: components["schemas"]["AdminFormEntryResponseDto"][];
@@ -6006,11 +7960,12 @@ export interface components {
             utm?: Record<string, never> | null;
             predata?: Record<string, never> | null;
             logRocketUrl?: string | null;
+            campaign?: components["schemas"]["AdminVisitCampaignDto"] | null;
         };
         AdminFormEntryDetailLinkDto: {
             id: string;
             phoneNumber: string;
-            utmSource: string;
+            utmSource: string | null;
             entityId: string;
             entityType?: string | null;
             /** Format: date-time */
@@ -6026,7 +7981,7 @@ export interface components {
             deletedAt?: string | null;
             formData: Record<string, never>;
             /** @enum {string} */
-            status: "open" | "in_progress" | "completed";
+            status: "open" | "in_progress" | "working" | "qualified" | "unqualified" | "no_bid" | "completed";
             formSubmitted?: boolean | null;
             /** Format: date-time */
             formSubmittedAt?: string | null;
@@ -6061,7 +8016,7 @@ export interface components {
         AdminVisitLinkDto: {
             id: string;
             phoneNumber: string;
-            utmSource: string;
+            utmSource: string | null;
             entityId: string;
             entityType?: string | null;
             /** Format: date-time */
@@ -6073,10 +8028,6 @@ export interface components {
             error?: string | null;
             preData?: Record<string, never> | null;
         };
-        AdminVisitCampaignDto: {
-            id: string;
-            name: string;
-        };
         AdminVisitActivityScreenDto: {
             id: string;
         };
@@ -6084,9 +8035,9 @@ export interface components {
             id: string;
             /** Format: date-time */
             createdAt: string;
-            screenIdx: number;
+            screenIdx?: number | null;
             /** @enum {string} */
-            screenType: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos";
+            screenType: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos" | "reminder" | "decision" | "room_scan";
             counter: number;
             data?: Record<string, never> | null;
             error?: Record<string, never> | null;
@@ -6109,7 +8060,6 @@ export interface components {
             referrer?: string | null;
             ipAddress?: string | null;
             logRocketUrl?: string | null;
-            skipFormData: boolean;
             predata?: Record<string, never> | null;
             videoMap?: Record<string, never> | null;
             utm?: Record<string, never> | null;
@@ -6171,11 +8121,111 @@ export interface components {
             responseContent?: string | null;
             responseData: Record<string, never>;
             /** @enum {string|null} */
-            status?: "pending" | "processing" | "completed" | "failed" | null;
+            status?: "pending" | "processing" | "completed" | "failed" | "skipped" | null;
             integration?: components["schemas"]["AdminIntegrationInfoDto"] | null;
             markdownResponses: components["schemas"]["AdminMarkdownResponseDto"][];
             imageResponses: components["schemas"]["AdminImageResponseDto"][];
             insightsResponses: components["schemas"]["AdminInsightsResponseDto"][];
+        };
+        ConversionEvidenceDto: {
+            serviceTitanBookingId?: string | null;
+            serviceTitanJobId?: string | null;
+            serviceTitanEstimateId?: string | null;
+            /** @description What the technician quoted, in cents */
+            estimateValueCents?: number | null;
+            score?: string | null;
+            scoreReference?: string | null;
+            /** @description Which widget produced the score: sales-insights or cleanliness */
+            scoreMetric?: string | null;
+            /**
+             * @description The click id we transmitted, unhashed.
+             *
+             *     A hash cannot answer why the provider failed to attribute the conversion.
+             */
+            clickIdSent?: string | null;
+            /** @description Names only, so a conversion held back for a missing click id says so. */
+            clickIdsObserved?: string[] | null;
+            /** @description The pixel the send targeted, or would have targeted on a skip. */
+            pixelIdSent?: string | null;
+            /** @description Where the pixel id came from: 'branch', 'form_default', or 'config' */
+            pixelSource?: string | null;
+        };
+        ConversionRequestSummaryDto: {
+            eventName: string;
+            /** @description Unix seconds sent as the event time */
+            eventTime: number;
+            hasEmail: boolean;
+            hasPhone: boolean;
+            /** @description Whether a click id was attached */
+            hasClickId: boolean;
+            /** @description Whether the browser cookie was attached */
+            hasBrowserId: boolean;
+            value?: number | null;
+            currency?: string | null;
+        };
+        ConversionDispatch: {
+            id: string;
+            formEntryId: string;
+            /** @description MarketingProvider key, e.g. facebook_app */
+            provider: string;
+            marketingProviderConfigId: string;
+            /** @enum {string} */
+            stage: "lead" | "mql" | "sql";
+            eventName?: string | null;
+            /** @description Shared with the browser pixel so Meta counts one conversion */
+            eventId?: string | null;
+            value?: number | null;
+            currency?: string | null;
+            /** @enum {string} */
+            outcome: "sent" | "skipped" | "failed" | "manual";
+            /** @enum {string} */
+            reasonCode: "sent" | "not_enrolled" | "no_connection" | "no_pixel_id" | "no_visit" | "already_sent" | "estimate_pending" | "score_missing" | "score_unparseable" | "score_out_of_bounds" | "threshold_above_scale" | "score_below_threshold" | "no_estimate_no_job" | "provider_rejected" | "provider_unavailable" | "token_unavailable" | "manual_fire" | "provider_timeout";
+            reason?: string | null;
+            evidence?: components["schemas"]["ConversionEvidenceDto"] | null;
+            requestSummary?: components["schemas"]["ConversionRequestSummaryDto"] | null;
+            responseSummary?: components["schemas"]["ConversionResponseSummaryDto"] | null;
+            /** Format: date-time */
+            attemptedAt: string;
+        };
+        AdminConversionPixelDto: {
+            configId: string;
+            provider: string;
+            pixelId?: string | null;
+            /** @description Submission event name this pixel reports, or the fallback */
+            eventName: string;
+            /** @description Where the pixel id came from: 'branch', 'form_default', or 'config' */
+            source?: string | null;
+        };
+        AdminBookingFollowupDto: {
+            /** @description ServiceTitan booking id */
+            bookingId: string;
+            jobId?: string | null;
+            estimateId?: string | null;
+            estimateValueCents?: number | null;
+            estimateCreatedOn?: string | null;
+            syncStatus: string;
+            syncError?: string | null;
+            /** Format: date-time */
+            lastSyncedAt?: string | null;
+        };
+        AdminFormEntryConversionsDto: {
+            /**
+             * @description The id the ad platform deduplicates on.
+             *
+             *     Returned beside the dispatches so the panel can show it against each row's
+             *     eventId without a second request.
+             */
+            formVisitId?: string | null;
+            dispatches: components["schemas"]["ConversionDispatch"][];
+            pixels: components["schemas"]["AdminConversionPixelDto"][];
+            bookingFollowup?: components["schemas"]["AdminBookingFollowupDto"] | null;
+            /**
+             * @description Providers with a config but no way to send.
+             *
+             *     Named so the panel can say "not configured" instead of rendering an empty
+             *     list, which reads as "we tried and nothing happened".
+             */
+            unsupportedProviders: string[];
         };
         AdminMediaMetadataDto: {
             width?: number;
@@ -6282,6 +8332,8 @@ export interface components {
             visitId: string;
             videos: components["schemas"]["AdminCfVideoItemDto"][];
             count: number;
+            /** @description True when the scan of the Cloudflare library hit its page cap. The list can be short. Videos written long after the visit can be missing. */
+            truncated: boolean;
         };
         CreateFormVisitDto: {
             formId: string;
@@ -6299,7 +8351,10 @@ export interface components {
             metadata?: {
                 [key: string]: unknown;
             };
-            utm?: Record<string, never>;
+            /** @description UTM parameters. Keys are normalized to the `utm_` prefixed form on write, so clients may send `source`, `utmsource` or `utm_source`. */
+            utm?: {
+                [key: string]: string;
+            };
             /** @description GeoIP latitude from Cloudflare CF Workers request.cf.latitude */
             geoIpLatitude?: number;
             /** @description GeoIP longitude from Cloudflare CF Workers request.cf.longitude */
@@ -6326,9 +8381,9 @@ export interface components {
             numVideosReceived?: number;
             videoIds?: unknown[][];
             logRocketUrl?: string;
-            /** @default false */
-            skipFormData: boolean;
-            readonly predata: Record<string, never>;
+            predata?: {
+                [key: string]: unknown;
+            };
             videoMap?: Record<string, never>;
             referrer?: string;
             ipAddress?: string;
@@ -6339,13 +8394,22 @@ export interface components {
             campaignId?: string;
             form: components["schemas"]["PublicFormDto"] | null;
             /**
-             * @description Best video filename per scene/take for resuming session
+             * @description Takes the server already has for this visit, as a durable union of the videoMap keys and the best received video per scene/take. A filename here means the server accepted that exact take — do not upload it again. Matching is on the exact filename: a server-side take0 does not make a client-side take1 unnecessary.
              * @example [
              *       "session123_scene0_take0.flv",
              *       "session123_scene1_take0.flv"
              *     ]
              */
             videos: string[];
+            /**
+             * @description Subset of `videos` the server received through the widget's own Cloudflare upload (the local leg). In low-bitrate mode the widget must treat only these as already uploaded; an egress-only take is not a substitute for the local file.
+             * @example [
+             *       "session123_scene0_take0"
+             *     ]
+             */
+            localVideos: string[];
+            /** @description Screen edges defining navigation flow */
+            edges: components["schemas"]["ScreenEdgeResponseDto"][];
             /** @description Form-level default pixels that fire on every visit */
             defaultPixels: components["schemas"]["FormDefaultPixel"][];
             /** @description Campaign-specific pixels (only when visiting via campaign URL) */
@@ -6366,6 +8430,34 @@ export interface components {
             statusCode: number;
             /** @description Form data when present. */
             form?: components["schemas"]["PublicFormDto"];
+        };
+        DiscardVisitVideosDto: {
+            /**
+             * @description Cloudflare Stream uids to discard. Preferred — naming the exact attempt lets us leave a concurrent upload of the same filename alone.
+             * @example [
+             *       "0a1b2c3d4e5f60718293a4b5c6d7e8f9"
+             *     ]
+             */
+            uids?: string[];
+            /**
+             * @description Video filenames to discard. Expands to every attempt recorded for that name, minus any still in flight.
+             * @example [
+             *       "2d19f497-6c9a-4c74-b2c0-dd33d08f7568_scene0_take0"
+             *     ]
+             */
+            filenames?: string[];
+        };
+        DiscardVisitVideosResponseDto: {
+            /** @description Uids removed from Cloudflare and dereferenced on our side. */
+            deletedUids: string[];
+            /** @description Uids left alone because their upload link was issued seconds ago and may still be in flight. Retry once the upload settles, or name the uid explicitly to force it. */
+            skippedInFlightUids: string[];
+            /** @description Uids we dereferenced and tombstoned but could not delete at Cloudflare. Harmless to the pipeline — nothing references them any more — and swept later. */
+            failedUids: string[];
+            /** @description videoMap keys (filenames) removed from the form visit. */
+            videoMapKeysRemoved: string[];
+            /** @description Received-video Redis fields removed for this visit. */
+            redisFieldsRemoved: number;
         };
         InfinityPaginationFormVisitResponseDto: {
             readonly data: components["schemas"]["FormVisit"][];
@@ -6397,6 +8489,11 @@ export interface components {
              * @example https://app.logrocket.com/abccompany/project/sessions/hash123
              */
             logRocketUrl?: string;
+            /**
+             * @description Meta's _fbp browser cookie, read once the pixel has set it. Merged into the visit metadata; it cannot arrive at visit creation because the visit is created before the pixel script loads.
+             * @example fb.1.1754006400000.1234567890
+             */
+            fbp?: string;
         };
         VisitActivityResponseDto: {
             id: string;
@@ -6406,19 +8503,82 @@ export interface components {
             updatedAt: string;
             visitId: string;
             screenId: string;
-            screenIdx: number;
+            screenIdx?: number | null;
             /** @enum {string} */
-            screenType: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos";
+            screenType: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos" | "reminder" | "decision" | "room_scan";
             counter: number;
             data?: Record<string, never>;
             error?: Record<string, never>;
         };
+        RoomScanTokenResponseDto: {
+            /** @description Pass to the clip in its URL */
+            token: string;
+            /**
+             * Format: date-time
+             * @description After this the token is gone
+             */
+            expiresAt: string;
+        };
+        RoomScanDimensionDto: {
+            /** @description Measured length in metres */
+            meters: number;
+            /** @description Half-width of the ~95% confidence band, in metres */
+            confidenceMeters: number;
+            /**
+             * @description How well RoomPlan saw the surface this came from
+             * @enum {string}
+             */
+            surfaceConfidence: "high" | "medium" | "low";
+        };
+        RoomScanMetricsDto: {
+            /**
+             * @description Read this before pricing anything from these numbers
+             * @enum {string}
+             */
+            source: "roomplan-parametric" | "lidar-plane-fit";
+            /** @description Which room this was, from the screen that asked for it */
+            label?: string;
+            width: components["schemas"]["RoomScanDimensionDto"];
+            depth: components["schemas"]["RoomScanDimensionDto"];
+            height: components["schemas"]["RoomScanDimensionDto"];
+            /** @description Floor area in square metres */
+            floorAreaSqm: number;
+            /** @description Half-width of the floor area confidence band, square metres */
+            floorAreaConfidenceSqm: number;
+            doorCount?: number;
+            windowCount?: number;
+            openingCount?: number;
+        };
+        SubmitRoomScanDto: {
+            /** @description The room-scan screen the consumer was sent from */
+            screenId: string;
+            /** @enum {string} */
+            status: "completed" | "ejected" | "failed";
+            /** @description Single-use token issued when this handoff was dispatched */
+            scanToken: string;
+            metrics?: components["schemas"]["RoomScanMetricsDto"];
+            /** @description FormEntryMedia id holding the exported .usdz model */
+            modelMediaId?: string;
+            /** @description FormEntryMedia id holding the exported CapturedRoom JSON */
+            captureMediaId?: string;
+            /** @description Why the clip ejected or failed. Diagnostic, never shown raw */
+            reason?: string;
+        };
+        RoomScanStatusResponseDto: {
+            /** @enum {string} */
+            status: "pending" | "completed" | "ejected" | "failed";
+            metrics?: components["schemas"]["RoomScanMetricsDto"];
+            /** @description When the clip reported back. Absent while still pending */
+            reportedAt?: string;
+            /** @description Set for ejected and failed. Safe to show as a generic notice */
+            reason?: string;
+        };
         CreateVisitActivityDto: {
             visitId: string;
             screenId: string;
-            screenIdx: number;
+            screenIdx?: number;
             /** @enum {string} */
-            screenType: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos";
+            screenType: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos" | "reminder" | "decision" | "room_scan";
             counter: number;
             data?: Record<string, never>;
             error?: Record<string, never>;
@@ -6426,7 +8586,7 @@ export interface components {
         UpdateVisitActivityDto: {
             screenIdx?: number;
             /** @enum {string} */
-            screenType?: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos";
+            screenType?: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos" | "reminder" | "decision" | "room_scan";
             counter?: number;
             data?: Record<string, never>;
             error?: Record<string, never>;
@@ -6489,6 +8649,18 @@ export interface components {
              */
             transform?: "lowercase" | "uppercase" | "capitalize";
         };
+        HubspotPartialTargetDto: {
+            /** @description Map of form field name → { field: HubSpot property, required? } */
+            fieldMapping: Record<string, never>;
+        };
+        HubspotPartialSubmissionDto: {
+            /** @description Master toggle for partial submission on this integration */
+            enabled: boolean;
+            /** @description Wait N minutes after FormLink.create before firing the partial. 0 (or omitted) = immediate. The worker re-checks the FormEntry state at fire time and aborts if the visitor already completed the full form (status=skipped, reason=superseded). */
+            delayMinutes?: number;
+            /** @description Provider-specific partial target. Carries the fieldMapping (where each entry has `{ field, required? }`) and any extra config. */
+            target?: components["schemas"]["HubspotPartialTargetDto"];
+        };
         HubspotSettingsDto: {
             /** @description HubSpot Portal ID */
             portalId: string;
@@ -6535,12 +8707,12 @@ export interface components {
              * @description If true, create a new HubSpot contact when one does not exist
              * @default false
              */
-            createIfNotExists: boolean;
+            createIfNotExists?: boolean;
             /**
              * @description If true, update an existing HubSpot contact
              * @default true
              */
-            updateIfExists: boolean;
+            updateIfExists?: boolean;
             /**
              * @description Form field name to use for finding existing contacts in HubSpot (e.g., "email")
              * @example email
@@ -6559,6 +8731,8 @@ export interface components {
             tags?: {
                 [key: string]: string | boolean | components["schemas"]["HubspotTagFieldRefDto"];
             };
+            /** @description Optional partial-submission settings. When enabled, FormLink.create enqueues a partial-submission job that fires a HubSpot contact create/upsert using only the data on FormLink.preData. Each field in target.fieldMapping that has `required: true` must be present (and non-empty) on preData or the partial is skipped. */
+            partialSubmission?: components["schemas"]["HubspotPartialSubmissionDto"];
         };
         JobberTagFieldRefDto: {
             /**
@@ -6572,6 +8746,18 @@ export interface components {
              * @enum {string}
              */
             transform?: "lowercase" | "uppercase" | "capitalize";
+        };
+        JobberPartialTargetDto: {
+            /** @description Map of form field → { field: JobberClientField, required? }. Sent as the partial Jobber client create payload. */
+            fieldMapping: Record<string, never>;
+        };
+        JobberPartialSubmissionDto: {
+            /** @description Master toggle for partial submission on this integration */
+            enabled: boolean;
+            /** @description Wait N minutes after FormLink.create before firing the partial. 0 (or omitted) = immediate. The worker re-checks the FormEntry state at fire time and aborts if the visitor already completed the full form (status=skipped, reason=superseded). */
+            delayMinutes?: number;
+            /** @description Provider-specific partial target. Carries the fieldMapping (where each entry has `{ field, required? }`) and any extra config. */
+            target?: components["schemas"]["JobberPartialTargetDto"];
         };
         JobberSettingsDto: {
             /**
@@ -6598,23 +8784,15 @@ export interface components {
              */
             fieldMapping?: Record<string, never>;
             /**
-             * @description Map of form data fields to Jobber job/request fields. Keys are Jobber job field names (e.g. "title", "instructions"), values are form field names.
-             * @example {
-             *       "title": "jobTitle",
-             *       "instructions": "jobDescription"
-             *     }
-             */
-            jobFieldMapping?: Record<string, never>;
-            /**
              * @description If true, create a new Jobber client when one does not exist
              * @default true
              */
-            createIfNotExists: boolean;
+            createIfNotExists?: boolean;
             /**
              * @description If true, update an existing Jobber client
              * @default true
              */
-            updateIfExists: boolean;
+            updateIfExists?: boolean;
             /**
              * @description Form field name to use for finding existing clients in Jobber (e.g., "email", "phone"). Searches Jobber clients by email or phone to deduplicate.
              * @example email
@@ -6634,25 +8812,52 @@ export interface components {
                 [key: string]: string | boolean | components["schemas"]["JobberTagFieldRefDto"];
             };
             /**
-             * @description Whether to also create a Jobber Request linked to the client
+             * @description Whether to also create a Jobber Request linked to the client. When true, title is sourced from the form entry summary (truncated to 100 chars) and instructions from the summary description.
              * @default false
              */
-            createRequest: boolean;
+            createRequest?: boolean;
             /**
              * @description GraphQL API version date to use (e.g., "2025-04-16"). Required by Jobber for all API calls.
              * @default 2025-04-16
              * @example 2025-04-16
              */
             graphqlVersion: string;
+            /** @description Optional partial-submission settings. When enabled, FormLink.create enqueues a partial Jobber client create using only FormLink.preData. */
+            partialSubmission?: components["schemas"]["JobberPartialSubmissionDto"];
+        };
+        GoHighLevelPartialTargetDto: {
+            /** @description Map of form field → { value: FieldMappingValue<GoHighLevelContactField>, required? }. Sent as the partial GoHighLevel /contacts/upsert payload. Supports all four canonical kinds: Direct, Split, Address, and ValueMap. */
+            fieldMapping: Record<string, never>;
+        };
+        GoHighLevelPartialSubmissionDto: {
+            /** @description Master toggle for partial submission on this integration */
+            enabled: boolean;
+            /** @description Wait N minutes after FormLink.create before firing the partial. 0 (or omitted) = immediate. The worker re-checks the FormEntry state at fire time and aborts if the visitor already completed the full form (status=skipped, reason=superseded). */
+            delayMinutes?: number;
+            /** @description Provider-specific partial target. Carries the fieldMapping (where each entry has `{ field, required? }`) and any extra config. */
+            target?: components["schemas"]["GoHighLevelPartialTargetDto"];
         };
         GoHighLevelSettingsDto: {
             /**
-             * @description Map of form data fields to GoHighLevel contact fields. Keys are GHL contact field names, values are form field names or mapping objects.
+             * @description Map of form-data field names to GoHighLevel contact fields. Keys are form field names; values are GHL field names (Direct) or a Split/Address/ValueMap spec. Conforms to the canonical FieldMappingValue shape.
              * @example {
              *       "firstName": "firstName",
              *       "lastName": "lastName",
              *       "email": "email",
-             *       "phone": "phone"
+             *       "phone": "phone",
+             *       "fullName": {
+             *         "split": {
+             *           "first": "firstName",
+             *           "remaining": "lastName"
+             *         }
+             *       },
+             *       "leadSource": {
+             *         "providerField": "source",
+             *         "valueMap": {
+             *           "google": "Google Ads",
+             *           "fb": "Facebook"
+             *         }
+             *       }
              *     }
              */
             contactFieldMapping: Record<string, never>;
@@ -6663,6 +8868,16 @@ export interface components {
             locationId: string;
             /** @description Custom properties to push. Each key is a GHL field name. Value can be a static string, boolean, or { field: "formFieldName", transform?: "lowercase" }. */
             tags?: Record<string, never>;
+            /**
+             * @description Native GoHighLevel tag NAMES applied to every contact this form creates. GHL auto-creates tags by name (no tag-id lookup). Distinct from `tags` (custom-property mapper) and `contactFieldMapping` (form-field-derived mapping). Sent to POST /contacts/upsert as `tags`.
+             * @example [
+             *       "FormVue",
+             *       "Video Lead"
+             *     ]
+             */
+            staticTags?: string[];
+            /** @description Optional partial-submission settings. When enabled, FormLink.create enqueues a partial GoHighLevel contact upsert using only FormLink.preData. */
+            partialSubmission?: components["schemas"]["GoHighLevelPartialSubmissionDto"];
         };
         FieldMappingAddressDetailDto: {
             street?: string;
@@ -6685,20 +8900,43 @@ export interface components {
             recordTypeDeveloperName?: string;
         };
         FieldMappingValueMapDto: {
-            sfField?: string;
+            /** @description SF target field for the translated value. Renamed from `sfField` to `providerField` to align with the canonical FieldMappingValue shape. */
+            providerField?: string;
             /** @description Map from formData values to SF values. Each entry is a literal string (direct translation) OR { recordTypeDeveloperName }. The latter triggers a runtime SOQL lookup against RecordType. */
             valueMap?: Record<string, never>;
         };
         FieldMappingNearestBranchDetailDto: {
-            /** @description Reference (lookup) field on the SF target (e.g. BNS_Service_Territory__c). */
-            sfField?: string;
-            /** @description SObject API name that sfField references (e.g. Zip_Codes__c). */
+            /** @description Reference (lookup) field on the SF target (e.g. BNS_Service_Territory__c). Renamed from `sfField` to `providerField` to align with the canonical shape. */
+            providerField?: string;
+            /** @description SObject API name that providerField references (e.g. Zip_Codes__c). */
             referencedObject?: string;
             /** @description Field on referencedObject holding the zip bucket. Tokenized on whitespace, commas, and semicolons. */
             zipBucketField?: string;
         };
         FieldMappingNearestBranchDto: {
             nearestBranch?: components["schemas"]["FieldMappingNearestBranchDetailDto"];
+        };
+        FieldMappingLookupTableDetailDto: {
+            /** @description Reference (lookup) field on the SF target that receives the resolved Id (e.g. BNS_BranchTerritory__c). */
+            providerField?: string;
+            /** @description SObject API name of the lookup table to query (e.g. Zip_Codes__c). */
+            lookupObject?: string;
+            /** @description Field on lookupObject matched exactly (case-sensitive) against the form's geocoded zip (e.g. BSN_Zip_Code__c). */
+            matchField?: string;
+            /** @description Field on lookupObject whose value (typically a lookup Id) is written to providerField (e.g. BNS_Service_Territory__c). */
+            returnField?: string;
+        };
+        FieldMappingLookupTableDto: {
+            lookupTable?: components["schemas"]["FieldMappingLookupTableDetailDto"];
+        };
+        FieldMappingCortexLookupDetailDto: {
+            /** @description Field on the SF target that receives the resolved value (e.g. BNS_BranchTerritory__c). */
+            providerField: string;
+            /** @description Namespaced key of the Cortex value-output rule to consume (e.g. "salesforce:Lead:BNS_BranchTerritory__c"). */
+            outputValueKey: string;
+        };
+        FieldMappingCortexLookupDto: {
+            cortexLookup?: components["schemas"]["FieldMappingCortexLookupDetailDto"];
         };
         AccountNameResolverConfigDto: {
             /** @description Dify workflow apiKey for the AccountNameResolver app. */
@@ -6711,7 +8949,7 @@ export interface components {
         };
         TargetConfigDto: {
             /**
-             * @description Map formData fields to Salesforce fields on this target sObject. Supports string, { split }, { address }, { sfField, valueMap }, and { nearestBranch } shapes.
+             * @description Map formData fields to Salesforce fields on this target sObject. Supports string, { split }, { address }, { providerField, valueMap }, and { nearestBranch } shapes.
              * @example {
              *       "name": {
              *         "split": {
@@ -6724,19 +8962,19 @@ export interface components {
              *     }
              */
             fieldMapping?: Record<string, never>;
-            /** @description Form field name used for deduplication. Its mapped Salesforce field is queried via SOQL to find existing records. */
+            /** @description Form field name used for deduplication. Its mapped Salesforce field is queried via SOQL to find existing records. The sentinel value "__alwaysCreate" disables matching entirely so every submission inserts a new record (duplicates possible). */
             dedupeField?: string;
             /** @description Default: true. */
             createIfNotExists?: boolean;
-            /** @description Default: false. */
+            /** @description Deprecated — use writeStrategy. Default: false. When writeStrategy is unset, true maps to OverwriteAll and false maps to SkipIfExists. */
             updateIfExists?: boolean;
+            /**
+             * @description How to write to an existing matched record. Takes precedence over updateIfExists when both are set.
+             * @enum {string}
+             */
+            writeStrategy?: "OverwriteAll" | "PopulateEmpty" | "SkipIfExists";
             /** @description Static field defaults merged into the create payload. Use for required fields specific to the org (e.g. Type, Line of Business). */
             staticDefaults?: Record<string, never>;
-            /**
-             * @description Account-only. Minimum Levenshtein similarity (0..1) for matching an existing Account by name. Lower values = more lenient.
-             * @example 0.8
-             */
-            matchAccountThreshold?: number;
             /** @description Account-only. Dify-assisted Account name resolver (email-domain → name). */
             accountNameResolver?: components["schemas"]["AccountNameResolverConfigDto"];
         };
@@ -6787,6 +9025,43 @@ export interface components {
             recordTypeFormField?: string;
             fields?: components["schemas"]["SegmentationFieldsDto"];
         };
+        SalesforcePartialTargetDto: {
+            /**
+             * @description Which Salesforce sObject the partial submission creates. Defaults to Lead.
+             * @default Lead
+             * @enum {string}
+             */
+            sObjectType: "Lead" | "Contact" | "Account";
+            /** @description Map of form field → { field: SF API name (e.g. "LastName"), required? } */
+            fieldMapping: Record<string, never>;
+            /** @description Static field defaults merged into the partial create payload after the fieldMapping (statics win). Use for org-required fields the abandoned form cannot supply (e.g. Lead.Company). */
+            staticDefaults?: Record<string, never>;
+        };
+        SalesforcePartialSubmissionDto: {
+            /** @description Master toggle for partial submission on this integration */
+            enabled: boolean;
+            /** @description Wait N minutes after FormLink.create before firing the partial. 0 (or omitted) = immediate. The worker re-checks the FormEntry state at fire time and aborts if the visitor already completed the full form (status=skipped, reason=superseded). */
+            delayMinutes?: number;
+            /** @description Provider-specific partial target. Carries the fieldMapping (where each entry has `{ field, required? }`) and any extra config. */
+            target?: components["schemas"]["SalesforcePartialTargetDto"];
+        };
+        SenderRoutingMappingDto: {
+            /** @description Value of the configured User branch field to match (exact, case-insensitive after trim). */
+            branchValue: string;
+            /** @description FormVue Group id to stamp on the link. */
+            groupId: string;
+        };
+        SalesforceSenderRoutingDto: {
+            /**
+             * @description Field on the Salesforce User holding the sender's branch. A field name ('My_Branch__c', 'Division') or a one-hop relationship path ('Branch__r.Name').
+             * @example Division
+             */
+            userBranchField: string;
+            /** @description Explicit branchValue → groupId mappings. Checked first. */
+            mappings?: components["schemas"]["SenderRoutingMappingDto"][];
+            /** @description When true and no explicit mapping matched, fall back to matching the branch value against Group names (case-insensitive, trimmed) — the same fallback dynamicNameMatch uses. */
+            nameMatch?: boolean;
+        };
         SalesforceSettingsDto: {
             /**
              * @description Salesforce Organization ID (18-char). Used for inbound app lookup.
@@ -6799,19 +9074,41 @@ export interface components {
             clientId?: string;
             /** @description OAuth client secret (Salesforce Consumer Secret) from the Connected App. */
             clientSecret?: string;
-            /** @description Per-target Salesforce mappings. Each enabled target gets its own fieldMapping, dedupe, and create/update flags. Note: enabling both Contact and Lead simultaneously is a configuration error — pick one. */
+            /** @description Per-target Salesforce mappings. Each enabled target gets its own fieldMapping, dedupe, and create/update flags. Contact and Lead may both be enabled — they are written independently. */
             targets?: components["schemas"]["SalesforceTargetsDto"];
             /** @description AI segmentation config. When enabled, the SegmentationPicker Dify workflow picks Opportunity picklist values (Sale Type / Industry / Segment) based on the FormVue-AI summary, transcript, and Account context. RecordType itself is NOT AI-picked — it comes from formData via the value-map shape on targets.Opportunity.fieldMapping. */
             segmentation?: components["schemas"]["SegmentationConfigDto"];
+            /** @description Optional partial-submission settings. When enabled, FormLink.create enqueues a partial Salesforce sObject create (Lead by default) using only FormLink.preData. */
+            partialSubmission?: components["schemas"]["SalesforcePartialSubmissionDto"];
+            /**
+             * @description IANA timezone stamped on links sent from Salesforce, so the evening reminder and the partial-lead delay run on the prospect's clock. A Salesforce send carries no browser timezone, and without this the platform default (US Pacific) applies: an East Coast prospect gets the 6pm text at 9pm.
+             * @example America/New_York
+             */
+            defaultTimezone?: string;
+            /** @description Optional sender → branch → Group routing. When configured, links created from Salesforce are stamped with a FormVue Group derived from the sending User's branch field. */
+            senderRouting?: components["schemas"]["SalesforceSenderRoutingDto"];
         };
         ServiceFusionSettingsDto: {
             /**
-             * @description Map of form data fields to ServiceFusion customer fields. Keys are SF customer field names, values are form field names or mapping objects.
+             * @description Map of form data fields to ServiceFusion customer fields. Keys are form field names; values are SF field names (Direct) or a Split/Address/ValueMap spec. Conforms to the canonical FieldMappingValue shape.
              * @example {
-             *       "first_name": "firstName",
-             *       "last_name": "lastName",
+             *       "firstName": "first_name",
+             *       "lastName": "last_name",
              *       "email": "email",
-             *       "phone": "phone"
+             *       "phone": "phone",
+             *       "fullName": {
+             *         "split": {
+             *           "first": "first_name",
+             *           "remaining": "last_name"
+             *         }
+             *       },
+             *       "leadSource": {
+             *         "providerField": "source",
+             *         "valueMap": {
+             *           "google": "Google Ads",
+             *           "fb": "Facebook"
+             *         }
+             *       }
              *     }
              */
             customerFieldMapping: Record<string, never>;
@@ -6826,6 +9123,124 @@ export interface components {
             /** @description Custom properties to push. Each key is a SF field name. Value can be a static string, boolean, or { field: "formFieldName", transform?: "lowercase" }. */
             tags?: Record<string, never>;
         };
+        ServiceTitanRoutingTargetDto: {
+            /** @description ServiceTitan Business Unit ID */
+            businessUnitId: number;
+            /** @description ServiceTitan Job Type ID */
+            jobTypeId: number;
+        };
+        ServiceTitanPartialTargetDto: {
+            /** @description BU + JobType to apply at partial-create time. Optional; ST will fall back to the booking provider defaults if omitted. */
+            routing?: components["schemas"]["ServiceTitanRoutingTargetDto"];
+            /** @description Map of form field → { field: ServiceTitan slot, required? }. The partial booking payload is assembled by walking this mapping against FormLink.preData. */
+            fieldMapping: Record<string, never>;
+        };
+        ServiceTitanPartialSubmissionDto: {
+            /** @description Master toggle for partial submission on this integration */
+            enabled: boolean;
+            /** @description Wait N minutes after FormLink.create before firing the partial. 0 (or omitted) = immediate. The worker re-checks the FormEntry state at fire time and aborts if the visitor already completed the full form (status=skipped, reason=superseded). */
+            delayMinutes?: number;
+            /** @description Provider-specific partial target. Carries the fieldMapping (where each entry has `{ field, required? }`) and any extra config. */
+            target?: components["schemas"]["ServiceTitanPartialTargetDto"];
+        };
+        ServiceTitanSettingsDto: {
+            /** @description ServiceTitan Booking Provider ID for this form. Identifies FormVue as the lead source — one per partner (Angi/Thumbtack pattern). When omitted, the value from the connection's JWT claim is used. */
+            bookingProviderId?: string;
+            /** @description ServiceTitan Business Unit ID for bookings on this form. */
+            businessUnitId?: string;
+            /** @description ServiceTitan Job Type ID for bookings on this form. */
+            jobTypeId?: string;
+            /** @description Map of form field name → ST target. Targets: name, phone, email, summary, customerType, or a { split } / { address } directive. */
+            fieldMapping?: Record<string, never>;
+            /**
+             * @description Customer type for the booking payload
+             * @enum {string}
+             */
+            customerType?: "Residential" | "Commercial";
+            /** @description Human-readable name for the selected Business Unit (e.g. "HVAC", "Plumbing"). Stored alongside businessUnitId at configuration time and shown at the top of the ST booking summary. */
+            businessUnitName?: string;
+            /** @description Whether ST should send a confirmation email to the customer */
+            sendConfirmationEmail?: boolean;
+            /** @description Optional partial-submission settings. When enabled, FormLink.create enqueues a partial ST booking using only FormLink.preData. NOTE: ST bookings are create-only — operators who enable this will see TWO bookings per lead (one at FormLink-create, one at full submission) unless they configure dedupe rules in ST. */
+            partialSubmission?: components["schemas"]["ServiceTitanPartialSubmissionDto"];
+        };
+        HcpPartialTargetDto: {
+            /** @description Map of form field → { field: HCP customer field, required? }. Drives the partial HCP customer create. */
+            fieldMapping: Record<string, never>;
+        };
+        HcpPartialSubmissionDto: {
+            /** @description Master toggle for partial submission on this integration */
+            enabled: boolean;
+            /** @description Wait N minutes after FormLink.create before firing the partial. 0 (or omitted) = immediate. The worker re-checks the FormEntry state at fire time and aborts if the visitor already completed the full form (status=skipped, reason=superseded). */
+            delayMinutes?: number;
+            /** @description Provider-specific partial target. Carries the fieldMapping (where each entry has `{ field, required? }`) and any extra config. */
+            target?: components["schemas"]["HcpPartialTargetDto"];
+        };
+        HousecallProApiKeySettingsDto: {
+            /** @description Housecall Pro API key. Generated by the Pro under Settings → API. Stored plaintext, masked on reads. Rotate by deleting & regenerating in HCP. */
+            apiKey: string;
+            /** @description Webhook authentication secret. Auto-generated on first save. Appended to the webhook URL as ?secret=… and verified on inbound calls. */
+            webhookSecret?: string;
+            /**
+             * @description Field mapping: form field name → HCP target field. Values can be: a string (direct), a split object for name fields, or an address object consuming _geocoded keys. HCP target fields are flat strings; address fields use the "address.<part>" prefix (e.g., "address.street").
+             * @example {
+             *       "fullName": {
+             *         "split": {
+             *           "first": "first_name",
+             *           "remaining": "last_name"
+             *         }
+             *       },
+             *       "email": "email",
+             *       "phone": "mobile_number",
+             *       "address": {
+             *         "address": {
+             *           "street": "formatted_address",
+             *           "city": "city",
+             *           "state": "state",
+             *           "zip": "zip",
+             *           "country": "country"
+             *         }
+             *       }
+             *     }
+             */
+            fieldMapping?: Record<string, never>;
+            /** @description Prepended to the Lead.notes field on every outbound Lead. Use to tag submissions back to FormVue (e.g. "FormVue submission — view at <url>"). */
+            leadNotePrefix?: string;
+            /**
+             * @description Static value for Lead.lead_source on every outbound Lead.
+             * @default FormVue
+             */
+            leadSource?: string;
+            /** @description HCP Lead Source id. Created by POST /integrations/housecall-pro/setup and stamped onto every outbound Lead as `lead_source_id`. */
+            leadSourceId?: string;
+            /** @description Display name of the HCP Lead Source corresponding to `leadSourceId`. Surfaced in the UI so the user knows which source FormVue submissions are tagged with. */
+            leadSourceName?: string;
+            /**
+             * @description Customer field used to find an existing HCP customer before creating a new one. Defaults to "email".
+             * @default email
+             * @enum {string}
+             */
+            dedupeField?: "email" | "mobile_number";
+            /**
+             * @description When true, PATCH an existing customer with the latest form data before attaching the Lead. When false, reuse the customer as-is. Default true.
+             * @default true
+             */
+            updateIfExists?: boolean;
+            /** @description Optional partial-submission settings. When enabled, FormLink.create enqueues a partial HCP customer create using only FormLink.preData. */
+            partialSubmission?: components["schemas"]["HcpPartialSubmissionDto"];
+        };
+        FormvueRevenueSettingsDto: {
+            /**
+             * @description Revenue-minted per-tenant ingest key (returned by formvueSources:link). Masked in API responses.
+             * @example a1b2c3…64-hex-chars
+             */
+            apiKey: string;
+            /**
+             * @description Override for the Revenue webhook URL. Defaults to REVENUE_WEBHOOK_URL.
+             * @example https://cxs.dev.formvue.com/formvue/webhook
+             */
+            webhookUrl?: string;
+        };
         ReceiptSettingsDto: {
             /**
              * @description Field name in form data that contains the recipient email address
@@ -6837,27 +9252,6 @@ export interface components {
              * @example firstName
              */
             firstNameField?: string;
-        };
-        ScoreThresholdsDto: {
-            /**
-             * @description Minimum score to send any event. Below this, no CAPI event is sent.
-             * @example 40
-             */
-            low: number;
-            /**
-             * @description Score at or above which the lead is considered "Sales Qualified". Between low and medium is "Marketing Qualified".
-             * @example 70
-             */
-            medium: number;
-        };
-        MetaConversionsSettingsDto: {
-            /**
-             * @description Meta Pixel ID for Conversions API events
-             * @example 123456789012345
-             */
-            pixelId: string;
-            /** @description Score thresholds for mapping salesInsights score to CRM stage events */
-            scoreThresholds: components["schemas"]["ScoreThresholdsDto"];
         };
         MetaAdsSettingsDto: {
             /**
@@ -6880,13 +9274,82 @@ export interface components {
              */
             utmSource?: string;
         };
+        CleaningFieldMappingDto: {
+            /** @example bedrooms */
+            bedrooms: string;
+            /** @example bathrooms */
+            bathrooms: string;
+            /** @example frequency */
+            frequency: string;
+        };
+        CleaningAdditionalServiceDto: {
+            /**
+             * @description Stable selection key
+             * @example oven
+             */
+            key: string;
+            /** @example Oven cleaning */
+            label: string;
+            /**
+             * @description Flat price in cents
+             * @example 5000
+             */
+            priceCents: number;
+        };
+        CleaningCoefficientSettingsDto: {
+            /** @example 1 */
+            min: number;
+            /** @example 1.5 */
+            max: number;
+            /** @example true */
+            allowIsaOverride: boolean;
+        };
+        CleaningReviewSettingsDto: {
+            /**
+             * @description Hold the quote when (priceMax - priceMin) / priced exceeds this. The interval is a deterministic propagation, not a sampled percentile.
+             * @example 0.25
+             */
+            maxRelativeRangeWidth: number;
+            /**
+             * @description Hold the quote when no public record corroborates the observed counts.
+             * @example false
+             */
+            requirePublicRecordAgreement: boolean;
+        };
+        CleaningEstimationSettingsDto: {
+            /**
+             * @description The form_integration row is the enrolment gate. This turns it off in place.
+             * @example true
+             */
+            enabled: boolean;
+            /**
+             * @description Names a card in rate-card.ts. Never a card body: a tenant editing published franchise rates is a defect.
+             * @example mollymaid-apartment-2026.1
+             */
+            rateCardId: string;
+            /** @description The form question that answers each pricing axis. Required: pricing reads these keys and nothing else. */
+            fieldMapping: components["schemas"]["CleaningFieldMappingDto"];
+            /** @description Explicitly-selected catalogue. Never inferred from evidence. */
+            additionalServices: components["schemas"]["CleaningAdditionalServiceDto"][];
+            coefficient: components["schemas"]["CleaningCoefficientSettingsDto"];
+            review: components["schemas"]["CleaningReviewSettingsDto"];
+        };
+        FormVueAiSettingsDto: {
+            /**
+             * @description The Dify assistant id.
+             * @example app-MMBhDbZeToKqGon7riU9NFCV
+             */
+            apiKey: string;
+            /** @description Absent means all three are shown. No migration backfills it. */
+            widgets?: components["schemas"]["FormVueAiWidgetsDto"];
+        };
         CreateFormIntegrationDto: {
             /** @example tenantName-integration */
             connectionId: string;
             /** @example Integration Name */
             providerConfigKey: string;
             /** @description Provider-specific settings. Shape depends on providerConfigKey. */
-            settings: components["schemas"]["HubspotSettingsDto"] | components["schemas"]["JobberSettingsDto"] | components["schemas"]["GoHighLevelSettingsDto"] | components["schemas"]["SalesforceSettingsDto"] | components["schemas"]["ServiceFusionSettingsDto"] | components["schemas"]["MailchimpSettingsDto"] | components["schemas"]["ReceiptSettingsDto"] | components["schemas"]["MetaConversionsSettingsDto"] | components["schemas"]["MetaAdsSettingsDto"] | Record<string, never>;
+            settings: components["schemas"]["HubspotSettingsDto"] | components["schemas"]["JobberSettingsDto"] | components["schemas"]["GoHighLevelSettingsDto"] | components["schemas"]["SalesforceSettingsDto"] | components["schemas"]["ServiceFusionSettingsDto"] | components["schemas"]["ServiceTitanSettingsDto"] | components["schemas"]["HousecallProApiKeySettingsDto"] | components["schemas"]["MailchimpSettingsDto"] | components["schemas"]["FormvueRevenueSettingsDto"] | components["schemas"]["ReceiptSettingsDto"] | components["schemas"]["MetaAdsSettingsDto"] | components["schemas"]["CleaningEstimationSettingsDto"] | components["schemas"]["FormVueAiSettingsDto"] | Record<string, never>;
             formId: string;
             prompt?: string;
         };
@@ -6896,17 +9359,18 @@ export interface components {
             /** @example Integration Name */
             providerConfigKey?: string;
             /** @description Provider-specific settings. Shape depends on providerConfigKey. */
-            settings?: components["schemas"]["HubspotSettingsDto"] | components["schemas"]["JobberSettingsDto"] | components["schemas"]["GoHighLevelSettingsDto"] | components["schemas"]["SalesforceSettingsDto"] | components["schemas"]["ServiceFusionSettingsDto"] | components["schemas"]["MailchimpSettingsDto"] | components["schemas"]["ReceiptSettingsDto"] | components["schemas"]["MetaConversionsSettingsDto"] | components["schemas"]["MetaAdsSettingsDto"] | Record<string, never>;
+            settings?: components["schemas"]["HubspotSettingsDto"] | components["schemas"]["JobberSettingsDto"] | components["schemas"]["GoHighLevelSettingsDto"] | components["schemas"]["SalesforceSettingsDto"] | components["schemas"]["ServiceFusionSettingsDto"] | components["schemas"]["ServiceTitanSettingsDto"] | components["schemas"]["HousecallProApiKeySettingsDto"] | components["schemas"]["MailchimpSettingsDto"] | components["schemas"]["FormvueRevenueSettingsDto"] | components["schemas"]["ReceiptSettingsDto"] | components["schemas"]["MetaAdsSettingsDto"] | components["schemas"]["CleaningEstimationSettingsDto"] | components["schemas"]["FormVueAiSettingsDto"] | Record<string, never>;
             formId?: string;
             prompt?: string;
         };
         CreateFormLinkDto: {
             formId?: string;
-            form: components["schemas"]["Form"];
-            utmSource: string;
+            /** @description Free-form source tag stored on the FormLink for analytics. No longer used to resolve a Form — callers must supply `formId`. */
+            utmSource?: string;
             metadata?: {
                 [key: string]: unknown;
             };
+            /** @description UTM parameters. Keys are normalized to the `utm_` prefixed form on write, so clients may send `source`, `utmsource` or `utm_source`. */
             utm?: {
                 [key: string]: string;
             };
@@ -6923,10 +9387,12 @@ export interface components {
             status?: string;
             /** @description ID of the parent FormLink for reminder links */
             parentId?: string;
-            /** @description Timezone for scheduling SMS reminders (defaults to America/Los_Angeles) */
+            /** @description IANA timezone for scheduling SMS reminders. */
             timezone?: string;
             /** @description Pre-populated data from HubSpot contact */
-            preData?: Record<string, never>;
+            preData?: {
+                [key: string]: unknown;
+            };
             /**
              * @description Custom SMS template for the form link. Must contain {{url}} placeholder. If not provided, falls back to form.smsLinkTemplate
              * @example Hi there, check out this form: {{url}}
@@ -6936,14 +9402,16 @@ export interface components {
              * @description Whether to send the initial SMS. Defaults to true. When false, skips sending the initial SMS but still creates the reminder FormLink.
              * @default true
              */
-            sendSMS: boolean;
+            sendSMS?: boolean;
             /**
              * @description Whether to send reminder SMS. Defaults to true. When false, skips scheduling reminder SMS.
              * @default true
              */
-            sendReminderSMS: boolean;
+            sendReminderSMS?: boolean;
             /** @description Origin group ID for tracking which franchise/group this link belongs to */
             groupId?: string;
+            /** @description Short id of the embed the request came from (e.g. "ZYBNBK53"). When that embed has a campaign, it wins over `campaignId` and `campaignSlug`. */
+            embedId?: string;
             /** @description Campaign slug from the URL (e.g., "KDFJD9"). Resolved server-side to the campaign UUID stored on the FormLink. If `campaignId` is also provided, `campaignId` wins. */
             campaignSlug?: string;
             /** @description Campaign UUID. Use this when the caller already has the resolved id (e.g. admin tools). Takes precedence over `campaignSlug` when both are supplied. */
@@ -6970,13 +9438,7 @@ export interface components {
              * @description The time when the link was cancelled, if applicable
              */
             cancelledAt?: string;
-            utmSource: string;
-            metadata?: {
-                [key: string]: unknown;
-            };
-            utm?: {
-                [key: string]: string;
-            };
+            utmSource?: string | null;
             entityId: string;
             /** @description Type of the external entity (e.g., Contact, Lead). Set by the originating integration. */
             entityType?: string;
@@ -6994,23 +9456,27 @@ export interface components {
             formEntryId?: string;
             /** @description URL to access the form entry content if available */
             formEntryUrl?: string;
-            /** @description Timezone for scheduling SMS reminders (defaults to America/Los_Angeles) */
+            /** @description IANA timezone for scheduling SMS reminders. */
             timezone?: string;
             /** @description Pre-populated data from HubSpot contact */
-            preData?: Record<string, never>;
+            preData?: {
+                [key: string]: unknown;
+            };
             /** @description Origin group ID for tracking which franchise/group this link belongs to */
             groupId?: string;
             /** @description Resolved campaign ID. Set server-side from the inbound campaignSlug. */
             campaignId?: string;
             /** @description ID of the user who created this form link */
             createdById?: string;
+            /** @description External (Salesforce) User Id of the sender, canonical 15-char. Set server-side by the salesforce-app surface — never client-writable. */
+            createdByExternalId?: string;
             /** @description User who created this form link */
             createdBy?: components["schemas"]["PublicUserResponseDto"];
             form?: components["schemas"]["PublicFormDto"];
         };
         CreateFormLinkValidationErrorsDto: {
             /**
-             * @description Form could not be resolved from formId / utmSource
+             * @description Form could not be resolved from formId
              * @example formNotProvided
              */
             form?: string;
@@ -7027,7 +9493,6 @@ export interface components {
             /**
              * @description class-validator messages for top-level fields
              * @example [
-             *       "utmSource should not be empty",
              *       "campaignSlug must be 1-6 uppercase alphanumeric characters",
              *       "campaignId must be a UUID",
              *       "metadata must be an object",
@@ -7068,11 +9533,12 @@ export interface components {
         };
         UpdateFormLinkDto: {
             formId?: string;
-            form?: components["schemas"]["Form"];
+            /** @description Free-form source tag stored on the FormLink for analytics. No longer used to resolve a Form — callers must supply `formId`. */
             utmSource?: string;
             metadata?: {
                 [key: string]: unknown;
             };
+            /** @description UTM parameters. Keys are normalized to the `utm_` prefixed form on write, so clients may send `source`, `utmsource` or `utm_source`. */
             utm?: {
                 [key: string]: string;
             };
@@ -7089,10 +9555,12 @@ export interface components {
             status?: string;
             /** @description ID of the parent FormLink for reminder links */
             parentId?: string;
-            /** @description Timezone for scheduling SMS reminders (defaults to America/Los_Angeles) */
+            /** @description IANA timezone for scheduling SMS reminders. */
             timezone?: string;
             /** @description Pre-populated data from HubSpot contact */
-            preData?: Record<string, never>;
+            preData?: {
+                [key: string]: unknown;
+            };
             /**
              * @description Custom SMS template for the form link. Must contain {{url}} placeholder. If not provided, falls back to form.smsLinkTemplate
              * @example Hi there, check out this form: {{url}}
@@ -7102,18 +9570,26 @@ export interface components {
              * @description Whether to send the initial SMS. Defaults to true. When false, skips sending the initial SMS but still creates the reminder FormLink.
              * @default true
              */
-            sendSMS: boolean;
+            sendSMS?: boolean;
             /**
              * @description Whether to send reminder SMS. Defaults to true. When false, skips scheduling reminder SMS.
              * @default true
              */
-            sendReminderSMS: boolean;
+            sendReminderSMS?: boolean;
             /** @description Origin group ID for tracking which franchise/group this link belongs to */
             groupId?: string;
+            /** @description Short id of the embed the request came from (e.g. "ZYBNBK53"). When that embed has a campaign, it wins over `campaignId` and `campaignSlug`. */
+            embedId?: string;
             /** @description Campaign slug from the URL (e.g., "KDFJD9"). Resolved server-side to the campaign UUID stored on the FormLink. If `campaignId` is also provided, `campaignId` wins. */
             campaignSlug?: string;
             /** @description Campaign UUID. Use this when the caller already has the resolved id (e.g. admin tools). Takes precedence over `campaignSlug` when both are supplied. */
             campaignId?: string;
+        };
+        ConvertFormLinkResponseDto: {
+            /** @description The partial FormEntry that now represents this lead. */
+            formEntryId: string;
+            /** @description True when this call created the entry. False when an unsubmitted entry already existed and the pipeline was re-run for it. */
+            created: boolean;
         };
         AdminFormLinkFormDto: {
             id: string;
@@ -7143,7 +9619,7 @@ export interface components {
             /** Format: date-time */
             cancelledAt?: string | null;
             error?: string | null;
-            utmSource: string;
+            utmSource: string | null;
             entityId: string;
             entityType?: string | null;
             phoneNumber: string;
@@ -7186,9 +9662,9 @@ export interface components {
         };
         UpdateFormNotificationDto: {
             /** @default false */
-            enableSMSNotification: boolean;
+            enableSMSNotification?: boolean;
             /** @default false */
-            enableEmailNotification: boolean;
+            enableEmailNotification?: boolean;
             alternateEmail?: string;
             formId?: string;
             userId?: string;
@@ -7262,6 +9738,324 @@ export interface components {
              * @example abc123def4
              */
             listId: string;
+        };
+        ServiceTitanConnectRequestDto: {
+            /**
+             * @description Numeric ServiceTitan tenant ID
+             * @example 3502827029
+             */
+            tenantId: string;
+            /** @description Per-tenant client ID issued in the ServiceTitan dev portal */
+            clientId: string;
+            /** @description Per-tenant client secret. Stored encrypted at rest. */
+            clientSecret: string;
+        };
+        /**
+         * @description Source of the returned data. `jwt` = id-only from the JWT claim (listing scope unavailable). `api` = id + name from ST listing API.
+         * @enum {string}
+         */
+        ServiceTitanBookingProviderSource: "jwt" | "api";
+        ServiceTitanBookingProviderResponseDto: {
+            /**
+             * @description ServiceTitan Booking Provider ID associated with the connection. One booking provider per connection (scoped by the JWT issued during client_credentials exchange).
+             * @example 12568369
+             */
+            id: string;
+            /**
+             * @description Human-readable booking provider name, if obtainable. Null when the ST listing scope is not yet approved on the FormVue app (the backend falls back to the id from the JWT only).
+             * @example FormVue
+             */
+            name: string | null;
+            source: components["schemas"]["ServiceTitanBookingProviderSource"];
+        };
+        CreateFormCampaignPixelDto: {
+            /** @enum {string} */
+            provider: "meta_pixel" | "ga4" | "tiktok" | "linkedin" | "google_ads" | "custom";
+            config: components["schemas"]["PixelConfigDto"];
+            eventMappings: components["schemas"]["EventMappingDto"][];
+        };
+        CreateFormCampaignDto: {
+            formId: string;
+            name: string;
+            description?: string;
+            /** @description utm_source equivalent (e.g., "facebook", "google") */
+            source?: string;
+            /** @description utm_medium equivalent (e.g., "cpc", "social", "email") */
+            medium?: string;
+            /** @description JSONata rule controlling whether form-level default pixels fire via this campaign. */
+            defaultPixelRule?: string | null;
+            pixels?: components["schemas"]["CreateFormCampaignPixelDto"][];
+        };
+        UpdateFormCampaignDto: {
+            name?: string;
+            description?: string;
+            /** @description utm_source equivalent (e.g., "facebook", "google") */
+            source?: string;
+            /** @description utm_medium equivalent (e.g., "cpc", "social", "email") */
+            medium?: string;
+            /** @description JSONata rule controlling whether form-level default pixels fire via this campaign. */
+            defaultPixelRule?: string | null;
+            pixels?: components["schemas"]["CreateFormCampaignPixelDto"][];
+        };
+        CreateFormDefaultPixelDto: {
+            /** @enum {string} */
+            provider: "meta_pixel" | "ga4" | "tiktok" | "linkedin" | "google_ads" | "custom";
+            config: components["schemas"]["PixelConfigDto"];
+            eventMappings: components["schemas"]["EventMappingDto"][];
+            formId: string;
+        };
+        UpdateFormDefaultPixelDto: {
+            /** @enum {string} */
+            provider?: "meta_pixel" | "ga4" | "tiktok" | "linkedin" | "google_ads" | "custom";
+            config?: components["schemas"]["PixelConfigDto"];
+            eventMappings?: components["schemas"]["EventMappingDto"][];
+        };
+        CallRailConfigDto: {
+            /** @description CallRail company ID */
+            companyId: string;
+            /** @description Exact lowercase hostnames a correlated CallRail submission may come from. */
+            allowedFormHosts: string[];
+            /** @description Webhook timestamp replay window (seconds). */
+            replayWindowSeconds?: number;
+            /** @description Webhook body cap (bytes). Can only lower the global pre-parse ceiling. */
+            maxBodyBytes?: number;
+        };
+        FacebookAppConfigDto: {
+            /** @description Meta pixel / dataset ID for Conversions API */
+            pixelId: string;
+            /** @description Lowest lead score worth reporting. Raw, on the scale the account's scoring emits. Absent means report every lead. */
+            minScore?: number;
+        };
+        GoogleAppConfigDto: {
+            /** @description Google Ads conversion action resource name */
+            conversionAction: string;
+        };
+        CreateMarketingProviderConfigDto: {
+            /** @enum {string} */
+            provider: "callrail" | "facebook_app" | "google_app";
+            /** @description Super admin only: create for this account instead of your own. */
+            accountId?: string;
+            enabled?: boolean;
+            enrolledFormIds?: string[];
+            /** @description Webhook HMAC signing key. Required for callrail. Write-only — never returned by any endpoint. */
+            signingKey?: string;
+            /** @description OAuthConnection ID carrying provider credentials. Required for facebook_app / google_app. */
+            oauthConnectionId?: string;
+            callrailConfig?: components["schemas"]["CallRailConfigDto"];
+            facebookAppConfig?: components["schemas"]["FacebookAppConfigDto"];
+            googleAppConfig?: components["schemas"]["GoogleAppConfigDto"];
+        };
+        MarketingProviderConfig: {
+            id: string;
+            accountId: string;
+            /** @enum {string} */
+            provider: "callrail" | "facebook_app" | "google_app";
+            enabled: boolean;
+            /** @description Opaque routing token for webhook providers. The customer builds their webhook URL from it. Null for OAuth-backed providers. */
+            webhookKey: string | null;
+            /** @description Webhook signing key, masked to "***" + last 8 characters. Send a new value to rotate; a masked or empty value is ignored. */
+            signingKey: string | null;
+            /** @description OAuthConnection carrying the provider credentials. Null for webhook providers. If the connection is deleted this becomes null and the config is inert until reconnected. */
+            oauthConnectionId: string | null;
+            /** @description Provider-specific settings. Shape is validated per provider. */
+            config: Record<string, never>;
+            /** @description Forms enrolled with this provider config. */
+            enrolledFormIds: string[];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            /** Format: date-time */
+            deletedAt: string | null;
+        };
+        ConnectMetaTokenDto: {
+            /** @description Target account. Super admins only; everyone else is pinned. */
+            accountId?: string;
+            /** @description Meta pixel / dataset ID for Conversions API */
+            pixelId: string;
+            /** @description System User access token */
+            token: string;
+        };
+        UpdateMarketingProviderConfigDto: {
+            /** @enum {string} */
+            provider?: "callrail" | "facebook_app" | "google_app";
+            /** @description Super admin only: create for this account instead of your own. */
+            accountId?: string;
+            enabled?: boolean;
+            enrolledFormIds?: string[];
+            /** @description Webhook HMAC signing key. Required for callrail. Write-only — never returned by any endpoint. */
+            signingKey?: string;
+            /** @description OAuthConnection ID carrying provider credentials. Required for facebook_app / google_app. */
+            oauthConnectionId?: string;
+            callrailConfig?: components["schemas"]["CallRailConfigDto"];
+            facebookAppConfig?: components["schemas"]["FacebookAppConfigDto"];
+            googleAppConfig?: components["schemas"]["GoogleAppConfigDto"];
+        };
+        CreateGroupDto: {
+            /** @example West Region */
+            name: string;
+            description?: string;
+            /** @default false */
+            isDefault?: boolean;
+        };
+        Group: {
+            id: string;
+            accountId: string;
+            name: string;
+            description?: string;
+            isDefault: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            /** Format: date-time */
+            deletedAt?: string;
+        };
+        UpdateGroupDto: {
+            /** @example West Region */
+            name?: string;
+            description?: string;
+            /** @default false */
+            isDefault?: boolean;
+        };
+        GroupMember: {
+            id: string;
+            groupId: string;
+            userId: string;
+            user?: components["schemas"]["PublicUserResponseDto"];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        GroupFormResponseDto: {
+            formId: string;
+            formName?: string;
+            smsLinkTemplate?: string;
+            smsLinkReminderTemplate?: string;
+        };
+        AddMembersDto: {
+            /** @description Array of user IDs to add */
+            userIds: string[];
+        };
+        RemoveMembersDto: {
+            /** @description Array of user IDs to remove */
+            userIds: string[];
+        };
+        CreateScreenEdgeDto: {
+            formId: string;
+            sourceScreenId: string;
+            targetScreenId: string;
+            /** @description Edge condition (json-rules-engine shape: all/any groups) */
+            condition?: Record<string, never>;
+            priority?: number;
+            label?: string;
+        };
+        UpdateScreenEdgeDto: {
+            /** @description Edge condition (json-rules-engine shape); null clears the condition */
+            condition?: Record<string, never> | null;
+            priority?: number;
+            label?: string | null;
+        };
+        FormGraphResponseDto: {
+            screens: components["schemas"]["FormScreen"][];
+            edges: components["schemas"]["ScreenEdgeResponseDto"][];
+            entryScreenId: string | null;
+        };
+        PositionDto: {
+            x: number;
+            y: number;
+        };
+        CreateFormScreenDto: {
+            name?: string;
+            /** @enum {string} */
+            type: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos" | "reminder" | "decision" | "room_scan";
+            config?: Record<string, never>;
+            position?: components["schemas"]["PositionDto"];
+            order?: string;
+            formId: string;
+            isDynamic?: boolean;
+            /** @description When true, screen is always hidden regardless of preData */
+            forceHidden?: boolean;
+            /** @description When true, this screen field is shown on the submission card */
+            showOnSubmissionCard?: boolean;
+        };
+        CreateFormScreenItemDto: {
+            /** @description Client-supplied temp ID for edge wiring in saveFormGraph */
+            id?: string;
+            name?: string;
+            /** @enum {string} */
+            type: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos" | "reminder" | "decision" | "room_scan";
+            config?: Record<string, never>;
+            position?: components["schemas"]["PositionDto"];
+            order?: string;
+            isDynamic?: boolean;
+            /** @description When true, screen is always hidden regardless of preData */
+            forceHidden?: boolean;
+            /** @description When true, this screen field is shown on the submission card */
+            showOnSubmissionCard?: boolean;
+        };
+        BulkCreateFormScreensDto: {
+            formId: string;
+            screens: components["schemas"]["CreateFormScreenItemDto"][];
+        };
+        FormScreenValidationErrorsDto: {
+            /**
+             * @description Form not found
+             * @example notFound
+             */
+            form?: string;
+            /**
+             * @description Form screen not found
+             * @example notFound
+             */
+            formScreen?: string;
+            /**
+             * @description Invalid preview token
+             * @example invalidPreviewToken
+             */
+            token?: string;
+        };
+        FormScreenErrorResponseDto: {
+            /**
+             * @description HTTP status code
+             * @example 404
+             */
+            status: number;
+            /**
+             * @description Error message
+             * @example Unauthorized
+             */
+            message?: string;
+            /**
+             * @description Error type/code
+             * @example Unauthorized
+             */
+            error?: string;
+            /** @description Field-specific validation errors */
+            errors?: components["schemas"]["FormScreenValidationErrorsDto"];
+            /** @description Additional error context data */
+            data?: Record<string, never>;
+        };
+        ScreenPositionItemDto: {
+            id: string;
+            position: components["schemas"]["PositionDto"];
+        };
+        UpdateScreenPositionsDto: {
+            positions: components["schemas"]["ScreenPositionItemDto"][];
+        };
+        UpdateFormScreenDto: {
+            name?: string;
+            /** @enum {string} */
+            type?: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos" | "reminder" | "decision" | "room_scan";
+            config?: Record<string, never>;
+            position?: components["schemas"]["PositionDto"];
+            order?: string;
+            isDynamic?: boolean;
+            /** @description When true, screen is always hidden regardless of preData */
+            forceHidden?: boolean;
+            /** @description When true, this screen field is shown on the submission card */
+            showOnSubmissionCard?: boolean;
         };
         HubspotAppRequestDto: {
             /** @description HubSpot Portal ID */
@@ -7448,116 +10242,21 @@ export interface components {
              */
             updatedAt?: string;
         };
-        CreateFormCampaignPixelDto: {
-            /** @enum {string} */
-            provider: "meta_pixel" | "ga4" | "tiktok" | "linkedin" | "google_ads" | "custom";
-            config: components["schemas"]["PixelConfigDto"];
-            eventMappings: components["schemas"]["EventMappingDto"][];
-        };
-        CreateFormCampaignDto: {
-            formId: string;
-            name: string;
-            description?: string;
-            /** @description utm_source equivalent (e.g., "facebook", "google") */
-            source?: string;
-            /** @description utm_medium equivalent (e.g., "cpc", "social", "email") */
-            medium?: string;
-            /** @description Campaign-level JSONata firing rule. null = always active. */
-            firingRule?: string | null;
-            /** @description JSONata rule controlling whether form-level default pixels fire via this campaign. */
-            defaultPixelRule?: string | null;
-            pixels?: components["schemas"]["CreateFormCampaignPixelDto"][];
-        };
-        UpdateFormCampaignDto: {
-            name?: string;
-            description?: string;
-            /** @description utm_source equivalent (e.g., "facebook", "google") */
-            source?: string;
-            /** @description utm_medium equivalent (e.g., "cpc", "social", "email") */
-            medium?: string;
-            /** @description Campaign-level JSONata firing rule. null = always active. */
-            firingRule?: string | null;
-            /** @description JSONata rule controlling whether form-level default pixels fire via this campaign. */
-            defaultPixelRule?: string | null;
-            pixels?: components["schemas"]["CreateFormCampaignPixelDto"][];
-        };
-        CreateFormDefaultPixelDto: {
-            /** @enum {string} */
-            provider: "meta_pixel" | "ga4" | "tiktok" | "linkedin" | "google_ads" | "custom";
-            config: components["schemas"]["PixelConfigDto"];
-            eventMappings: components["schemas"]["EventMappingDto"][];
-            formId: string;
-        };
-        UpdateFormDefaultPixelDto: {
-            /** @enum {string} */
-            provider?: "meta_pixel" | "ga4" | "tiktok" | "linkedin" | "google_ads" | "custom";
-            config?: components["schemas"]["PixelConfigDto"];
-            eventMappings?: components["schemas"]["EventMappingDto"][];
-        };
-        CreateGroupDto: {
-            /** @example West Region */
-            name: string;
-            description?: string;
-            /** @default false */
-            isDefault: boolean;
-        };
-        Group: {
-            id: string;
-            accountId: string;
-            name: string;
-            description?: string;
-            isDefault: boolean;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
-            /** Format: date-time */
-            deletedAt?: string;
-        };
-        UpdateGroupDto: {
-            /** @example West Region */
-            name?: string;
-            description?: string;
-            /** @default false */
-            isDefault: boolean;
-        };
-        GroupMember: {
-            id: string;
-            groupId: string;
-            userId: string;
-            user?: components["schemas"]["PublicUserResponseDto"];
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
-        };
-        GroupFormResponseDto: {
-            formId: string;
-            formName?: string | null;
-            smsLinkTemplate?: string | null;
-            smsLinkReminderTemplate?: string | null;
-        };
-        AddMembersDto: {
-            /** @description Array of user IDs to add */
-            userIds: string[];
-        };
-        RemoveMembersDto: {
-            /** @description Array of user IDs to remove */
-            userIds: string[];
-        };
         CreateIntegrationResponseDto: {
             responseCode?: number;
             responseContent?: string;
             responseData: Record<string, never>;
             integrationId: string;
             integration: components["schemas"]["FormIntegration"];
-            entryId: string;
-            entry: components["schemas"]["FormEntry"];
+            entryId?: string;
+            entry?: components["schemas"]["FormEntry"];
+            linkId?: string;
+            link?: components["schemas"]["FormLink"];
             /**
              * @default pending
              * @enum {string}
              */
-            status: "pending" | "processing" | "completed" | "failed";
+            status?: "pending" | "processing" | "completed" | "failed" | "skipped";
         };
         PagedPaginationIntegrationResponseResponseDto: {
             readonly data: components["schemas"]["IntegrationResponse"][];
@@ -7574,11 +10273,13 @@ export interface components {
             integration?: components["schemas"]["FormIntegration"];
             entryId?: string;
             entry?: components["schemas"]["FormEntry"];
+            linkId?: string;
+            link?: components["schemas"]["FormLink"];
             /**
              * @default pending
              * @enum {string}
              */
-            status: "pending" | "processing" | "completed" | "failed";
+            status?: "pending" | "processing" | "completed" | "failed" | "skipped";
         };
         RenderServiceMetadataDto: {
             /** @description URL of the reference image used for rendering */
@@ -7616,7 +10317,7 @@ export interface components {
              * @default rendered-images
              * @example rendered-images
              */
-            widgetId: string;
+            widgetId?: string;
             entryId?: string;
             integrationResponseId?: string;
             geoJSON?: Record<string, never>;
@@ -7644,7 +10345,7 @@ export interface components {
              * @default rendered-images
              * @example rendered-images
              */
-            widgetId: string;
+            widgetId?: string;
             entryId?: string;
             integrationResponseId?: string;
             geoJSON?: Record<string, never>;
@@ -7695,7 +10396,7 @@ export interface components {
              * @default rendered-images
              * @example rendered-images
              */
-            widgetId: string;
+            widgetId?: string;
             /** @example uuid-here */
             entryId?: string;
             integrationResponseId?: string;
@@ -7719,7 +10420,7 @@ export interface components {
              * @description Whether this image should be used as the default for workflows
              * @default false
              */
-            workflowDefault: boolean;
+            workflowDefault?: boolean;
             /** @description Additional metadata for the reference image */
             metadata?: Record<string, never>;
         };
@@ -7743,7 +10444,7 @@ export interface components {
              * @description Whether this image should be used as the default for workflows
              * @default false
              */
-            workflowDefault: boolean;
+            workflowDefault?: boolean;
             /** @description Additional metadata for the reference image */
             metadata?: Record<string, never>;
         };
@@ -7766,7 +10467,7 @@ export interface components {
              * @example notFound
              * @enum {string}
              */
-            email?: "notFound" | "needLoginViaProvider:email" | "needLoginViaProvider:google" | "needLoginViaProvider:facebook" | "needLoginViaProvider:twitter" | "needLoginViaProvider:apple";
+            email?: "notFound" | "needLoginViaProvider:email" | "needLoginViaProvider:google" | "needLoginViaProvider:facebook" | "needLoginViaProvider:twitter" | "needLoginViaProvider:apple" | "needLoginViaProvider:sso";
             /**
              * @description Password validation error
              * @example incorrectPassword
@@ -7950,7 +10651,7 @@ export interface components {
              * @example tokenExpired
              * @enum {string}
              */
-            error?: "tokenMissing" | "tokenInvalid" | "tokenExpired" | "notFound";
+            error?: "tokenMissing" | "tokenInvalid" | "tokenExpired" | "notFound" | "notAPasswordAccount";
             /** @description Field-specific validation errors (422 only) */
             errors?: components["schemas"]["ResetPasswordValidationErrorsDto"];
             /** @description Additional error context data */
@@ -7959,9 +10660,9 @@ export interface components {
         AuthInviteDto: {
             accountId: string;
             /** @example John */
-            firstName: string | null;
+            firstName: string;
             /** @example Doe */
-            lastName: string | null;
+            lastName: string;
             /** @example test1@example.com */
             email: string;
         };
@@ -8096,7 +10797,7 @@ export interface components {
             readonly tokenExpires: number;
         };
         AuthUpdateDto: {
-            photo?: components["schemas"]["FileDto"] | null;
+            photo?: components["schemas"]["FileDto"];
             /** @example John */
             firstName?: string;
             /** @example Doe */
@@ -8232,6 +10933,11 @@ export interface components {
              * @example john123
              */
             referralCode?: string;
+            /**
+             * @description Set to a timestamp to archive (soft-delete) the user, null to restore.
+             * @example 2026-06-16T00:00:00.000Z
+             */
+            deletedAt?: string | null;
             provider?: string;
             socialId?: string | null;
             hash?: string | null;
@@ -8248,6 +10954,12 @@ export interface components {
         AdminUserAccountDto: {
             id: string;
             teamName: string;
+        };
+        AdminUserPhotoDto: {
+            id: string;
+            /** @description External image ID (e.g., Cloudflare image ID) */
+            entityId?: string | null;
+            path?: string | null;
         };
         AdminUserResponseDto: {
             id: string;
@@ -8268,6 +10980,7 @@ export interface components {
             role?: components["schemas"]["AdminUserRoleDto"] | null;
             status?: components["schemas"]["AdminUserStatusDto"] | null;
             account?: components["schemas"]["AdminUserAccountDto"] | null;
+            photo?: components["schemas"]["AdminUserPhotoDto"] | null;
         };
         PagedPaginationAdminUserResponseDtoResponseDto: {
             readonly data: components["schemas"]["AdminUserResponseDto"][];
@@ -8308,6 +11021,21 @@ export interface components {
              * @example 123e4567-e89b-12d3-a456-426614174000
              */
             screenId?: string;
+            /**
+             * @description Client-chosen stable key for this photo (the widget uses its persisted filename). Re-posting the same key for the same entry returns the existing media instead of creating a duplicate.
+             * @example photo-d8f6f90b-2274-45bc-863d-7b1c36e88b6f
+             */
+            clientKey?: string;
+            /**
+             * @description Pixel width of the uploaded image
+             * @example 1920
+             */
+            width?: number;
+            /**
+             * @description Pixel height of the uploaded image
+             * @example 1080
+             */
+            height?: number;
         };
         FormEntryMediaResponseDto: {
             /**
@@ -8361,13 +11089,15 @@ export interface components {
             createdAt: string;
         };
         CloudFlareMetadata: {
+            /** @description Ingress set by the platform TUS broker */
+            uploadIngress?: string;
             /** @example sessionID set by us */
             sessionId: string;
             /**
              * @default false
              * @example webrtc video source
              */
-            webRTC: boolean;
+            webRTC?: boolean;
             /**
              * @description Flag indicating this is a concatenated TUS video
              * @example true
@@ -8510,82 +11240,47 @@ export interface components {
             /** @description Array of webhook entries */
             entry: components["schemas"]["MetaLeadAdEntry"][];
         };
-        CreateFormScreenDto: {
-            name?: string;
+        SubmissionLinkUtmDto: {
+            /**
+             * @description Channel the notification went out on
+             * @enum {string}
+             */
+            source: "email" | "sms";
+            medium: string;
+        };
+        SubmissionLinkOpenResponseDto: {
+            /** @description Submission the recipient is forwarded to */
+            formEntryId: string;
+            utm: components["schemas"]["SubmissionLinkUtmDto"];
+        };
+        SubmissionViewerResponseDto: {
+            /** @description Null when the viewer has no user account */
+            userId?: string | null;
+            /** @description Address the notification went to, where one is known */
+            recipientEmail?: string | null;
+            /** @description Number the notification went to, where one is known */
+            recipientPhone?: string | null;
+            viewCount: number;
+            /** Format: date-time */
+            firstViewedAt: string;
+            /** Format: date-time */
+            lastViewedAt: string;
+            /** @description Distinct routes this viewer arrived by */
+            sources: ("email" | "sms" | "in_app")[];
+        };
+        SubmissionNotificationLinkResponseDto: {
+            userId?: string | null;
+            recipientEmail?: string | null;
+            recipientPhone?: string | null;
             /** @enum {string} */
-            type: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos";
-            config?: Record<string, never>;
-            order?: string;
-            formId: string;
-            isDynamic?: boolean;
-            /** @description When true, screen is always hidden regardless of preData */
-            forceHidden?: boolean;
-            /** @description When true, this screen field is shown on the submission card */
-            showOnSubmissionCard?: boolean;
-        };
-        CreateFormScreenItemDto: {
-            name?: string;
-            /** @enum {string} */
-            type: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos";
-            config?: Record<string, never>;
-            order?: string;
-            isDynamic?: boolean;
-            /** @description When true, this screen field is shown on the submission card */
-            showOnSubmissionCard?: boolean;
-        };
-        BulkCreateFormScreensDto: {
-            formId: string;
-            screens: components["schemas"]["CreateFormScreenItemDto"][];
-        };
-        FormScreenValidationErrorsDto: {
-            /**
-             * @description Form not found
-             * @example notFound
-             */
-            form?: string;
-            /**
-             * @description Form screen not found
-             * @example notFound
-             */
-            formScreen?: string;
-            /**
-             * @description Invalid preview token
-             * @example invalidPreviewToken
-             */
-            token?: string;
-        };
-        FormScreenErrorResponseDto: {
-            /**
-             * @description HTTP status code
-             * @example 404
-             */
-            status: number;
-            /**
-             * @description Error message
-             * @example Unauthorized
-             */
-            message?: string;
-            /**
-             * @description Error type/code
-             * @example Unauthorized
-             */
-            error?: string;
-            /** @description Field-specific validation errors */
-            errors?: components["schemas"]["FormScreenValidationErrorsDto"];
-            /** @description Additional error context data */
-            data?: Record<string, never>;
-        };
-        UpdateFormScreenDto: {
-            name?: string;
-            /** @enum {string} */
-            type?: "initial" | "intro" | "video" | "photo" | "form" | "review" | "success" | "additional_videos" | "additional_photos";
-            config?: Record<string, never>;
-            order?: string;
-            isDynamic?: boolean;
-            /** @description When true, screen is always hidden regardless of preData */
-            forceHidden?: boolean;
-            /** @description When true, this screen field is shown on the submission card */
-            showOnSubmissionCard?: boolean;
+            channel: "email" | "sms";
+            /** Format: date-time */
+            sentAt?: string | null;
+            /** Format: date-time */
+            firstOpenedAt?: string | null;
+            /** Format: date-time */
+            lastOpenedAt?: string | null;
+            openCount: number;
         };
         RoomConnectDto: {
             /**
@@ -8663,6 +11358,8 @@ export interface components {
             roomName: string;
             sessionId: string;
             isPortrait: boolean;
+            width?: number;
+            height?: number;
             tracks: components["schemas"]["TrackDto"][];
             filename?: string;
         };
@@ -8731,7 +11428,7 @@ export interface components {
              * @description Lead Source name to ensure exists. Defaults to "FormVue".
              * @default FormVue
              */
-            leadSourceName: string;
+            leadSourceName?: string;
         };
         HousecallProSetupResponseDto: {
             success: boolean;
@@ -8801,6 +11498,11 @@ export interface components {
              * @example street1
              */
             street?: string;
+            /**
+             * @description Jobber field for secondary address line (apt/suite/unit). Pulls from _geocoded.street_line_2.
+             * @example street2
+             */
+            street_line_2?: string;
             /**
              * @description Jobber field for city
              * @example city
@@ -8889,12 +11591,19 @@ export interface components {
              */
             recordId: string;
             /**
-             * @description Salesforce sObject type of the record (default: derived from integration targetObject or "Lead")
+             * @description Salesforce sObject type of the record. Supported values: Lead, Contact, Opportunity. Default: derived from the single enabled inbound target on the integration.
              * @example Lead
              */
             recordType?: string;
             /** @description Whether to send SMS. Defaults to true. Set to false for sandbox orgs. */
             sendSMS?: boolean;
+            /** @description Whether the request originates from a sandbox org. Informational — resolution is by orgId, which is globally unique across sandbox and production. */
+            isSandbox?: boolean;
+            /**
+             * @description Salesforce User Id (005…, 15 or 18 chars) of the person who triggered the send. Persisted as sender attribution for the in-app leaderboard.
+             * @example 005000000000001AAA
+             */
+            senderUserId?: string;
         };
         SalesforceAppResponseDto: {
             /**
@@ -8921,56 +11630,201 @@ export interface components {
              */
             createdAt?: string | null;
         };
-        SalesforceAppErrorResponseDto: {
+        SalesforceAppValidationErrorsDto: {
             /**
-             * @description HTTP status code
-             * @example 400
+             * @description Form could not be resolved (integration → form binding)
+             * @example formNotProvided
              */
-            statusCode: number;
+            form?: string;
             /**
-             * @description class-validator failure messages. One per failed validator. Examples mirror real validation rules on the request DTO.
+             * @description Phone number was not provided or is not a valid, reachable number. `invalidPhoneNumber` is also returned when Twilio identifies the recipient as a landline (codes 30006, 21614) or otherwise unreachable.
+             * @example invalidPhoneNumber
+             */
+            phoneNumber?: string;
+            /**
+             * @description SMS-related failure that is not attributable to the recipient phone number. Returned with HTTP 422 for general delivery failures (carrier filtering, polling timeout, unknown provider error) or HTTP 429 when the per-recipient or provider rate limit has been hit.
+             * @example smsDeliveryFailed
+             */
+            sms?: string;
+            /**
+             * @description class-validator messages for top-level fields
              * @example [
              *       "orgId must be a valid Salesforce Organization ID",
              *       "recordId must be a string",
              *       "recordId should not be empty"
              *     ]
              */
-            message?: string[];
+            validation?: string[];
+        };
+        SalesforceAppErrorResponseDto: {
             /**
-             * @description Framework error label
-             * @example Bad Request
+             * @description HTTP status code
+             * @example 400
+             */
+            status: number;
+            /**
+             * @description Error message
+             * @example Unauthorized
+             */
+            message?: string;
+            /**
+             * @description Error type/code
+             * @example Unauthorized
              */
             error?: string;
+            /** @description Field-specific validation errors */
+            errors?: components["schemas"]["SalesforceAppValidationErrorsDto"];
+            /** @description Additional error context data */
+            data?: Record<string, never>;
         };
         SalesforceAppFormLinkDto: {
-            formLinkId: string;
-            /** @description SMS delivery status (e.g. "queued", "sent", "delivered", "failed", "completed"). */
+            /** @description FormLink id, or null for the two row kinds that carry no actions: a direct-link row (an external_record whose FormEntry has no FormLink — anonymous public-widget submission), and an earlier submission on a FormLink thread whose family row shows a later one. Only the direct-link row also has a null phoneNumber, so consumers that must tell them apart read both fields. */
+            formLinkId?: string | null;
+            /** @description SMS delivery status of the parent FormLink (e.g. "queued", "sent", "delivered", "failed", "completed"). Empty string for direct-link rows (no FormLink). For the rolled-up lifecycle view, read `derivedStatus`. */
             status: string;
             /**
+             * @description Rolled-up lifecycle status. For FormLink-backed rows: initial_sent / initial_submitted / reminder_sent / reminder_submitted. For direct-link rows (external_record without FormLink): initial_submitted when the FormEntry was submitted, otherwise initial_sent.
+             * @enum {string}
+             */
+            derivedStatus: "initial_sent" | "initial_submitted" | "reminder_sent" | "reminder_submitted";
+            /**
              * Format: date-time
-             * @description When the FormLink was created.
+             * @description When the row was created. FormLink.createdAt for link-backed rows, FormVisit.createdAt for direct-link rows.
              */
             createdAt: string;
             /**
              * Format: date-time
-             * @description When the customer submitted (FormEntry.formSubmittedAt of the latest submitted entry for this link). Null if no submission yet.
+             * @description When the customer first opened the form. MIN(FormVisit.createdAt) across the FormLink family, or FormVisit.createdAt for direct-link rows. Stable against accidental re-clicks of older SMS sends — always reflects the original engagement, not the last touch. Null when no visit has occurred (link sent but not yet clicked).
+             */
+            openedAt?: string | null;
+            /**
+             * Format: date-time
+             * @description When the customer submitted (FormEntry.formSubmittedAt of the latest submitted entry across this FormLink AND its reminders). Null if no submission yet.
              */
             submittedAt?: string | null;
-            /** @description ID of the latest submitted FormEntry for this FormLink. Null if no submission yet. Use to build the submission URL: `${appDomain}/s/${formEntryId}`. */
+            /** @description ID of the latest submitted FormEntry across this FormLink AND its reminders. Null if no submission yet. Use to build the submission URL: `${appDomain}/s/${formEntryId}`. */
             formEntryId?: string | null;
             /** @description Direct URL to view the submitted FormEntry. Null when no submission exists yet. */
             formEntryUrl?: string | null;
-            /** @description Hosted form URL the customer is sent to. */
-            formUrl: string;
+            /** @description Hosted form URL the customer was sent to. Null for direct-link rows (no FormLink to build a tid for). */
+            formUrl?: string | null;
+            /** @description Recipient phone number of the FormLink thread this row belongs to. Null only on a direct-link row, which has no thread. An earlier submission on a thread keeps the phone number of its family row. */
             phoneNumber?: string | null;
             /** Format: date-time */
             cancelledAt?: string | null;
+            /** @description Number of reminder FormLinks (children) folded into this parent. 0 when no reminders have been sent. */
+            reminderCount: number;
+            /**
+             * Format: date-time
+             * @description createdAt of the most recent reminder FormLink. Null when no reminders exist.
+             */
+            lastReminderSentAt?: string | null;
+            /** @description True when the customer submitted via a reminder rather than the original initial link. Lets the UI label the submission "via reminder". */
+            submittedViaReminder: boolean;
         };
-        SalesforceAppListLinksResponseDto: {
-            /** @enum {string} */
-            status: "success" | "error";
-            formLinks: components["schemas"]["SalesforceAppFormLinkDto"][];
-            error?: string;
+        SalesforceExternalRecordEntryDto: {
+            formEntryId: string;
+            /** @example lead */
+            recordType: string;
+            recordId: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        SalesforceExternalRecordLookupResponseDto: {
+            records: components["schemas"]["SalesforceExternalRecordEntryDto"][];
+        };
+        SalesforceDashboardLinkDto: {
+            /** @description Root FormLink id. */
+            formLinkId: string;
+            /** @description Salesforce record id (canonical 15-char) the link was sent for. The ad-hoc /link path stores the phone number here when no record was passed — callers must validate the shape before treating it as a record id. */
+            entityId: string;
+            /** @description Salesforce sObject type (Lead, Contact, Opportunity). */
+            entityType?: string | null;
+            phoneNumber?: string | null;
+            /**
+             * @description Family-level rollup status.
+             * @enum {string}
+             */
+            derivedStatus: "initial_pending" | "initial_scheduled" | "initial_skipped" | "initial_sent" | "initial_submitted" | "reminder_sent" | "reminder_submitted" | "initial_cancelled" | "initial_errored";
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            sentAt?: string | null;
+            /** Format: date-time */
+            openedAt?: string | null;
+            /** Format: date-time */
+            submittedAt?: string | null;
+            reminderCount: number;
+            /** Format: date-time */
+            lastReminderSentAt?: string | null;
+            /** @description Relative URL of the submitted entry, when one exists. */
+            formEntryUrl?: string | null;
+            /** @description Salesforce User Id (canonical 15-char) of the sender. Null for links created before sender attribution shipped. */
+            senderExternalId?: string | null;
+            /** @description FormVue Group id stamped on the link (branch/location). */
+            groupId?: string | null;
+            /** @description The link's origin (utmSource) — e.g. 'salesforce', 'embed-button'. */
+            source?: string | null;
+            /** @description Recipient name from the link's preData (first + last), when captured. */
+            contactName?: string | null;
+        };
+        PagedSalesforceDashboardLinksResponseDto: {
+            readonly data: components["schemas"]["SalesforceDashboardLinkDto"][];
+            /** @example true */
+            readonly hasNextPage: boolean;
+            readonly totalCount: number;
+            readonly totalPages: number;
+        };
+        SalesforceLeaderboardRowDto: {
+            /** @description Salesforce User Id (canonical 15-char) of the sender. Null is the unattributed bucket: links created before sender attribution shipped. */
+            senderExternalId?: string | null;
+            /** @description Root links sent in the window. */
+            linksSent: number;
+            /** @description Families with a submission (initial or via reminder). */
+            linksSubmitted: number;
+            /**
+             * @description linksSubmitted / linksSent, 0 when nothing was sent.
+             * @example 0.42
+             */
+            conversionRate: number;
+        };
+        SalesforceLeaderboardResponseDto: {
+            rows: components["schemas"]["SalesforceLeaderboardRowDto"][];
+            totalLinksSent: number;
+            totalLinksSubmitted: number;
+        };
+        SalesforceGroupDto: {
+            id: string;
+            name: string;
+            isDefault: boolean;
+        };
+        SalesforceGroupsResponseDto: {
+            groups: components["schemas"]["SalesforceGroupDto"][];
+        };
+        SalesforceAppLinkRequestDto: {
+            /**
+             * @description Phone number to send the form link to. Any human format; E.164-normalized server-side.
+             * @example +14155551234
+             */
+            phoneNumber: string;
+            /**
+             * @description Optional Salesforce record context. When omitted, the FormLink has no Salesforce entityId/entityType association.
+             * @example 00Q000000000001AAA
+             */
+            recordId?: string;
+            /**
+             * @description Salesforce sObject type when recordId is provided.
+             * @example Lead
+             * @enum {string}
+             */
+            recordType?: "Lead" | "Contact" | "Opportunity";
+            /** @description Whether to send SMS. Defaults to true. */
+            sendSMS?: boolean;
+            /**
+             * @description Salesforce User Id (005…, 15 or 18 chars) of the person who triggered the send. Persisted as sender attribution for the in-app leaderboard.
+             * @example 005000000000001AAA
+             */
+            senderUserId?: string;
         };
         CrmTestResult: {
             /** @description Whether the connection test succeeded */
@@ -9002,6 +11856,76 @@ export interface components {
             Name: string;
             IsActive: boolean;
         };
+        ServiceTitanFieldSchemaDto: {
+            /** @description Direct mappable booking-payload slots. Each entry is a slot the operator can point a form field at via { field: <name> }. */
+            targets: components["schemas"]["CrmFieldDescriptor"][];
+            /**
+             * @description Valid keys inside an { address } directive. Operators map a form field via { address: { street: <source>, city: <source>, ... } } where source is a key in formData._geocoded.
+             * @example [
+             *       "street",
+             *       "unit",
+             *       "city",
+             *       "state",
+             *       "zip",
+             *       "country"
+             *     ]
+             */
+            addressSlots: string[];
+            /**
+             * @description Default { address } directive prefilled when the operator chooses "Address" — pre-mapped to the standard _geocoded source field names.
+             * @example {
+             *       "street": "formatted_address",
+             *       "city": "city",
+             *       "state": "state",
+             *       "zip": "zip",
+             *       "country": "country"
+             *     }
+             */
+            defaultAddressMapping: {
+                [key: string]: string;
+            };
+            /**
+             * @description Source field hints surfaced next to the address sub-field inputs. These are the keys produced by GeocodeService.geocode() and persisted into formData._geocoded.
+             * @example [
+             *       "formatted_address",
+             *       "street_number",
+             *       "route",
+             *       "city",
+             *       "state",
+             *       "zip",
+             *       "country"
+             *     ]
+             */
+            geocodedSourceHints: string[];
+            /**
+             * @description Valid values for the priority slot
+             * @example [
+             *       "Low",
+             *       "Normal",
+             *       "High",
+             *       "Urgent"
+             *     ]
+             */
+            priorityOptions: string[];
+            /**
+             * @description Valid values for the customerType slot
+             * @example [
+             *       "Residential",
+             *       "Commercial"
+             *     ]
+             */
+            customerTypeOptions: string[];
+            /**
+             * @description Possible values of the booking status returned by ST on the booking response. Surfaced so the FE can render status badges / filters without hardcoding the list. Sourced from the official crm/v2 OpenAPI: Crm.V2.BookingStatus.
+             * @example [
+             *       "New",
+             *       "Converted",
+             *       "Dismissed",
+             *       "Accepted"
+             *     ]
+             */
+            bookingStatusOptions: string[];
+        };
         CrmSetupResult: {
             /** @description Custom fields/properties created */
             created: string[];
@@ -9010,6 +11934,37 @@ export interface components {
             /** @description Errors encountered during setup */
             errors: string[];
         };
+        MicrosoftStatusResponse: {
+            connected: boolean;
+            connectionId?: string;
+            /** @description Display name of the user who connected (from Graph /me) */
+            connectedUserName?: string;
+        };
+        TeamsChatOption: {
+            /** @description Microsoft Graph chat id — save verbatim as route.chatId */
+            id: string;
+            /** @description Human-readable label for the dropdown */
+            label: string;
+            /** @description ISO timestamp of the last message in this chat, if known */
+            lastMessageAt?: string;
+        };
+        TeamsChatListResponse: {
+            chats: components["schemas"]["TeamsChatOption"][];
+        };
+        NotificationTypesResponse: {
+            types: ("form_submitted" | "contact_form_submitted" | "processing_failed" | "integration_failed" | "payment_failed" | "abandoned_checkout" | "cleanliness_review_required")[];
+        };
+        MicrosoftTestPostRequest: {
+            /** @description Chat id to post the test message to */
+            chatId: string;
+            /** @description Optional override for the test message body */
+            message?: string;
+        };
+        MicrosoftTestPostResponse: {
+            ok: boolean;
+            messageId?: string;
+            error?: string;
+        };
         CreateOverlayDto: {
             image?: components["schemas"]["FileReferenceDto"] | null;
             /**
@@ -9017,7 +11972,7 @@ export interface components {
              * @example image
              * @enum {string}
              */
-            type: "image" | "video" | "animation" | "icon";
+            type?: "image" | "video" | "animation" | "icon";
             /**
              * @description Icon identifier or class name
              * @example fa-star
@@ -9028,7 +11983,7 @@ export interface components {
              * @default 0
              * @enum {number}
              */
-            rotation: 0 | 90 | 180 | 270;
+            rotation?: 0 | 90 | 270;
         };
         Overlay: {
             id: string;
@@ -9040,7 +11995,7 @@ export interface components {
             readonly type: "image" | "video" | "animation" | "icon";
             readonly icon: string;
             /** @enum {number} */
-            readonly rotation: 0 | 90 | 180 | 270;
+            readonly rotation: 0 | 90 | 270;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -9062,7 +12017,7 @@ export interface components {
              * @example image
              * @enum {string}
              */
-            type: "image" | "video" | "animation" | "icon";
+            type?: "image" | "video" | "animation" | "icon";
             /**
              * @description Icon identifier or class name
              * @example fa-star
@@ -9073,7 +12028,7 @@ export interface components {
              * @default 0
              * @enum {number}
              */
-            rotation: 0 | 90 | 180 | 270;
+            rotation?: 0 | 90 | 270;
         };
         CreateButtonImpressionDto: {
             /** @description Referrer URL */
@@ -9081,14 +12036,19 @@ export interface components {
             /** @description IP address of the user */
             ipAddress?: string;
             /** @description Additional metadata about the impression */
-            metadata?: Record<string, never>;
+            metadata?: {
+                [key: string]: unknown;
+            };
             /** @description UTM parameters */
-            utm?: Record<string, never>;
+            utm?: {
+                [key: string]: unknown;
+            };
             /** @description UUID of the form */
             formId?: string;
             /** @description Campaign slug from FormLink */
             campaignSlug?: string;
-            form?: components["schemas"]["Form"];
+            /** @description Campaign UUID the host page passed with the event */
+            campaignId?: string;
         };
         ButtonImpression: {
             id: string;
@@ -9121,14 +12081,496 @@ export interface components {
             /** @description IP address of the user */
             ipAddress?: string;
             /** @description Additional metadata about the impression */
-            metadata?: Record<string, never>;
+            metadata?: {
+                [key: string]: unknown;
+            };
             /** @description UTM parameters */
-            utm?: Record<string, never>;
+            utm?: {
+                [key: string]: unknown;
+            };
             /** @description UUID of the form */
             formId?: string;
             /** @description Campaign slug from FormLink */
             campaignSlug?: string;
-            form?: components["schemas"]["Form"];
+            /** @description Campaign UUID the host page passed with the event */
+            campaignId?: string;
+        };
+        CleanlinessJobPayloadDto: {
+            /** @description Rejected when the major differs */
+            contractVersion: number;
+            formEntryId: string;
+            accountId: string;
+            /** @description Cloudflare Stream video id. The worker pulls the source itself. */
+            videoId: string;
+            /** @description The IntegrationResponse id. The worker returns it when it creates the analysis and on every update, so the platform can close the row. */
+            executionId: string;
+            formIntegrationId: string;
+            /** @description Bearer token for the callbacks, minted for the formvue-ai-service account when the job was enqueued. The worker holds no signing secret and cannot mint one, so a compromised worker cannot forge a token for another user. A retry reuses this payload, so an expired token needs a fresh run. */
+            serviceToken: string;
+            /** @description Analysis profile. Only residential_cleaning_v1 exists today. */
+            analysisProfile?: string;
+        };
+        CleanlinessStageUsageDto: {
+            /** @example judge */
+            stage: string;
+            modelId: string;
+            inputTokens: number;
+            outputTokens: number;
+            thinkingTokens?: number;
+            costUsd: number;
+            latencyMs: number;
+        };
+        CleanlinessUsageTotalsDto: {
+            stages: components["schemas"]["CleanlinessStageUsageDto"][];
+            totalCostUsd: number;
+            totalInputTokens: number;
+            totalOutputTokens: number;
+            totalLatencyMs: number;
+        };
+        CleanlinessScoreDto: {
+            score?: number | null;
+            scoreMin?: number | null;
+            scoreMax?: number | null;
+            /** @enum {string|null} */
+            band?: "light" | "routine" | "deep" | "heavy" | "unassessable" | null;
+            assessableCoverage?: number | null;
+            confidence?: number | null;
+            clutterScore?: number | null;
+        };
+        ObservedScopeDto: {
+            bedroomsMin: number;
+            bedroomsMax: number;
+            fullBathroomsMin: number;
+            fullBathroomsMax: number;
+            halfBathroomsMin: number;
+            halfBathroomsMax: number;
+            unknownBathrooms: number;
+            physicalBeds: number;
+            captureComplete: boolean;
+            livingSpacesObserved?: number;
+            squareFeet?: number | null;
+        };
+        CleanlinessRoomSummaryDto: {
+            physicalRoomId: string;
+            label?: string;
+            /** @enum {string} */
+            roomType: "kitchen" | "bedroom" | "bathroom_full" | "bathroom_half" | "bathroom_unknown" | "living_room" | "dining_room" | "office" | "laundry" | "hallway" | "transitional" | "other";
+            ordinal: number;
+            segments: Record<string, never>[];
+            cleanlinessScore?: number | null;
+            scoreMin?: number | null;
+            scoreMax?: number | null;
+            /** @enum {string|null} */
+            cleanlinessBand?: "light" | "routine" | "deep" | "heavy" | "unassessable" | null;
+            assessableCoverage?: number | null;
+            confidence?: number | null;
+            dimensions: Record<string, never>;
+            clutterSeverity?: number | null;
+            condition?: Record<string, never> | null;
+            bedCount: number;
+            /** @enum {string|null} */
+            bathroomType?: "full" | "half" | "unknown" | null;
+            unknownSurfaces?: Record<string, never>[] | null;
+            reviewFlags?: string[] | null;
+        };
+        CleanlinessEvidenceManifestRowDto: {
+            frameId: string;
+            requestId?: string;
+            /** @description Scout room id. Resolved to the room FK server-side. */
+            physicalRoomId?: string;
+            timestampMs: number;
+            sourcePts?: string;
+            /** @enum {string} */
+            selectionRole: "overview" | "floor" | "surface" | "fixture" | "typical" | "most_concerning" | "deterministic_coverage";
+            /** @enum {string} */
+            selectionSource: "scout" | "deterministic" | "verifier";
+            qualityMetrics?: Record<string, never> | null;
+            sourceWidth?: number;
+            sourceHeight?: number;
+            objectKey: string;
+            sha256: string;
+            /** Format: date-time */
+            expiresAt: string;
+        };
+        CreateCleanlinessAnalysisDto: {
+            /** @example 1 */
+            contractVersion: number;
+            formEntryId: string;
+            videoId: string;
+            /** @description The IntegrationResponse id */
+            executionId: string;
+            pipelineVersion: string;
+            analysisConfigHash: string;
+            jobId?: string;
+            sourceSha256?: string;
+        };
+        CreatedCleanlinessAnalysisDto: {
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            /** Format: date-time */
+            deletedAt?: string | null;
+            accountId: string;
+            formEntryId: string;
+            integrationResponseId?: string | null;
+            analysisProfile: string;
+            analysisConfigHash: string;
+            pipelineVersion: string;
+            contractVersion: number;
+            sourceSha256?: string | null;
+            /** @enum {string} */
+            status: "queued" | "created" | "acquiring" | "scouted" | "frames_extracted" | "classifying" | "verifying" | "aggregating" | "complete" | "completed_with_unknowns" | "needs_manual_review" | "unprocessable_capture" | "failed";
+            currentStage?: string | null;
+            jobId?: string | null;
+            attemptCount: number;
+            lastErrorCode?: string | null;
+            lastErrorDetail?: string | null;
+            /** @enum {string} */
+            reviewState: "draft" | "published" | "rejected";
+            /** Format: date-time */
+            publishedAt?: string | null;
+            scoutModelId?: string | null;
+            judgeModelId?: string | null;
+            verifierModelId?: string | null;
+            scoutPromptVersion?: string | null;
+            judgePromptVersion?: string | null;
+            describePromptVersion?: string | null;
+            selectorVersion?: string | null;
+            rubricVersion?: string | null;
+            aggregationVersion?: string | null;
+            cleanlinessScore?: number | null;
+            scoreMin?: number | null;
+            scoreMax?: number | null;
+            /** @enum {string|null} */
+            cleanlinessBand?: "light" | "routine" | "deep" | "heavy" | "unassessable" | null;
+            assessableCoverage?: number | null;
+            confidence?: number | null;
+            clutterScore?: number | null;
+            observedScope?: Record<string, never> | null;
+            basePriceCents?: number | null;
+            pricedAmountCents?: number | null;
+            priceMinCents?: number | null;
+            priceMaxCents?: number | null;
+            pricingConfigHash?: string | null;
+            /** @enum {string|null} */
+            scopeSource?: "observed" | "public_record" | "reconciled" | "form_data" | null;
+            conditionDescription?: string | null;
+            needsReview: boolean;
+            reviewReasons: string[];
+            totalCostUsd?: number | null;
+            totalInputTokens?: number | null;
+            totalOutputTokens?: number | null;
+            totalLatencyMs?: number | null;
+            /** Format: date-time */
+            processedAt?: string | null;
+            /** @description MP4 URL for the walkthrough, or null when Cloudflare has not finished preparing the download. Null is not an error: the worker treats it as retryable and the queue backs off. */
+            sourceUrl: string | null;
+        };
+        StageCleanlinessAnalysisDto: {
+            /** @example 1 */
+            contractVersion: number;
+            /** @enum {string} */
+            status: "queued" | "created" | "acquiring" | "scouted" | "frames_extracted" | "classifying" | "verifying" | "aggregating" | "complete" | "completed_with_unknowns" | "needs_manual_review" | "unprocessable_capture" | "failed";
+            /** @example classifying */
+            currentStage: string;
+            usage?: components["schemas"]["CleanlinessStageUsageDto"];
+            scoutModelId?: string;
+            judgeModelId?: string;
+            verifierModelId?: string;
+        };
+        CleanlinessAnalysis: {
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            /** Format: date-time */
+            deletedAt?: string | null;
+            accountId: string;
+            formEntryId: string;
+            integrationResponseId?: string | null;
+            analysisProfile: string;
+            analysisConfigHash: string;
+            pipelineVersion: string;
+            contractVersion: number;
+            sourceSha256?: string | null;
+            /** @enum {string} */
+            status: "queued" | "created" | "acquiring" | "scouted" | "frames_extracted" | "classifying" | "verifying" | "aggregating" | "complete" | "completed_with_unknowns" | "needs_manual_review" | "unprocessable_capture" | "failed";
+            currentStage?: string | null;
+            jobId?: string | null;
+            attemptCount: number;
+            lastErrorCode?: string | null;
+            lastErrorDetail?: string | null;
+            /** @enum {string} */
+            reviewState: "draft" | "published" | "rejected";
+            /** Format: date-time */
+            publishedAt?: string | null;
+            scoutModelId?: string | null;
+            judgeModelId?: string | null;
+            verifierModelId?: string | null;
+            scoutPromptVersion?: string | null;
+            judgePromptVersion?: string | null;
+            describePromptVersion?: string | null;
+            selectorVersion?: string | null;
+            rubricVersion?: string | null;
+            aggregationVersion?: string | null;
+            cleanlinessScore?: number | null;
+            scoreMin?: number | null;
+            scoreMax?: number | null;
+            /** @enum {string|null} */
+            cleanlinessBand?: "light" | "routine" | "deep" | "heavy" | "unassessable" | null;
+            assessableCoverage?: number | null;
+            confidence?: number | null;
+            clutterScore?: number | null;
+            observedScope?: Record<string, never> | null;
+            basePriceCents?: number | null;
+            pricedAmountCents?: number | null;
+            priceMinCents?: number | null;
+            priceMaxCents?: number | null;
+            pricingConfigHash?: string | null;
+            /** @enum {string|null} */
+            scopeSource?: "observed" | "public_record" | "reconciled" | "form_data" | null;
+            conditionDescription?: string | null;
+            needsReview: boolean;
+            reviewReasons: string[];
+            totalCostUsd?: number | null;
+            totalInputTokens?: number | null;
+            totalOutputTokens?: number | null;
+            totalLatencyMs?: number | null;
+            /** Format: date-time */
+            processedAt?: string | null;
+        };
+        CompleteCleanlinessAnalysisDto: {
+            /** @example 1 */
+            contractVersion: number;
+            /** @enum {string} */
+            status: "queued" | "created" | "acquiring" | "scouted" | "frames_extracted" | "classifying" | "verifying" | "aggregating" | "complete" | "completed_with_unknowns" | "needs_manual_review" | "unprocessable_capture" | "failed";
+            score: components["schemas"]["CleanlinessScoreDto"];
+            observedScope: components["schemas"]["ObservedScopeDto"];
+            rooms: components["schemas"]["CleanlinessRoomSummaryDto"][];
+            evidence: components["schemas"]["CleanlinessEvidenceManifestRowDto"][];
+            usage: components["schemas"]["CleanlinessUsageTotalsDto"];
+            /** @description Review reasons the scoring code raised. */
+            reviewReasons: string[];
+            /** @description One customer-facing sentence about the condition of the space, written by the describe stage. Absent when that stage produced nothing, and the publisher then keeps its own copy. */
+            description?: string;
+            scoutPromptVersion?: string;
+            judgePromptVersion?: string;
+            describePromptVersion?: string;
+            selectorVersion?: string;
+            rubricVersion?: string;
+            aggregationVersion?: string;
+        };
+        FailCleanlinessAnalysisDto: {
+            /** @example 1 */
+            contractVersion: number;
+            /** @example judge */
+            stage: string;
+            /** @example gemini_rate_limited */
+            errorCode: string;
+            /** @description Redacted by the worker. Raw provider errors can carry customer detail. */
+            errorDetailRedacted: string;
+            retryable: boolean;
+            /** @description A run that failed after buying the scout must record what it spent. */
+            usage?: components["schemas"]["CleanlinessUsageTotalsDto"];
+        };
+        PagedPaginationCleanlinessAnalysisResponseDto: {
+            readonly data: components["schemas"]["CleanlinessAnalysis"][];
+            /** @example true */
+            readonly hasNextPage: boolean;
+            readonly totalCount: number;
+            readonly totalPages: number;
+        };
+        CreateCleanlinessCorrectionDto: {
+            /** @enum {string} */
+            targetPath: "review.disposition" | "analysis.cleanliness_score" | "analysis.cleanliness_band" | "analysis.observed_scope" | "analysis.square_feet" | "room.cleanliness_score" | "room.cleanliness_band" | "room.bed_count" | "room.bathroom_type" | "room.dimensions";
+            /** @description The corrected value, shaped to match targetPath. */
+            correctedValue: Record<string, never>;
+            roomId?: string;
+            evidenceId?: string;
+            reason?: string;
+        };
+        EstimateSelectedServiceDto: {
+            key: string;
+            label: string;
+            priceCents: number;
+        };
+        EstimateLineItemDto: {
+            label: string;
+            value: string;
+        };
+        EstimateConditionDto: {
+            score: number | null;
+            scoreTenPoint: number | null;
+            band: string | null;
+            notes: string;
+            fixtures: string;
+            observations: string;
+        };
+        ConditionMismatchDto: {
+            coefficient: number;
+            suggestedCoefficient: number;
+            /** @enum {string|null} */
+            currentBand: "light" | "routine" | "deep" | "heavy" | null;
+            /** @description The band the coefficient falls in, by range. Two entries when bands share a multiplier. Never the band already in force - that is not a mismatch. */
+            impliedBands: ("light" | "routine" | "deep" | "heavy")[];
+            impliedScoreMin: number | null;
+            impliedScoreMax: number | null;
+        };
+        EstimateResponseDto: {
+            /** @example $185 */
+            value: string;
+            description: string;
+            total: number;
+            bedrooms: number;
+            bathrooms: number;
+            frequency: string;
+            squareFeet: number | null;
+            basePriceCents: number;
+            pricedCents: number;
+            priceMinCents: number;
+            priceMaxCents: number;
+            relativeRangeWidth: number;
+            coefficient: number;
+            /**
+             * @description Recorded on every quote, so no past estimate is ambiguous about where its multiplier came from.
+             * @enum {string}
+             */
+            coefficientSource: "suggested" | "published" | "isa_override";
+            conditionBand: string | null;
+            /** @description Lowest coefficient the form accepts. An override outside min-max is rejected and not clamped, so a slider must take its bounds from here. */
+            coefficientMin: number;
+            /** @description Highest coefficient the form accepts. */
+            coefficientMax: number;
+            /** @description What the condition band suggests, so a calculator can offer "reset to suggested" and show how far an override moved the price. */
+            coefficientSuggested: number;
+            /** @description False when the form forbids an override, and false when the rate card publishes its own coefficients - a published coefficient wins, so the control would move and change no price. Hide it when this is false. */
+            allowCoefficientOverride: boolean;
+            isPublishedRate: boolean;
+            rateCardId: string;
+            rateCardVersion: string;
+            rateCardEffectiveDate: string;
+            currency: string;
+            additionalServices: components["schemas"]["EstimateSelectedServiceDto"][];
+            /** @description The form's whole catalogue. `additionalServices` holds only the selected ones, which is not enough to draw the checkboxes. */
+            availableServices: components["schemas"]["EstimateSelectedServiceDto"][];
+            lineItems: components["schemas"]["EstimateLineItemDto"][];
+            condition: components["schemas"]["EstimateConditionDto"];
+            /** @description Set when the coefficient in force does not match the condition. Prompt the ISA to reconcile them; the save itself is never refused. */
+            conditionMismatch: components["schemas"]["ConditionMismatchDto"] | null;
+            corroboration: Record<string, never>;
+            discrepancies: string[];
+            reviewReasons: string[];
+            /** @description True when the quote was written and published. */
+            persisted: boolean;
+        };
+        CleanlinessCorrectionResponseDto: {
+            correctionId: string;
+            /** @description Present when the corrected path is a pricing input, so the reviewer sees the new quote without reloading. */
+            estimate?: components["schemas"]["EstimateResponseDto"];
+        };
+        EstimateRequestDto: {
+            bedrooms?: number;
+            bathrooms?: number;
+            squareFeet?: number;
+            /** @enum {string} */
+            frequency?: "weekly" | "biweekly" | "monthly";
+            /** @description Stamped as coefficientSource: isa_override. Rejected outside the form's bounds rather than clamped. */
+            conditionCoefficient?: number;
+            /** @description The condition on the 0-100 scale the analysis row and the vision worker use. The calculator shows the ISA a 1-10 rating and multiplies before sending. Recalculates the suggested coefficient; never re-runs the model. */
+            cleanlinessScore?: number;
+            /**
+             * @description Set the band outright. It wins over the band the score implies, so the price follows it. The score is left alone and may disagree.
+             * @enum {string}
+             */
+            conditionBand?: "light" | "routine" | "deep" | "heavy";
+            /** @description Keys from the form's additionalServices catalogue. Explicit selection only. A service is never added from vision evidence. */
+            additionalServices?: string[];
+        };
+        AuthMethodsRequestDto: {
+            /**
+             * @description Address to report the sign-in methods for
+             * @example person@formvue.com
+             */
+            email: string;
+        };
+        AuthMethodsResponseDto: {
+            /**
+             * @description Sign-in methods available for this email address
+             * @example [
+             *       "password"
+             *     ]
+             */
+            methods: ("password" | "sso")[];
+            /** @description Identity provider URL to redirect to. Present only when methods includes "sso". */
+            redirectUrl?: string;
+            /** @description Set as a cookie by the controller. Never serialised to the client. */
+            nonce?: string;
+        };
+        SsoCompleteDto: {
+            /** @description Authorization code returned by the identity provider */
+            code: string;
+            /** @description Signed state token issued by POST /api/v2/auth/methods */
+            state: string;
+        };
+        SsoValidationErrorsDto: {
+            /**
+             * @description Set for failures of the SSO exchange itself
+             * @example organizationNotEnabled
+             * @enum {string}
+             */
+            sso?: "noOrganization" | "organizationNotEnabled" | "emailAlreadyRegistered" | "stateInvalid" | "accountMismatch";
+            /**
+             * @description Set when the email belongs to a user of another provider
+             * @example emailAlreadyRegistered
+             * @enum {string}
+             */
+            email?: "noOrganization" | "organizationNotEnabled" | "emailAlreadyRegistered" | "stateInvalid" | "accountMismatch";
+        };
+        SsoErrorResponseDto: {
+            /** @example 401 */
+            status?: number;
+            errors?: components["schemas"]["SsoValidationErrorsDto"];
+        };
+        WorkosRoleMappingDto: {
+            /** @enum {number} */
+            platformRoleId: 1 | 2 | 3;
+            /** @example team-user */
+            workosRoleSlug: string;
+        };
+        OnboardWorkosDto: {
+            roleMappings: components["schemas"]["WorkosRoleMappingDto"][];
+        };
+        WorkosSyncStatusDto: {
+            accountId: string;
+            enabled: boolean;
+            organizationId?: string | null;
+            roleMappings: components["schemas"]["WorkosRoleMappingDto"][];
+            /** Format: date-time */
+            lastSyncedAt?: string | null;
+            lastError?: string | null;
+            running: boolean;
+            pendingJoinTeamSync: boolean;
+        };
+        WorkosSyncEventDto: {
+            id: string;
+            accountId: string;
+            runId: string;
+            /** @enum {string} */
+            trigger: "onboard" | "manual" | "scheduled" | "join_team";
+            actorId?: string | null;
+            action: string;
+            reason: string;
+            /** @enum {string} */
+            outcome: "planned" | "applied" | "failed" | "skipped" | "completed";
+            sourceId?: string | null;
+            remoteId?: string | null;
+            changedFields: string[];
+            errorCode?: string | null;
+            /** Format: date-time */
+            createdAt: string;
         };
         CreateFormScreenTemplateDto: {
             name: string;
@@ -9167,7 +12609,7 @@ export interface components {
             formId: string;
             name: string;
             /** @enum {string} */
-            type?: "inline" | "modal" | "contact";
+            type?: "inline" | "modal" | "contact" | "content";
             config?: Record<string, never> | null;
             preDataScreenIds?: string[];
         };
@@ -9177,7 +12619,7 @@ export interface components {
             formId: string;
             name: string;
             /** @enum {string} */
-            type: "inline" | "modal" | "contact";
+            type: "inline" | "modal" | "contact" | "content";
             config: Record<string, never> | null;
             preDataScreenIds: string[];
             /** Format: date-time */
@@ -9196,7 +12638,7 @@ export interface components {
             name: string;
             formId: string;
             /** @enum {string} */
-            type: "inline" | "modal" | "contact";
+            type: "inline" | "modal" | "contact" | "content";
             config: Record<string, never> | null;
             customTheme?: Record<string, never>;
             screens: components["schemas"]["FormScreenPublicDto"][];
@@ -9209,7 +12651,7 @@ export interface components {
         UpdateFormEmbedDto: {
             name?: string;
             /** @enum {string} */
-            type?: "inline" | "modal" | "contact";
+            type?: "inline" | "modal" | "contact" | "content";
             config?: Record<string, never> | null;
             preDataScreenIds?: string[];
         };
@@ -9333,7 +12775,7 @@ export interface components {
              * @default usd
              * @example usd
              */
-            currency: string;
+            currency?: string;
             /**
              * @description Billing interval
              * @example month
@@ -9345,7 +12787,7 @@ export interface components {
              * @default 1
              * @example 1
              */
-            intervalCount: number;
+            intervalCount?: number;
             /**
              * @description Human-readable price label shown in Stripe dashboard
              * @example Enterprise Monthly
@@ -9419,7 +12861,7 @@ export interface components {
              * @default usd
              * @example usd
              */
-            currency: string;
+            currency?: string;
             /**
              * @description How long the discount applies once redeemed
              * @example repeating
@@ -9707,7 +13149,7 @@ export interface components {
             /** @description Value(s) to compare against */
             value?: Record<string, never>;
             /** @default false */
-            caseSensitive: boolean;
+            caseSensitive?: boolean;
         };
         DataSourceMappingDto: {
             /**
@@ -9746,17 +13188,43 @@ export interface components {
             /** @description Array of campaign to group mappings. When a form visit has a matching campaignId, the submission is routed to the mapped group. */
             mappings: components["schemas"]["CampaignMappingDto"][];
         };
+        SalesforceFieldLookupMappingDto: {
+            /**
+             * @description FormCampaign ID
+             * @example 123e4567-e89b-12d3-a456-426614174000
+             */
+            campaignId: string;
+            /**
+             * @description Picklist option value to write to the target field
+             * @example Colorado Springs
+             */
+            fieldValue: string;
+        };
+        SalesforceFieldLookupConfigDto: {
+            /**
+             * @description Salesforce entity the target field lives on
+             * @enum {string}
+             */
+            entityType: "Lead" | "Contact";
+            /**
+             * @description Salesforce field API name to write the matched value to
+             * @example BNS_BranchTerritory__c
+             */
+            providerField: string;
+            /** @description Array of campaign to field-option mappings. When a form visit has a matching campaignId, the mapped picklist value is emitted for the Salesforce integration's fieldMapping to consume. */
+            mappings: components["schemas"]["SalesforceFieldLookupMappingDto"][];
+        };
         CreateCortexRuleGroupOutputDto: {
             formId: string;
             /** @example Route by region field */
             name: string;
             description?: string;
             /** @enum {string} */
-            ruleType: "dynamicNameMatch" | "fieldMatch" | "dataSourceMatch" | "campaignMatch";
+            ruleType: "dynamicNameMatch" | "fieldMatch" | "dataSourceMatch" | "campaignMatch" | "salesforceFieldLookup";
             /** @description Rule configuration (type-specific) */
-            config: components["schemas"]["DynamicNameMatchConfigDto"] | components["schemas"]["FieldMatchConfigDto"] | components["schemas"]["DataSourceMatchConfigDto"] | components["schemas"]["CampaignMatchConfigDto"];
+            config: components["schemas"]["DynamicNameMatchConfigDto"] | components["schemas"]["FieldMatchConfigDto"] | components["schemas"]["DataSourceMatchConfigDto"] | components["schemas"]["CampaignMatchConfigDto"] | components["schemas"]["SalesforceFieldLookupConfigDto"];
             /** @default true */
-            isActive: boolean;
+            isActive?: boolean;
             /**
              * @description Discriminator — must be "group". (enum property replaced by openapi-typescript)
              * @enum {string}
@@ -9771,20 +13239,20 @@ export interface components {
             name: string;
             description?: string;
             /** @enum {string} */
-            ruleType: "dynamicNameMatch" | "fieldMatch" | "dataSourceMatch" | "campaignMatch";
+            ruleType: "dynamicNameMatch" | "fieldMatch" | "dataSourceMatch" | "campaignMatch" | "salesforceFieldLookup";
             /** @description Rule configuration (type-specific) */
-            config: components["schemas"]["DynamicNameMatchConfigDto"] | components["schemas"]["FieldMatchConfigDto"] | components["schemas"]["DataSourceMatchConfigDto"] | components["schemas"]["CampaignMatchConfigDto"];
+            config: components["schemas"]["DynamicNameMatchConfigDto"] | components["schemas"]["FieldMatchConfigDto"] | components["schemas"]["DataSourceMatchConfigDto"] | components["schemas"]["CampaignMatchConfigDto"] | components["schemas"]["SalesforceFieldLookupConfigDto"];
             /** @default true */
-            isActive: boolean;
+            isActive?: boolean;
             /**
              * @description Discriminator — must be "value". (enum property replaced by openapi-typescript)
              * @enum {string}
              */
             outputType: "value";
-            /** @description Namespaced key for downstream consumers (e.g. "housecall-pro:companyId"). */
-            outputValueKey: string;
-            /** @description Literal value emitted when the rule matches. */
-            outputValue: string;
+            /** @description Namespaced key for downstream consumers (e.g. "housecall-pro:companyId"). Ignored and derived server-side for salesforceFieldLookup rules. */
+            outputValueKey?: string;
+            /** @description Literal value emitted when the rule matches. Not used by salesforceFieldLookup rules — their value comes from the matched mapping row instead. */
+            outputValue?: string;
         };
         CortexRule: {
             id: string;
@@ -9793,7 +13261,7 @@ export interface components {
             name: string;
             description?: string;
             /** @enum {string} */
-            ruleType: "dynamicNameMatch" | "fieldMatch" | "dataSourceMatch" | "campaignMatch";
+            ruleType: "dynamicNameMatch" | "fieldMatch" | "dataSourceMatch" | "campaignMatch" | "salesforceFieldLookup";
             priority: number;
             config: Record<string, never>;
             targetGroupId?: string;
@@ -9815,7 +13283,7 @@ export interface components {
             name?: string;
             description?: string;
             /** @enum {string} */
-            ruleType?: "dynamicNameMatch" | "fieldMatch" | "dataSourceMatch" | "campaignMatch";
+            ruleType?: "dynamicNameMatch" | "fieldMatch" | "dataSourceMatch" | "campaignMatch" | "salesforceFieldLookup";
             /** @description Rule configuration (type-specific) */
             config?: Record<string, never>;
             /** @description New target group for a group-output rule. Only meaningful on rules whose outputType is "group" — applying this to a value-output rule is rejected by the DB CHECK constraint. */
@@ -9839,7 +13307,7 @@ export interface components {
             ruleId: string;
             ruleName: string;
             /** @enum {string} */
-            ruleType: "dynamicNameMatch" | "fieldMatch" | "dataSourceMatch" | "campaignMatch";
+            ruleType: "dynamicNameMatch" | "fieldMatch" | "dataSourceMatch" | "campaignMatch" | "salesforceFieldLookup";
             priority: number;
             matched: boolean;
             reason?: string;
@@ -9857,7 +13325,7 @@ export interface components {
             name: string;
             description?: string;
             /** @enum {string} */
-            type: "hubspotList";
+            type: "hubspotList" | "servicetitanBooking";
             /**
              * @description External ID (e.g., HubSpot list ID)
              * @example 123456
@@ -9874,7 +13342,7 @@ export interface components {
             name: string;
             description?: string;
             /** @enum {string} */
-            type: "hubspotList";
+            type: "hubspotList" | "servicetitanBooking";
             /** @description External ID (e.g., HubSpot list ID) */
             externalId: string;
             /** @description External name from source system */
@@ -10225,6 +13693,31 @@ export interface operations {
             };
         };
     };
+    FormsController_importScreens: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportFormScreensDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportFormScreensResponseDto"];
+                };
+            };
+        };
+    };
     FormsController_findAll: {
         parameters: {
             query?: {
@@ -10239,6 +13732,11 @@ export interface operations {
                  * @example accountId
                  */
                 account?: string | null;
+                /**
+                 * @description Scope the result to the caller's account or all accounts. `self` constrains the response to forms belonging to the caller's accountId — useful for superadmins who want to opt into the same view a regular team member sees. `all` is the explicit pass-through (superadmins see every form; non-superadmins are constrained by RLS regardless). Omit for default behavior (equivalent to `all`).
+                 * @example self
+                 */
+                scope?: "self" | "all";
                 /**
                  * @description Search by name or shortName
                  * @example example
@@ -10263,7 +13761,7 @@ export interface operations {
                      * @enum {string}
                      */
                     order?: "ASC" | "DESC";
-                } | null;
+                };
             };
             header?: never;
             path?: never;
@@ -10334,6 +13832,75 @@ export interface operations {
             };
         };
     };
+    FormsController_findFavorites: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Include archived (soft-deleted) records */
+                includeArchived?: boolean;
+                /** @description Include records from inactive accounts */
+                includeInactive?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedPaginationFormResponseDto"];
+                };
+            };
+        };
+    };
+    FormsController_addFavorite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Form ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Marks the form as a favorite for the current user */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormFavorite"];
+                };
+            };
+        };
+    };
+    FormsController_removeFavorite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Form ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     FormsController_findOne: {
         parameters: {
             query?: never;
@@ -10350,7 +13917,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Form"];
+                    "application/json": components["schemas"]["FormDetailResponseDto"];
                 };
             };
         };
@@ -10416,6 +13983,75 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PublicFormDto"];
+                };
+            };
+        };
+    };
+    FormsController_publish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublishFormDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublishedFormResponseDto"];
+                };
+            };
+        };
+    };
+    FormsController_discardChanges: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiscardFormChangesResponseDto"];
+                };
+            };
+        };
+    };
+    FormsController_getGraphSetStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Form ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Whether the form has a graph screen set and whether it is stale relative to the linear screens */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GraphSetStatusDto"];
                 };
             };
         };
@@ -10519,8 +14155,9 @@ export interface operations {
                     submittedBefore?: string;
                     /** Format: uuid */
                     groupId?: string;
-                    /** @enum {unknown} */
-                    status?: "open" | "in_progress" | "completed";
+                    status?: ("open" | "in_progress" | "working" | "qualified" | "unqualified" | "no_bid" | "completed")[];
+                    /** @enum {string} */
+                    entrySource?: "all" | "submission" | "auto_link" | "auto_visit" | "in_progress";
                 } | null;
                 /**
                  * @description Sort options
@@ -10533,8 +14170,9 @@ export interface operations {
                     /**
                      * @description Field to sort by
                      * @example formSubmittedAt
+                     * @enum {string}
                      */
-                    orderBy?: string;
+                    orderBy?: "createdAt" | "updatedAt" | "formSubmittedAt" | "score" | "attribution";
                     /**
                      * @default DESC
                      * @example DESC
@@ -10583,8 +14221,9 @@ export interface operations {
                     submittedBefore?: string;
                     /** Format: uuid */
                     groupId?: string;
-                    /** @enum {unknown} */
-                    status?: "open" | "in_progress" | "completed";
+                    status?: ("open" | "in_progress" | "working" | "qualified" | "unqualified" | "no_bid" | "completed")[];
+                    /** @enum {string} */
+                    entrySource?: "all" | "submission" | "auto_link" | "auto_visit" | "in_progress";
                 } | null;
                 /**
                  * @description Sort options
@@ -10597,8 +14236,9 @@ export interface operations {
                     /**
                      * @description Field to sort by
                      * @example formSubmittedAt
+                     * @enum {string}
                      */
-                    orderBy?: string;
+                    orderBy?: "createdAt" | "updatedAt" | "formSubmittedAt" | "score" | "attribution";
                     /**
                      * @default DESC
                      * @example DESC
@@ -10649,8 +14289,9 @@ export interface operations {
                     submittedBefore?: string;
                     /** Format: uuid */
                     groupId?: string;
-                    /** @enum {unknown} */
-                    status?: "open" | "in_progress" | "completed";
+                    status?: ("open" | "in_progress" | "working" | "qualified" | "unqualified" | "no_bid" | "completed")[];
+                    /** @enum {string} */
+                    entrySource?: "all" | "submission" | "auto_link" | "auto_visit" | "in_progress";
                 } | null;
                 /**
                  * @description Sort options
@@ -10663,8 +14304,9 @@ export interface operations {
                     /**
                      * @description Field to sort by
                      * @example formSubmittedAt
+                     * @enum {string}
                      */
-                    orderBy?: string;
+                    orderBy?: "createdAt" | "updatedAt" | "formSubmittedAt" | "score" | "attribution";
                     /**
                      * @default DESC
                      * @example DESC
@@ -10687,6 +14329,73 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PagedPaginationFormEntryListResponseDtoResponseDto"];
+                };
+            };
+        };
+    };
+    FormsController_exportSubmissions: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Include archived (soft-deleted) records */
+                includeArchived?: boolean;
+                /** @description Include records from inactive accounts */
+                includeInactive?: boolean;
+                /** @description Filter options */
+                filters?: {
+                    query?: string | null;
+                    /** @default true */
+                    onlySubmitted?: boolean;
+                    /** @enum {unknown} */
+                    period?: "last3Days" | "last7Days" | "last30Days" | "custom";
+                    /** Format: date-time */
+                    submittedAfter?: string;
+                    /** Format: date-time */
+                    submittedBefore?: string;
+                    /** Format: uuid */
+                    groupId?: string;
+                    status?: ("open" | "in_progress" | "working" | "qualified" | "unqualified" | "no_bid" | "completed")[];
+                    /** @enum {string} */
+                    entrySource?: "all" | "submission" | "auto_link" | "auto_visit" | "in_progress";
+                } | null;
+                /**
+                 * @description Sort options
+                 * @example {
+                 *       "orderBy": "formSubmittedAt",
+                 *       "order": "DESC"
+                 *     }
+                 */
+                sort?: {
+                    /**
+                     * @description Field to sort by
+                     * @example formSubmittedAt
+                     * @enum {string}
+                     */
+                    orderBy?: "createdAt" | "updatedAt" | "formSubmittedAt" | "score" | "attribution";
+                    /**
+                     * @default DESC
+                     * @example DESC
+                     * @enum {string}
+                     */
+                    order?: "ASC" | "DESC";
+                } | null;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description CSV stream of ALL submissions matching the given filters/sort (not just a single page). Private `_`-prefixed fields are excluded and nested values are JSON-encoded. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
                 };
             };
         };
@@ -10722,6 +14431,82 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PagedPaginationFormLinkResponseDto"];
+                };
+            };
+        };
+    };
+    FormsController_getLinksV2: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Include archived (soft-deleted) records */
+                includeArchived?: boolean;
+                /** @description Include records from inactive accounts */
+                includeInactive?: boolean;
+                /** @description Family-level filters. Use deep-object syntax: filters[derivedStatus][]=initial_submitted. */
+                filters?: {
+                    phoneNumber?: string;
+                    /** @description Family-level rolled-up lifecycle. Pass multiple values via repeated keys for OR semantics. */
+                    derivedStatus?: ("initial_pending" | "initial_scheduled" | "initial_skipped" | "initial_sent" | "initial_submitted" | "reminder_sent" | "reminder_submitted" | "initial_cancelled" | "initial_errored")[];
+                    /** Format: uuid */
+                    campaignId?: string;
+                    groupIds?: string[];
+                };
+                /** @description Sort options. Default: createdAt DESC. */
+                sort?: {
+                    /** @enum {string} */
+                    orderBy?: "createdAt" | "submittedAt" | "openedAt" | "lastReminderSentAt";
+                    /** @enum {string} */
+                    order?: "ASC" | "DESC";
+                };
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedPaginationFormLinkFamilyResponseDtoResponseDto"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpErrorResponse"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpErrorResponse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpErrorResponse"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpErrorResponse"];
                 };
             };
         };
@@ -10951,6 +14736,27 @@ export interface operations {
             };
         };
     };
+    FormsController_getBranches: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormCampaign"][];
+                };
+            };
+        };
+    };
     FormsController_getDefaultPixels: {
         parameters: {
             query?: never;
@@ -11011,7 +14817,6 @@ export interface operations {
                 createdBefore?: string;
                 accountId?: string;
                 videoSource?: "livekit" | "uppy" | "webrtc" | "ant" | "pion" | "red5" | "cloudflare";
-                enableScenes?: boolean;
                 order?: "ASC" | "DESC";
                 orderBy?: "createdAt" | "updatedAt" | "name" | "shortName" | "uxVersion" | "entryCount";
             };
@@ -11027,6 +14832,122 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PagedPaginationAdminFormResponseDtoResponseDto"];
+                };
+            };
+        };
+    };
+    AdminFormsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminCreateFormDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminFormResponseDto"];
+                };
+            };
+        };
+    };
+    AdminFormsController_getById: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminFormResponseDto"];
+                };
+            };
+        };
+    };
+    AdminFormsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminUpdateFormDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminFormResponseDto"];
+                };
+            };
+        };
+    };
+    AdminFormsController_getGraphSetStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Whether the form has a graph screen set and whether it is stale relative to the linear screens */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GraphSetStatusDto"];
+                };
+            };
+        };
+    };
+    AdminFormsController_generateContext: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GenerateContextDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GenerateContextResponseDto"];
                 };
             };
         };
@@ -11089,7 +15010,7 @@ export interface operations {
                 /** @description Filter options */
                 filters?: {
                     query?: string | null;
-                } | null;
+                };
                 /**
                  * @description Sort options
                  * @example {
@@ -11109,7 +15030,7 @@ export interface operations {
                      * @enum {string}
                      */
                     order?: "ASC" | "DESC";
-                } | null;
+                };
             };
             header?: never;
             path?: never;
@@ -11263,6 +15184,52 @@ export interface operations {
             };
         };
     };
+    AdminAccountsController_getOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminAccountResponseDto"];
+                };
+            };
+        };
+    };
+    AdminAccountsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminUpdateAccountDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Account"];
+                };
+            };
+        };
+    };
     FormEntriesController_findAll: {
         parameters: {
             query?: {
@@ -11285,8 +15252,9 @@ export interface operations {
                     submittedBefore?: string;
                     /** Format: uuid */
                     groupId?: string;
-                    /** @enum {unknown} */
-                    status?: "open" | "in_progress" | "completed";
+                    status?: ("open" | "in_progress" | "working" | "qualified" | "unqualified" | "no_bid" | "completed")[];
+                    /** @enum {string} */
+                    entrySource?: "all" | "submission" | "auto_link" | "auto_visit" | "in_progress";
                 } | null;
                 /**
                  * @description Sort options
@@ -11299,8 +15267,9 @@ export interface operations {
                     /**
                      * @description Field to sort by
                      * @example formSubmittedAt
+                     * @enum {string}
                      */
-                    orderBy?: string;
+                    orderBy?: "createdAt" | "updatedAt" | "formSubmittedAt" | "score" | "attribution";
                     /**
                      * @default DESC
                      * @example DESC
@@ -11413,6 +15382,8 @@ export interface operations {
                 /** @description Filter options */
                 filters?: {
                     query?: string | null;
+                    entryId?: string | null;
+                    widgetId?: string | null;
                 } | null;
                 /**
                  * @description Sort options
@@ -11482,6 +15453,8 @@ export interface operations {
             query?: {
                 /** @description Preview mode — returns recovered data without creating entry (default: true) */
                 dryRun?: boolean;
+                /** @description When a FormEntry already exists for this visit, update it instead of returning a 409 conflict (default: false) */
+                mergeToExisting?: boolean;
             };
             header?: never;
             path: {
@@ -12076,6 +16049,54 @@ export interface operations {
             };
         };
     };
+    AdminFormEntriesController_crossEnvCopy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CrossEnvCopyFormEntryDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrossEnvCopyFormEntryResponseDto"];
+                };
+            };
+        };
+    };
+    AdminFormEntriesController_fireEvent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FireConversionEventDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManualConversionReportDto"];
+                };
+            };
+        };
+    };
     AdminFormEntriesController_list: {
         parameters: {
             query?: {
@@ -12093,7 +16114,7 @@ export interface operations {
                 formId?: string;
                 /** @description Filter by account ID (through form relation) */
                 accountId?: string;
-                status?: "open" | "in_progress" | "completed";
+                status?: "open" | "in_progress" | "working" | "qualified" | "unqualified" | "no_bid" | "completed";
                 formSubmitted?: boolean;
                 videoReady?: boolean;
                 /** @description Filter entries submitted after this date */
@@ -12178,6 +16199,27 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminFormEntryIntegrationDto"][];
+                };
+            };
+        };
+    };
+    AdminFormEntriesController_getConversions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminFormEntryConversionsDto"];
                 };
             };
         };
@@ -12382,6 +16424,39 @@ export interface operations {
             };
         };
     };
+    FormVisitsController_discardVideos: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DiscardVisitVideosDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiscardVisitVideosResponseDto"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiscardVisitVideosResponseDto"];
+                };
+            };
+        };
+    };
     FormVisitsController_findOne: {
         parameters: {
             query?: never;
@@ -12493,6 +16568,81 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VisitActivityResponseDto"][];
+                };
+            };
+        };
+    };
+    FormVisitsController_mintRoomScanToken: {
+        parameters: {
+            query: {
+                screenId: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Single-use token authorising one App Clip handoff */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoomScanTokenResponseDto"];
+                };
+            };
+        };
+    };
+    FormVisitsController_getRoomScan: {
+        parameters: {
+            query: {
+                /** @description The room-scan screen being polled */
+                screenId: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Outcome for this handoff, or pending when none yet */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoomScanStatusResponseDto"];
+                };
+            };
+        };
+    };
+    FormVisitsController_submitRoomScan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmitRoomScanDto"];
+            };
+        };
+        responses: {
+            /** @description Records the outcome of an App Clip room-scan handoff */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoomScanStatusResponseDto"];
                 };
             };
         };
@@ -12757,7 +16907,7 @@ export interface operations {
                     "application/json": components["schemas"]["CreateFormLinkErrorResponseDto"];
                 };
             };
-            /** @description Form not found by formId or utmSource, or repository failed to create the FormLink. errors.form = "formIntegrationNotFound" | "formLinkCreationFailed". */
+            /** @description Repository failed to create the FormLink. errors.form = "formLinkCreationFailed". */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -12900,6 +17050,46 @@ export interface operations {
             };
             /** @description Upstream Twilio rate limit was hit (account-level 14107 or 20429). The FormVue per-recipient throttle is NOT enforced on resend. errors.sms = "smsRateLimited". */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreateFormLinkErrorResponseDto"];
+                };
+            };
+        };
+    };
+    FormLinksController_convertToEntry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The FormLink now has a partial FormEntry and the notification pipeline has been queued for it. `created` is false when an unsubmitted entry already existed and the pipeline was re-run for that entry. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConvertFormLinkResponseDto"];
+                };
+            };
+            /** @description FormLink does not exist, is not visible to the caller, is cancelled, errored, is a reminder child, or carries no phone or email. errors.form = "formLinkNotFound" | "formLinkNotConvertible". */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreateFormLinkErrorResponseDto"];
+                };
+            };
+            /** @description The prospect already submitted through this link (errors.form = "formLinkAlreadySubmitted"), or they opened it and an entry already exists on their visit, which the re-engagement flow owns (errors.form = "formLinkLeadInProgress"). */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -13755,7 +17945,1107 @@ export interface operations {
                         connected?: boolean;
                         connectionId?: string | null;
                         isSandbox?: boolean | null;
+                        connections?: {
+                            connectionId?: string;
+                            provider?: string;
+                            orgId?: string | null;
+                            isSandbox?: boolean;
+                            loginUrl?: string | null;
+                            needsReauth?: boolean;
+                            tokenExpiresAt?: string | null;
+                        }[];
                     };
+                };
+            };
+        };
+    };
+    ServiceTitanController_connect: {
+        parameters: {
+            query: {
+                formId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ServiceTitanConnectRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        connectionId?: string;
+                    };
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ServiceTitanController_status: {
+        parameters: {
+            query?: {
+                formId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        connected?: boolean;
+                        connectionId?: string;
+                        tenantId?: string;
+                        clientId?: string;
+                    };
+                };
+            };
+        };
+    };
+    ServiceTitanController_getBookingProvider: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description OAuth connection id (UUID) */
+                connectionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServiceTitanBookingProviderResponseDto"];
+                };
+            };
+            /** @description Connection not found, not a ServiceTitan connection, or missing bookingProviderId in providerMetadata. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MicrosoftController_authorize: {
+        parameters: {
+            query?: {
+                /** @description Optional form ID to route back to after a successful connect */
+                formId?: unknown;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        authorizationUrl?: string;
+                    };
+                };
+            };
+        };
+    };
+    MicrosoftController_callback: {
+        parameters: {
+            query: {
+                state: string;
+                error?: unknown;
+                code?: unknown;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CampaignsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateFormCampaignDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormCampaign"];
+                };
+            };
+        };
+    };
+    CampaignsController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormCampaign"];
+                };
+            };
+        };
+    };
+    CampaignsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CampaignsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateFormCampaignDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormCampaign"];
+                };
+            };
+        };
+    };
+    BranchesController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateFormCampaignDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormCampaign"];
+                };
+            };
+        };
+    };
+    BranchesController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormCampaign"];
+                };
+            };
+        };
+    };
+    BranchesController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BranchesController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateFormCampaignDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormCampaign"];
+                };
+            };
+        };
+    };
+    DefaultPixelsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateFormDefaultPixelDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormDefaultPixel"];
+                };
+            };
+        };
+    };
+    DefaultPixelsController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormDefaultPixel"];
+                };
+            };
+        };
+    };
+    DefaultPixelsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DefaultPixelsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateFormDefaultPixelDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormDefaultPixel"];
+                };
+            };
+        };
+    };
+    MarketingProviderConfigsController_findAll: {
+        parameters: {
+            query?: {
+                provider?: "callrail" | "facebook_app" | "google_app";
+                /** @description Super admin only: act on this account instead of your own. */
+                accountId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingProviderConfig"][];
+                };
+            };
+        };
+    };
+    MarketingProviderConfigsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateMarketingProviderConfigDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingProviderConfig"];
+                };
+            };
+        };
+    };
+    MarketingProviderConfigsController_connectMeta: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConnectMetaTokenDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        oauthConnectionId?: string;
+                        pixelName?: string | null;
+                    };
+                };
+            };
+        };
+    };
+    MarketingProviderConfigsController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingProviderConfig"];
+                };
+            };
+        };
+    };
+    MarketingProviderConfigsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MarketingProviderConfigsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMarketingProviderConfigDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingProviderConfig"];
+                };
+            };
+        };
+    };
+    MarketingProviderConfigsController_enrollForm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                formId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingProviderConfig"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingProviderConfig"];
+                };
+            };
+        };
+    };
+    MarketingProviderConfigsController_unenrollForm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                formId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketingProviderConfig"];
+                };
+            };
+        };
+    };
+    GroupsController_findAll: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Include archived (soft-deleted) records */
+                includeArchived?: boolean;
+                /** @description Include records from inactive accounts */
+                includeInactive?: boolean;
+                /** @description Filter by account ID (super admin only) */
+                accountId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Group"][];
+                };
+            };
+        };
+    };
+    GroupsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateGroupDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Group"];
+                };
+            };
+        };
+    };
+    GroupsController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Group"];
+                };
+            };
+        };
+    };
+    GroupsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GroupsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateGroupDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Group"];
+                };
+            };
+        };
+    };
+    GroupsController_getMembers: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /** @description Include archived (soft-deleted) records */
+                includeArchived?: boolean;
+                /** @description Include records from inactive accounts */
+                includeInactive?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupMember"][];
+                };
+            };
+        };
+    };
+    GroupsController_addMembers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddMembersDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupMember"][];
+                };
+            };
+        };
+    };
+    GroupsController_removeMembers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RemoveMembersDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GroupsController_getForms: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupFormResponseDto"][];
+                };
+            };
+        };
+    };
+    FormScreensController_createEdge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateScreenEdgeDto"];
+            };
+        };
+        responses: {
+            /** @description Edge created successfully */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenEdgeResponseDto"];
+                };
+            };
+        };
+    };
+    FormScreensController_deleteEdge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Edge deleted successfully */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    FormScreensController_updateEdge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateScreenEdgeDto"];
+            };
+        };
+        responses: {
+            /** @description Edge updated successfully */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenEdgeResponseDto"];
+                };
+            };
+        };
+    };
+    FormScreensController_getFormGraph: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                formId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Full form graph with screens and edges */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormGraphResponseDto"];
+                };
+            };
+        };
+    };
+    FormScreensController_validateFormGraph: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                formId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Graph is valid */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    FormScreensController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateFormScreenDto"];
+            };
+        };
+        responses: {
+            /** @description Form screen created successfully */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormScreen"];
+                };
+            };
+        };
+    };
+    FormScreensController_createMany: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkCreateFormScreensDto"];
+            };
+        };
+        responses: {
+            /** @description Form screens created successfully */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormScreen"][];
+                };
+            };
+        };
+    };
+    FormScreensController_findByFormId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                formId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description List of form screens for the specified form */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormScreen"][];
+                };
+            };
+        };
+    };
+    FormScreensController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Form screen found */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormScreen"];
+                };
+            };
+            /** @description Error response (404: form screen not found) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormScreenErrorResponseDto"];
+                };
+            };
+        };
+    };
+    FormScreensController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Form screen deleted successfully */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    FormScreensController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateFormScreenDto"];
+            };
+        };
+        responses: {
+            /** @description Form screen updated successfully */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormScreen"];
+                };
+            };
+            /** @description Error response (404: form screen not found) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormScreenErrorResponseDto"];
+                };
+            };
+        };
+    };
+    FormScreensController_updatePositions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateScreenPositionsDto"];
+            };
+        };
+        responses: {
+            /** @description Screen canvas positions updated successfully */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormScreen"][];
                 };
             };
         };
@@ -14085,395 +19375,6 @@ export interface operations {
             };
         };
     };
-    CampaignsController_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateFormCampaignDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FormCampaign"];
-                };
-            };
-        };
-    };
-    CampaignsController_findOne: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FormCampaign"];
-                };
-            };
-        };
-    };
-    CampaignsController_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    CampaignsController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateFormCampaignDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FormCampaign"];
-                };
-            };
-        };
-    };
-    DefaultPixelsController_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateFormDefaultPixelDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FormDefaultPixel"];
-                };
-            };
-        };
-    };
-    DefaultPixelsController_findOne: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FormDefaultPixel"];
-                };
-            };
-        };
-    };
-    DefaultPixelsController_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    DefaultPixelsController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateFormDefaultPixelDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FormDefaultPixel"];
-                };
-            };
-        };
-    };
-    GroupsController_findAll: {
-        parameters: {
-            query?: {
-                page?: number;
-                limit?: number;
-                /** @description Include archived (soft-deleted) records */
-                includeArchived?: boolean;
-                /** @description Include records from inactive accounts */
-                includeInactive?: boolean;
-                /** @description Filter by account ID (super admin only) */
-                accountId?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Group"][];
-                };
-            };
-        };
-    };
-    GroupsController_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateGroupDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Group"];
-                };
-            };
-        };
-    };
-    GroupsController_findOne: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Group"];
-                };
-            };
-        };
-    };
-    GroupsController_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    GroupsController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateGroupDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Group"];
-                };
-            };
-        };
-    };
-    GroupsController_getMembers: {
-        parameters: {
-            query?: {
-                page?: number;
-                limit?: number;
-                /** @description Include archived (soft-deleted) records */
-                includeArchived?: boolean;
-                /** @description Include records from inactive accounts */
-                includeInactive?: boolean;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GroupMember"][];
-                };
-            };
-        };
-    };
-    GroupsController_addMembers: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AddMembersDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GroupMember"][];
-                };
-            };
-        };
-    };
-    GroupsController_removeMembers: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RemoveMembersDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    GroupsController_getForms: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GroupFormResponseDto"][];
-                };
-            };
-        };
-    };
     IntegrationResponsesController_findAll: {
         parameters: {
             query: {
@@ -14487,7 +19388,7 @@ export interface operations {
                 filters: {
                     integration?: string;
                     entry?: string | null;
-                } | null;
+                };
                 /**
                  * @description Sort options
                  * @example {
@@ -14507,7 +19408,7 @@ export interface operations {
                      * @enum {string}
                      */
                     order?: "ASC" | "DESC";
-                } | null;
+                };
             };
             header?: never;
             path?: never;
@@ -14901,6 +19802,8 @@ export interface operations {
                 /** @description Filter options */
                 filters?: {
                     query?: string | null;
+                    entryId?: string | null;
+                    widgetId?: string | null;
                 } | null;
                 /**
                  * @description Sort options
@@ -15039,7 +19942,7 @@ export interface operations {
                 /** @description Filter options */
                 filters?: {
                     query?: string | null;
-                } | null;
+                };
                 /**
                  * @description Sort options
                  * @example {
@@ -15059,7 +19962,7 @@ export interface operations {
                      * @enum {string}
                      */
                     order?: "ASC" | "DESC";
-                } | null;
+                };
             };
             header?: never;
             path?: never;
@@ -15581,7 +20484,7 @@ export interface operations {
                     roles?: number[] | null;
                     account?: string | null;
                     formId?: string | null;
-                } | null;
+                };
                 /**
                  * @description Sort options
                  * @example {
@@ -15601,7 +20504,7 @@ export interface operations {
                      * @enum {string}
                      */
                     order?: "ASC" | "DESC";
-                } | null;
+                };
                 /**
                  * @description Relations to include in the response
                  * @example [
@@ -16000,6 +20903,25 @@ export interface operations {
             };
         };
     };
+    WebhookController_stripeWebhookThin: {
+        parameters: {
+            query?: never;
+            header: {
+                "stripe-signature": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     WebhookController_livekitWebhook: {
         parameters: {
             query?: never;
@@ -16119,158 +21041,68 @@ export interface operations {
             };
         };
     };
-    FormScreensController_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateFormScreenDto"];
-            };
-        };
-        responses: {
-            /** @description Form screen created successfully */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FormScreen"];
-                };
-            };
-        };
-    };
-    FormScreensController_createMany: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["BulkCreateFormScreensDto"];
-            };
-        };
-        responses: {
-            /** @description Form screens created successfully */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FormScreen"][];
-                };
-            };
-        };
-    };
-    FormScreensController_findByFormId: {
+    SubmissionLinkController_open: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                formId: string;
+                /** @description Short code carried by a tracked notification URL */
+                code: string;
             };
             cookie?: never;
         };
         requestBody?: never;
         responses: {
-            /** @description List of form screens for the specified form */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FormScreen"][];
+                    "application/json": components["schemas"]["SubmissionLinkOpenResponseDto"];
                 };
             };
         };
     };
-    FormScreensController_findOne: {
+    SubmissionTrackingController_getViewers: {
         parameters: {
             query?: never;
             header?: never;
             path: {
+                /** @description Form entry UUID */
                 id: string;
             };
             cookie?: never;
         };
         requestBody?: never;
         responses: {
-            /** @description Form screen found */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FormScreen"];
-                };
-            };
-            /** @description Error response (404: form screen not found) */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FormScreenErrorResponseDto"];
+                    "application/json": components["schemas"]["SubmissionViewerResponseDto"][];
                 };
             };
         };
     };
-    FormScreensController_remove: {
+    SubmissionTrackingController_getNotificationLinks: {
         parameters: {
             query?: never;
             header?: never;
             path: {
+                /** @description Form entry UUID */
                 id: string;
             };
             cookie?: never;
         };
         requestBody?: never;
         responses: {
-            /** @description Form screen deleted successfully */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    FormScreensController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateFormScreenDto"];
-            };
-        };
-        responses: {
-            /** @description Form screen updated successfully */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FormScreen"];
-                };
-            };
-            /** @description Error response (404: form screen not found) */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FormScreenErrorResponseDto"];
+                    "application/json": components["schemas"]["SubmissionNotificationLinkResponseDto"][];
                 };
             };
         };
@@ -16751,69 +21583,6 @@ export interface operations {
             };
         };
     };
-    MetaConversionsOAuthController_authorize: {
-        parameters: {
-            query: {
-                /** @description The form ID this OAuth integration is for */
-                formId: string;
-                /** @description Comma-separated additional scopes (default Meta scopes are always included) */
-                scopes?: unknown;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        authorizationUrl?: string;
-                    };
-                };
-            };
-        };
-    };
-    MetaConversionsOAuthController_callback: {
-        parameters: {
-            query: {
-                code: string;
-                state: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    MetaConversionsOAuthController_status: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     SalesforceAppController_listFormLinks: {
         parameters: {
             query: {
@@ -16821,8 +21590,8 @@ export interface operations {
                 orgId: string;
                 /** @description Salesforce record ID (Lead or Contact) */
                 recordId: string;
-                /** @description Optional fallback. When provided, FormLinks whose phoneNumber matches (after E.164 normalization) are also returned — catches public-widget submissions whose entityId is the phone number rather than the SF id. */
-                phoneNumber?: unknown;
+                /** @description Optional Salesforce sObject type (Lead, Contact, Opportunity). When provided, results are filtered to FormLinks whose `entityType` matches. */
+                recordType?: unknown;
             };
             header?: never;
             path?: never;
@@ -16830,13 +21599,13 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description FormLinks for the record (may be empty). Body may carry `status: "error"` for business-logic failures — see SalesforceAppListLinksResponseDto. */
+            /** @description Array of FormLinks tied to the (recordType, recordId). Empty array when no integration is matched, no OAuth is linked, or no FormLinks exist for the record. Resolution combines direct entityId match (Salesforce-initiated POST flow) with the external_record join (widget-initiated submissions whose SF id was written back after integration ran), deduped by FormLink.id. */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SalesforceAppListLinksResponseDto"];
+                    "application/json": components["schemas"]["SalesforceAppFormLinkDto"][];
                 };
             };
             /** @description Query string failed class-validator (e.g. malformed orgId/recordId). See SalesforceAppErrorResponseDto. */
@@ -16883,13 +21652,202 @@ export interface operations {
                     "application/json": components["schemas"]["SalesforceAppResponseDto"];
                 };
             };
-            /** @description Request body failed class-validator. See SalesforceAppErrorResponseDto. */
+            /** @description Class-validator failure on request body, OR FormLink creation rejected the input: `errors.form = formNotProvided`, `errors.phoneNumber = phoneNumberNotProvided`, or `errors.phoneNumber = invalidPhoneNumber` (Twilio rejected the recipient — landline, unreachable handset, unsubscribed, etc). */
             400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
                     "application/json": components["schemas"]["SalesforceAppErrorResponseDto"];
+                };
+            };
+            /** @description SMS provider could not deliver the message — carrier filtering, polling timeout, or unknown provider error. Body: `{ status: 422, errors: { sms: "smsDeliveryFailed" } }`. The FormLink is still persisted with status=ERROR so admins can review. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesforceAppErrorResponseDto"];
+                };
+            };
+            /** @description SMS rate limit hit — per-recipient cap (3 messages per 3 days per form) or upstream provider rate limit. Body: `{ status: 429, errors: { sms: "smsRateLimited" } }`. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesforceAppErrorResponseDto"];
+                };
+            };
+        };
+    };
+    SalesforceAppController_lookupExternalRecord: {
+        parameters: {
+            query: {
+                recordId: unknown;
+                /** @example lead */
+                recordType: unknown;
+            };
+            header: {
+                "X-API-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesforceExternalRecordLookupResponseDto"];
+                };
+            };
+            /** @description No matching record visible to the caller */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SalesforceAppController_listDashboardLinks: {
+        parameters: {
+            query?: {
+                page?: number;
+                limit?: number;
+                /**
+                 * @description Only include links created at or after this ISO8601 time.
+                 * @example 2026-08-01T00:00:00Z
+                 */
+                createdAfter?: string;
+                /** @description FormVue Group id to filter by (branch/location dimension). */
+                groupId?: string;
+                orderBy?: "createdAt" | "submittedAt" | "openedAt" | "lastReminderSentAt";
+                order?: "ASC" | "DESC";
+                /** @description 'salesforce' (default) lists links sent from Salesforce; 'other' lists links that originated elsewhere (embed, widget), each with its source. */
+                source?: "salesforce" | "other";
+            };
+            header: {
+                "X-API-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedSalesforceDashboardLinksResponseDto"];
+                };
+            };
+            /** @description Integration not resolved */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SalesforceAppController_getLeaderboard: {
+        parameters: {
+            query?: {
+                /**
+                 * @description Only include links created at or after this ISO8601 time.
+                 * @example 2026-08-01T00:00:00Z
+                 */
+                createdAfter?: string;
+                /** @description FormVue Group id to filter by (branch/location dimension). */
+                groupId?: string;
+            };
+            header: {
+                "X-API-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesforceLeaderboardResponseDto"];
+                };
+            };
+            /** @description Integration not resolved */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SalesforceAppController_getGroups: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-API-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesforceGroupsResponseDto"];
+                };
+            };
+            /** @description Integration not resolved */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SalesforceAppController_createLinkFromPhone: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-API-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SalesforceAppLinkRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesforceAppResponseDto"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesforceAppResponseDto"];
                 };
             };
         };
@@ -16995,6 +21953,128 @@ export interface operations {
             };
         };
     };
+    ServiceTitanAdminController_testConnection: {
+        parameters: {
+            query?: {
+                formId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrmTestResult"];
+                };
+            };
+        };
+    };
+    ServiceTitanAdminController_getFields: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServiceTitanFieldSchemaDto"];
+                };
+            };
+        };
+    };
+    ServiceTitanAdminController_listBookingProviders: {
+        parameters: {
+            query?: {
+                formId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ServiceTitanAdminController_listBusinessUnits: {
+        parameters: {
+            query?: {
+                formId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    ServiceTitanAdminController_listJobTypes: {
+        parameters: {
+            query?: {
+                formId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    ServiceTitanAdminController_debugTokenExchange: {
+        parameters: {
+            query: {
+                clientId: string;
+                clientSecret: string;
+                tenantId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     GoHighLevelAdminController_testConnection: {
         parameters: {
             query?: {
@@ -17041,14 +22121,16 @@ export interface operations {
     };
     GoHighLevelAdminController_getContactFields: {
         parameters: {
-            query?: never;
+            query?: {
+                formId?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
         };
         requestBody?: never;
         responses: {
-            /** @description List of available contact fields */
+            /** @description List of available contact fields (standard + custom) */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -17098,6 +22180,166 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["CrmFieldDescriptor"][];
                 };
+            };
+        };
+    };
+    MicrosoftAdminController_status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MicrosoftStatusResponse"];
+                };
+            };
+        };
+    };
+    MicrosoftAdminController_listChats: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeamsChatListResponse"];
+                };
+            };
+        };
+    };
+    MicrosoftAdminController_listNotificationTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotificationTypesResponse"];
+                };
+            };
+        };
+    };
+    MicrosoftAdminController_testPost: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MicrosoftTestPostRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MicrosoftTestPostResponse"];
+                };
+            };
+        };
+    };
+    MicrosoftAdminController_disconnect: {
+        parameters: {
+            query: {
+                connectionId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    InternalFormEntriesController_list: {
+        parameters: {
+            query?: {
+                /** @description Required unless `cursor` is supplied (the controller enforces one-of). */
+                updatedAfter?: string;
+                limit?: number;
+                /**
+                 * @description Composite continuation cursor `<updatedAtIso>|<entryId>` returned as
+                 *     `nextCursor` — avoids skipping rows that share an updatedAt timestamp.
+                 *     When present it takes precedence over `updatedAfter`.
+                 */
+                cursor?: string;
+                /**
+                 * @description Narrow the feed to one form. The consumer imports a single form's history
+                 *     on demand; without this it would have to page the whole feed and discard
+                 *     everything else.
+                 */
+                formId?: string;
+                /**
+                 * @description Narrow the feed to one account — the workspace-wide import. Neither filter
+                 *     widens the feed: the live-integration EXISTS still applies, so this can
+                 *     only ever return a subset of what the unfiltered call would.
+                 */
+                accountId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    InternalFormEntriesController_restampEntriesWithWidgetResponses: {
+        parameters: {
+            query: {
+                limit: string;
+                responsesBefore: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -17394,6 +22636,459 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ButtonImpression"];
+                };
+            };
+        };
+    };
+    CleanlinessInternalController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCleanlinessAnalysisDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedCleanlinessAnalysisDto"];
+                };
+            };
+        };
+    };
+    CleanlinessInternalController_recordStage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StageCleanlinessAnalysisDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CleanlinessAnalysis"];
+                };
+            };
+        };
+    };
+    CleanlinessInternalController_complete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompleteCleanlinessAnalysisDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CleanlinessAnalysis"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CleanlinessAnalysis"];
+                };
+            };
+        };
+    };
+    CleanlinessInternalController_fail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FailCleanlinessAnalysisDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CleanlinessAnalysis"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CleanlinessAnalysis"];
+                };
+            };
+        };
+    };
+    CleanlinessController_findAll: {
+        parameters: {
+            query?: {
+                needsReview?: boolean;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagedPaginationCleanlinessAnalysisResponseDto"];
+                };
+            };
+        };
+    };
+    CleanlinessController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CleanlinessController_findEvidenceFrame: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                frameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Redirect to the signed CloudFront URL */
+            302: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CleanlinessController_createCorrection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCleanlinessCorrectionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CleanlinessCorrectionResponseDto"];
+                };
+            };
+        };
+    };
+    CleanlinessController_publish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EstimateRequestDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EstimateResponseDto"];
+                };
+            };
+        };
+    };
+    CleanlinessController_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CleanlinessAnalysis"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CleanlinessAnalysis"];
+                };
+            };
+        };
+    };
+    EstimateController_replace: {
+        parameters: {
+            query?: {
+                /** @description Recompute and return without writing anything. The calculator sends this on every keystroke. */
+                dryRun?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EstimateRequestDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EstimateResponseDto"];
+                };
+            };
+        };
+    };
+    AuthWorkosController_getMethods: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AuthMethodsRequestDto"];
+            };
+        };
+        responses: {
+            /** @description Sign-in methods available for this email address */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthMethodsResponseDto"];
+                };
+            };
+        };
+    };
+    AuthWorkosController_complete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SsoCompleteDto"];
+            };
+        };
+        responses: {
+            /** @description Successful SSO login */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginResponseDto"];
+                };
+            };
+            /** @description Error response (401: no organization, organization not enabled, email already registered, invalid state) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SsoErrorResponseDto"];
+                };
+            };
+        };
+    };
+    WorkosSyncController_onboard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                accountId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OnboardWorkosDto"];
+            };
+        };
+        responses: {
+            /** @description Enable reconciliation and queue onboarding. Does not change login providers. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    WorkosSyncController_sync: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                accountId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    WorkosSyncController_pause: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                accountId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    WorkosSyncController_status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                accountId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkosSyncStatusDto"];
+                };
+            };
+        };
+    };
+    WorkosSyncController_events: {
+        parameters: {
+            query: {
+                offset: number;
+            };
+            header?: never;
+            path: {
+                accountId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkosSyncEventDto"][];
                 };
             };
         };

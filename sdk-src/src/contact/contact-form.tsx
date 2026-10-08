@@ -68,6 +68,8 @@ export function ContactForm({ config, containerRef }: ContactFormProps) {
         submitting={form.submitting}
         submitError={form.submitError}
         onSubmit={form.handleFormSubmit}
+        prefill={config.prefill}
+        addressSearchUrl={form.addressSearchUrl}
         formId="fv-embed-form"
         formClass="flex flex-col gap-6 px-6 py-6 border-t border-b border-theme-border font-theme"
       >

@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from "preact/hooks";
 
 import { fetchFormEmbed, submitPhoneNumber, resendFormLink, FormVueApiError } from "../api.js";
 import { validatePhoneNumber } from "../validation.js";
+import { pickedAddressComponents, type AddressPick } from "../address-search.js";
+import type { AddressVerificationRecordMap } from "../address-verification.js";
 import { applyTheme } from "../theme.js";
 import { isDesktop } from "../detect.js";
 import {
@@ -100,7 +102,12 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
     }
   }
 
-  function handleFormSubmit(values: Record<string, any>, fields: FormEmbedField[]) {
+  function handleFormSubmit(
+    values: Record<string, any>,
+    fields: FormEmbedField[],
+    addressPicks: ReadonlyMap<string, AddressPick> = new Map(),
+    addressVerification?: AddressVerificationRecordMap,
+  ) {
     if (submitting || !embedConfig) return;
 
     setSubmitError("");
@@ -143,6 +150,17 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
         preData[field.name] = value;
       }
     }
+    // `fields` holds only the questions on the visitor's branch. A prefilled
+    // answer to an embed question on another branch is not sent either.
+    for (const screen of embedConfig.screens) {
+      const name = screen.config.field.name;
+      if (!fields.some((f) => f.name === name)) delete preData[name];
+    }
+
+    const addressComponents = pickedAddressComponents(fields, trimmed, addressPicks);
+    if (addressComponents) preData._addressComponents = addressComponents;
+    // The widget's per-field USPS verification record, same shape and key.
+    if (addressVerification) preData._addressVerification = addressVerification;
 
     const nameField = fields.find((f) => /first.?name|name/i.test(f.name) && f.type === "text");
     const rawName = nameField ? String(trimmed[nameField.name] ?? "").split(/\s+/)[0] : "";
@@ -159,6 +177,7 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
       phoneNumber: phoneFormatted ?? "",
       utmSource: config.attribution.utm.source,
       preData,
+      embedId: config.id || undefined,
       campaignId: config.attribution.campaignId,
       campaignSlug: config.attribution.campaignSlug,
       utm: config.attribution.utm,
@@ -284,6 +303,7 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
   return {
     view,
     embedConfig,
+    addressSearchUrl: config.embedApiUrl,
     submitError,
     submitting,
     successName,

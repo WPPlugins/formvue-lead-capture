@@ -1,18 +1,30 @@
 import type { ComponentChildren } from "preact";
-import { useRef } from "preact/hooks";
-import { useForm, Form, Field, getErrors, validate } from "@formisch/preact";
+import { useRef, useState } from "preact/hooks";
+import { useForm, Form, Field, getErrors, getInput, validate, type FormStore } from "@formisch/preact";
 
 import { buildFormSchema } from "../validation.js";
-import { FieldRenderer } from "./fields/index.js";
+import { visibleFieldNames } from "../branching.js";
+import { FieldRenderer, type AddressPick } from "./fields/index.js";
 import { ConsentCheckbox } from "./consent-checkbox.js";
 import type { FieldProps } from "./fields/shared.js";
 import type { FormEmbedConfig, FormEmbedField } from "../types.js";
+import type { AddressVerificationRecordMap, AddressVerificationRecord } from "../address-verification.js";
 
 interface EmbedFormInnerProps {
   embedConfig: FormEmbedConfig;
   submitting: boolean;
   submitError: string;
-  onSubmit: (values: Record<string, any>, fields: FormEmbedField[]) => void;
+  onSubmit: (
+    values: Record<string, any>,
+    fields: FormEmbedField[],
+    addressPicks: ReadonlyMap<string, AddressPick>,
+    addressVerification?: AddressVerificationRecordMap,
+  ) => void;
+  /** Embed `prefill` answers; branching conditions can depend on them. */
+  prefill?: Record<string, string>;
+  /** Web proxy base for address search (`config.embedApiUrl`). */
+  addressSearchUrl?: string;
+
   formClass?: string;
   formId?: string;
   header?: ComponentChildren;
@@ -41,6 +53,8 @@ export function EmbedFormInner({
   submitting,
   submitError,
   onSubmit,
+  prefill,
+  addressSearchUrl,
   formClass,
   formId,
   header,
@@ -49,7 +63,16 @@ export function EmbedFormInner({
   const fields = embedConfig.screens.map((s) => s.config.field);
   const hasConsent = !!embedConfig.optInConsent;
   const consentRequired = embedConfig.optInConsentRequired === true;
-  const schema = buildFormSchema(fields, hasConsent && consentRequired);
+  const branching = !!embedConfig.navigation;
+  // Validation runs after the form exists; the ref lets the schema read its raw input.
+  const formRef = useRef<FormStore | null>(null);
+  const rawInput = () =>
+    formRef.current ? (getInput(formRef.current) as Record<string, unknown>) : {};
+  const schema = buildFormSchema(
+    fields,
+    hasConsent && consentRequired,
+    branching ? (name) => visibleFieldNames(embedConfig, rawInput(), prefill).has(name) : undefined,
+  );
 
   const form = useForm({
     schema,
@@ -60,9 +83,75 @@ export function EmbedFormInner({
   // incoming props and then sets its own `ref`, so a ref passed to it is
   // silently dropped. Every field (consent included) lives inside this wrapper.
   const fieldsRef = useRef<HTMLDivElement>(null);
+  // The suggestion picked per address field. Not form values: the answer is
+  // the text, and these are its sidecar, sent only while the text still
+  // matches the pick.
+  const addressPicks = useRef(new Map<string, AddressPick>());
+  function onAddressPick(name: string, pick: AddressPick | null) {
+    if (pick) addressPicks.current.set(name, pick);
+    else addressPicks.current.delete(name);
+  }
+  // Each address field's auto-selection, run before the form validates — a
+  // typed address that a suggestion stands for submits as that pick, like
+  // the widget's Continue gate.
+  const addressAutoSelects = useRef(new Map<string, () => boolean>());
+  const registerAutoSelect = useRef((name: string, autoSelect: (() => boolean) | null) => {
+    if (autoSelect) addressAutoSelects.current.set(name, autoSelect);
+    else addressAutoSelects.current.delete(name);
+  }).current;
+  // Each address field's USPS verification, awaited before the submit goes
+  // out, and the `_addressVerification` records they publish.
+  const addressVerifiers = useRef(new Map<string, () => Promise<boolean>>());
+  const registerVerify = useRef((name: string, verify: (() => Promise<boolean>) | null) => {
+    if (verify) addressVerifiers.current.set(name, verify);
+    else addressVerifiers.current.delete(name);
+  }).current;
+  const addressRecords = useRef(new Map<string, AddressVerificationRecord>());
+  const onAddressRecord = useRef((name: string, record: AddressVerificationRecord | null) => {
+    if (record) addressRecords.current.set(name, record);
+    else addressRecords.current.delete(name);
+  }).current;
+  const [verifying, setVerifying] = useState(false);
+  const verifyingRef = useRef(false);
+  const minimumAddressResolution = embedConfig.minimumAddressResolution;
+
+  /**
+   * The widget's Continue gate: verify every address field, one at a time
+   * (each can ask for a street number or unit), and send the submit only when
+   * all pass. Values are read again afterwards — verification may have added
+   * a street number or unit to an address.
+   */
+  async function submitVerified(output: Record<string, any>) {
+    if (verifyingRef.current) return;
+    verifyingRef.current = true;
+    setVerifying(true);
+    try {
+      for (const verify of addressVerifiers.current.values()) {
+        if (!(await verify())) return;
+      }
+    } finally {
+      verifyingRef.current = false;
+      setVerifying(false);
+    }
+    const values = { ...output };
+    for (const field of visibleFields) {
+      if (field.type !== "address") continue;
+      const current = getInput(form, { path: [field.name] as any });
+      if (typeof current === "string") values[field.name] = current;
+    }
+    // Only fields still on the form: a field removed in the builder after a
+    // held submit, or hidden by branching, must not send its old result.
+    const addressNames = new Set(visibleFields.filter((field) => field.type === "address").map((field) => field.name));
+    const records = Object.fromEntries([...addressRecords.current].filter(([name]) => addressNames.has(name)));
+    onSubmit(values, visibleFields, addressPicks.current, Object.keys(records).length > 0 ? records : undefined);
+  }
 
   // Reading these signals during render subscribes the component, so the
-  // message appears and clears as the visitor fixes the fields.
+  // message appears and clears as the visitor fixes the fields — and, on a
+  // branching form, fields appear and disappear as the answers change.
+  formRef.current = form;
+  const visible = visibleFieldNames(embedConfig, branching ? rawInput() : {}, prefill);
+  const visibleFields = fields.filter((f) => visible.has(f.name));
   const isInvalidAfterSubmit = form.isSubmitted.value && !form.isValid.value;
 
   /**
@@ -90,7 +179,7 @@ export function EmbedFormInner({
     void validate(form).then((result) => {
       if (result.success) return;
 
-      const names = [...fields.map((f) => f.name), ...(hasConsent ? ["_consent"] : [])];
+      const names = [...visibleFields.map((f) => f.name), ...(hasConsent ? ["_consent"] : [])];
       const firstInvalid = names.find((name) => getErrors(form, { path: [name] as any }));
       if (!firstInvalid) return;
 
@@ -105,10 +194,14 @@ export function EmbedFormInner({
   }
 
   return (
-    <Form of={form} id={formId} onSubmitCapture={revealFirstInvalidField} onSubmit={(output) => onSubmit(output as Record<string, any>, fields)} class={formClass ?? "flex flex-col gap-4 px-6 pt-5 pb-6 font-theme"}>
+    <Form of={form} id={formId} onSubmitCapture={() => {
+      // Capture phase: runs before formisch reads and validates the values.
+      for (const autoSelect of addressAutoSelects.current.values()) autoSelect();
+      revealFirstInvalidField();
+    }} onSubmit={(output) => void submitVerified(output as Record<string, any>)} class={formClass ?? "flex flex-col gap-4 px-6 pt-5 pb-6 font-theme"}>
       {header}
       <div ref={fieldsRef} class="flex flex-wrap gap-x-3 gap-y-4">
-        {fields.map((field, index) => (
+        {visibleFields.map((field, index) => (
           <Field of={form} path={[field.name] as any} key={field.name}>
             {(fieldStore) => (
               <FieldRenderer
@@ -116,9 +209,15 @@ export function EmbedFormInner({
                 input={fieldStore.input}
                 errors={fieldStore.errors}
                 props={fieldStore.props as FieldProps}
-                disabled={submitting}
+                disabled={submitting || verifying}
                 form={form}
-                isLast={index === fields.length - 1}
+                isLast={index === visibleFields.length - 1}
+                addressSearchUrl={addressSearchUrl}
+                onAddressPick={onAddressPick}
+                minimumAddressResolution={minimumAddressResolution}
+                registerVerify={registerVerify}
+                onAddressRecord={onAddressRecord}
+                registerAutoSelect={registerAutoSelect}
               />
             )}
           </Field>
@@ -133,7 +232,7 @@ export function EmbedFormInner({
                 input={fieldStore.input}
                 errors={fieldStore.errors}
                 props={fieldStore.props as FieldProps}
-                disabled={submitting}
+                disabled={submitting || verifying}
                 form={form}
               />
             )}

@@ -1,6 +1,6 @@
 {
   "name": "@formvue/embed-react",
-  "version": "0.4.3",
+  "version": "0.6.0",
   "description": "React components for embedding FormVue lead capture forms — Inline, Modal, Contact, Content widgets with Shadow DOM isolation.",
   "license": "MIT",
   "homepage": "https://formvue.com",
@@ -41,6 +41,7 @@
     "clean": "rimraf dist",
     "dev": "vite build -c vite.config.npm.ts --watch",
     "typecheck": "tsc -p tsconfig.build.json --noEmit",
+    "api:types": "openapi-typescript http://localhost:5001/docs-yaml -o src/shared/api/v1.d.ts --default-non-nullable=false",
     "test": "vitest run"
   },
   "peerDependencies": {
