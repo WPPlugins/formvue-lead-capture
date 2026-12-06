@@ -6,6 +6,13 @@ export const colorsSchema = v.object({
   logo: v.optional(v.string()),
   logoIcon: v.optional(v.string()),
   label: v.optional(v.string()),
+  /** Visualizer dialog only. */
+  background: v.optional(v.string()),
+  foreground: v.optional(v.string()),
+  accent: v.optional(v.string()),
+  muted: v.optional(v.string()),
+  mutedForeground: v.optional(v.string()),
+  border: v.optional(v.string()),
 });
 
 export const utmSchema = v.object({
@@ -104,4 +111,13 @@ export const contentOptionsSchema = v.object({
   ...baseOptionsSchema.entries,
   id: v.optional(v.string()),
   mobileRedirect: mobileRedirectSchema,
+});
+
+export const visualizerOptionsSchema = v.object({
+  ...baseOptionsSchema.entries,
+  ...buttonAppearanceSchema.entries,
+  id: v.optional(v.string()),
+  /** Font families the host page already loads. The dialog loads no fonts. */
+  fontFamily: v.optional(v.string()),
+  displayFontFamily: v.optional(v.string()),
 });

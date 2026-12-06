@@ -4,7 +4,7 @@ Tags: lead capture, contact form, video, phone, popup
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.4.1
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -129,6 +129,12 @@ No. The widget runtime is bundled inside the plugin and served from your own sit
 
 == Changelog ==
 
+= 2.5.0 =
+* An embed can require a question that the form hides or marks optional. The question shows in the embed with a red asterisk, and the visitor cannot submit while it is blank. The form itself does not change
+* A required number question no longer accepts a blank answer
+* Checkbox and pill checkbox questions can show a list of options
+* When an embed does not send a text, the success screen says "Thanks, we'll be in touch shortly." and does not show the text steps or the Resend link
+
 = 2.4.1 =
 * Questions that every branch of a form leads to now show right away, before the question that branches is answered
 * A failed submit no longer clears the form: after a network or server error the visitor is back on the form with every answer, the picked address and its USPS check intact, and can submit again
@@ -176,6 +182,9 @@ No. The widget runtime is bundled inside the plugin and served from your own sit
 * Global settings page
 
 == Upgrade Notice ==
+
+= 2.5.0 =
+Embeds can require questions that the form hides, such as a ZIP code. Required number questions no longer accept a blank answer.
 
 = 2.4.1 =
 Fixes for branching forms and failed submits: shared questions show right away, and a failed submit keeps the visitor's answers.

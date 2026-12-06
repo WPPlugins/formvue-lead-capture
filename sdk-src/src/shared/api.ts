@@ -2,6 +2,7 @@ import { createApiClient } from "./api/client.js";
 import type { FormLinkPayload, FormEmbedConfig } from "./types.js";
 import type { components } from "./api/v1.js";
 import type { FormLinkResponse } from "./schema-types.js";
+import type { CheckoutJourney } from "./customer-analytics.js";
 
 export class FormVueApiError extends Error {
   constructor(public status: number, message: string, public errorCode?: string) {
@@ -95,16 +96,24 @@ export function toCreateFormLinkBody(payload: FormLinkPayload): CreateFormLinkBo
     utm,
     metadata: payload.metadata,
     sendSMS: payload.sendSMS,
+    sendReminderSMS: payload.sendReminderSMS,
   };
 }
 
+/**
+ * Creates the form link (`/api/fl`). The platform has no `journey` field. The
+ * formvu-web edge removes the journey from the body and sends it to Revenue
+ * with the new form link ID.
+ */
 export async function submitPhoneNumber(
   embedApiUrl: string,
-  payload: FormLinkPayload
+  payload: FormLinkPayload,
+  journey?: CheckoutJourney
 ): Promise<FormLinkResponse> {
   const client = createApiClient(embedApiUrl);
+  const body = toCreateFormLinkBody(payload);
   const { data, error, response } = await client.POST("/api/v1/form-links", {
-    body: toCreateFormLinkBody(payload),
+    body: journey ? ({ ...body, journey } as CreateFormLinkBody) : body,
   });
 
   if (data) return data as unknown as FormLinkResponse;

@@ -1,11 +1,12 @@
 import type * as v from "valibot";
-import type { inlineOptionsSchema, modalOptionsSchema, contactOptionsSchema, contentOptionsSchema } from "./schema.js";
+import type { inlineOptionsSchema, modalOptionsSchema, contactOptionsSchema, contentOptionsSchema, visualizerOptionsSchema } from "./schema.js";
 import type { FormEmbedConfig, FormLinkPayload } from "./types.js";
 
 export type InlineOptionsInput = v.InferInput<typeof inlineOptionsSchema>;
 export type ModalOptionsInput = v.InferInput<typeof modalOptionsSchema>;
 export type ContactOptionsInput = v.InferInput<typeof contactOptionsSchema>;
 export type ContentOptionsInput = v.InferInput<typeof contentOptionsSchema>;
+export type VisualizerOptionsInput = v.InferInput<typeof visualizerOptionsSchema>;
 
 interface BaseCallbacks {
   /** @internal Platform identifier — set by adapters, not by users */
@@ -35,6 +36,11 @@ export interface FormVueModalOptions extends ModalOptionsInput, BaseCallbacks {}
 export interface FormVueContactOptions extends ContactOptionsInput, BaseCallbacks {}
 
 export interface FormVueContentOptions extends ContentOptionsInput, BaseCallbacks {}
+
+/** The checkout embed takes the contact embed's options (it never redirects on mobile). */
+export interface FormVueCheckoutOptions extends Omit<ContactOptionsInput, "mobileRedirect">, BaseCallbacks {}
+
+export interface FormVueVisualizerOptions extends VisualizerOptionsInput, BaseCallbacks {}
 
 export interface FormLinkResponse {
   id: string;

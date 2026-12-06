@@ -1,6 +1,6 @@
 {
   "name": "@formvue/embed-react",
-  "version": "0.6.1",
+  "version": "0.13.0",
   "description": "React components for embedding FormVue lead capture forms — Inline, Modal, Contact, Content widgets with Shadow DOM isolation.",
   "license": "MIT",
   "homepage": "https://formvue.com",
@@ -36,7 +36,7 @@
   "scripts": {
     "build": "pnpm run build:npm && pnpm run build:cdn && pnpm run build:types",
     "build:npm": "vite build -c vite.config.npm.ts",
-    "build:cdn": "BUILD_ENTRY=inline vite build -c vite.config.cdn.ts && BUILD_ENTRY=modal vite build -c vite.config.cdn.ts && BUILD_ENTRY=contact vite build -c vite.config.cdn.ts && BUILD_ENTRY=content vite build -c vite.config.cdn.ts",
+    "build:cdn": "BUILD_ENTRY=inline vite build -c vite.config.cdn.ts && BUILD_ENTRY=modal vite build -c vite.config.cdn.ts && BUILD_ENTRY=contact vite build -c vite.config.cdn.ts && BUILD_ENTRY=content vite build -c vite.config.cdn.ts && BUILD_ENTRY=checkout vite build -c vite.config.cdn.ts && BUILD_ENTRY=visualizer vite build -c vite.config.cdn.ts && node scripts/check-cdn-size.mjs",
     "build:types": "tsc -p tsconfig.build.json",
     "clean": "rimraf dist",
     "dev": "vite build -c vite.config.npm.ts --watch",
@@ -61,6 +61,7 @@
     "rimraf": "^6.0.1",
     "tailwindcss": "^4.3.0",
     "terser": "^5.39.0",
+    "uqr": "0.1.3",
     "valibot": "^1.4.0",
     "vite": "^6.0.0",
     "vitest": "^3.0.0"

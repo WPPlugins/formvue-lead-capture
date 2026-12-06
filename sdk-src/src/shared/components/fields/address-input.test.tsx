@@ -104,7 +104,8 @@ describe("AddressInput", () => {
     expect(input.getAttribute("aria-expanded")).toBe("false");
     const [values, , picks] = await submit();
     expect(values.address).toBe(label);
-    expect(picks.get("address")).toEqual({ value: label, components });
+    // The unit rides on the pick for the shop checkout, never in `components`.
+    expect(picks.get("address")).toEqual({ value: label, components, unit: "APT 5A" });
   });
 
   it("picks the highlighted suggestion with the keyboard", async () => {

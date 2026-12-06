@@ -1,6 +1,8 @@
 interface SuccessViewProps {
   name: string;
   onResend: () => void;
+  /** False when the embed does not text the visitor, so there is no SMS step. */
+  smsSent?: boolean;
 }
 
 function CheckBadge() {
@@ -30,8 +32,23 @@ function Separator() {
   return <div class="w-px h-3 bg-theme-border" />;
 }
 
-export function SuccessView({ name, onResend }: SuccessViewProps) {
+export function SuccessView({ name, onResend, smsSent = true }: SuccessViewProps) {
   const heading = name ? `Thanks, ${name}!` : "Thanks!";
+
+  if (!smsSent) {
+    return (
+      <div class="font-theme animate-[fv-viewIn_0.45s_cubic-bezier(0.2,0.7,0.2,1)_both]">
+        <div class="px-9 py-6 flex gap-4 items-center">
+          <CheckBadge />
+          <h2 class="m-0 min-w-0 [overflow-wrap:anywhere] text-[24px] font-semibold leading-8 text-theme-fg">
+            {heading}
+            <br />
+            We'll be in touch shortly.
+          </h2>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div class="font-theme animate-[fv-viewIn_0.45s_cubic-bezier(0.2,0.7,0.2,1)_both]">

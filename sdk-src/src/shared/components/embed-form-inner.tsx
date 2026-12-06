@@ -2,6 +2,7 @@ import type { ComponentChildren } from "preact";
 import { useRef, useState } from "preact/hooks";
 import { useForm, Form, Field, getErrors, getInput, validate, type FormStore } from "@formisch/preact";
 
+import { usesCheckboxOptions } from "../checkbox-options.js";
 import { buildFormSchema } from "../validation.js";
 import { visibleFieldNames } from "../branching.js";
 import { FieldRenderer, type AddressPick } from "./fields/index.js";
@@ -19,6 +20,8 @@ interface EmbedFormInnerProps {
     fields: FormEmbedField[],
     addressPicks: ReadonlyMap<string, AddressPick>,
     addressVerification?: AddressVerificationRecordMap,
+    /** The button that started this submit attempt (`SubmitEvent.submitter`); null when unknown. */
+    submitter?: HTMLElement | null,
   ) => void;
   /**
    * A submit attempt starts, before validation and address verification.
@@ -27,6 +30,8 @@ interface EmbedFormInnerProps {
    * prompt that holds this attempt.
    */
   onSubmitAttempt?: () => void;
+  /** Address verification started or finished (a submit is held meanwhile). */
+  onVerifyingChange?: (verifying: boolean) => void;
   /** Embed `prefill` answers; branching conditions can depend on them. */
   prefill?: Record<string, string>;
   /** Web proxy base for address search (`config.embedApiUrl`). */
@@ -41,7 +46,9 @@ interface EmbedFormInnerProps {
 function buildInitialValues(fields: FormEmbedField[], hasConsent: boolean): Record<string, any> {
   const initial: Record<string, any> = {};
   for (const field of fields) {
-    if (field.type === "checkbox") {
+    if (usesCheckboxOptions(field)) {
+      initial[field.name] = [];
+    } else if (field.type === "checkbox") {
       initial[field.name] = false;
     } else if (field.type === "number") {
       initial[field.name] = field.defaultValue ?? "";
@@ -61,6 +68,7 @@ export function EmbedFormInner({
   submitError,
   onSubmit,
   onSubmitAttempt,
+  onVerifyingChange,
   prefill,
   addressSearchUrl,
   formClass,
@@ -121,6 +129,10 @@ export function EmbedFormInner({
   }).current;
   const [verifying, setVerifying] = useState(false);
   const verifyingRef = useRef(false);
+  // The button of the submit attempt in flight, taken when it starts. An
+  // attempt made while another is being verified is dropped, so it never
+  // replaces the one that will go out.
+  const attemptSubmitter = useRef<HTMLElement | null>(null);
   const minimumAddressResolution = embedConfig.minimumAddressResolution;
 
   /**
@@ -131,8 +143,11 @@ export function EmbedFormInner({
    */
   async function submitVerified(output: Record<string, any>) {
     if (verifyingRef.current) return;
+    const submitter = attemptSubmitter.current;
+    attemptSubmitter.current = null;
     verifyingRef.current = true;
     setVerifying(true);
+    onVerifyingChange?.(true);
     try {
       for (const verify of addressVerifiers.current.values()) {
         if (!(await verify())) return;
@@ -140,6 +155,7 @@ export function EmbedFormInner({
     } finally {
       verifyingRef.current = false;
       setVerifying(false);
+      onVerifyingChange?.(false);
     }
     const values = { ...output };
     for (const field of visibleFields) {
@@ -151,7 +167,7 @@ export function EmbedFormInner({
     // held submit, or hidden by branching, must not send its old result.
     const addressNames = new Set(visibleFields.filter((field) => field.type === "address").map((field) => field.name));
     const records = Object.fromEntries([...addressRecords.current].filter(([name]) => addressNames.has(name)));
-    onSubmit(values, visibleFields, addressPicks.current, Object.keys(records).length > 0 ? records : undefined);
+    onSubmit(values, visibleFields, addressPicks.current, Object.keys(records).length > 0 ? records : undefined, submitter);
   }
 
   // Reading these signals during render subscribes the component, so the
@@ -202,8 +218,14 @@ export function EmbedFormInner({
   }
 
   return (
-    <Form of={form} id={formId} onSubmitCapture={() => {
+    <Form of={form} id={formId} onSubmitCapture={(event) => {
       // Capture phase: runs before formisch reads and validates the values.
+      // Each attempt names its own button; a rejected attempt leaves nothing behind.
+      if (!verifyingRef.current) {
+        attemptSubmitter.current = (event as SubmitEvent).submitter instanceof HTMLElement
+          ? ((event as SubmitEvent).submitter as HTMLElement)
+          : null;
+      }
       // Every attempt clears the previous one's error first, including one
       // that validation or address verification then holds.
       onSubmitAttempt?.();

@@ -6,18 +6,24 @@ import tailwindcss from "@tailwindcss/vite";
 // bundled, output is minified with terser, and `window.FormVueXxx` is set
 // on load so a `<script src="...">` integration works out of the box.
 
-const entryMap: Record<string, { entry: string; fileName: string }> = {
+const entryMap: Record<string, { entry: string; fileName: string; name?: string }> = {
   inline:  { entry: "src/inline/cdn.ts",  fileName: "formvue-inline.js" },
   modal:   { entry: "src/modal/cdn.ts",   fileName: "formvue-modal.js" },
   contact: { entry: "src/contact/cdn.ts", fileName: "formvue-contact.js" },
   content: { entry: "src/content/cdn.ts", fileName: "formvue-content.js" },
+  checkout: { entry: "src/checkout/cdn.ts", fileName: "formvue-checkout.js", name: "FormVueCheckout" },
+  // Own global name: this bundle must not touch `window.FormVue`.
+  visualizer: { entry: "src/visualizer/cdn.ts", fileName: "formvue-visualizer.js", name: "FormVueVisualizerModal" },
 };
 
 const buildEntry = process.env.BUILD_ENTRY || "inline";
-const { entry, fileName } = entryMap[buildEntry] ?? entryMap.inline;
+const { entry, fileName, name = "FormVue" } = entryMap[buildEntry] ?? entryMap.inline;
 
 export default defineConfig({
   plugins: [tailwindcss()],
+  // uqr has class fields. Lowered, their esbuild helpers land outside the IIFE
+  // as page globals. Keep class fields native in this bundle only.
+  ...(buildEntry === "visualizer" ? { esbuild: { supported: { "class-field": true } } } : {}),
   define: {
     __FORMVUE_API_URL__: JSON.stringify(
       process.env.FORMVUE_API_URL || "http://localhost:5001"
@@ -31,7 +37,7 @@ export default defineConfig({
     emptyOutDir: buildEntry === "inline",
     lib: {
       entry: path.resolve(__dirname, entry),
-      name: "FormVue",
+      name,
       formats: ["iife"],
       fileName: () => fileName,
     },

@@ -34,7 +34,7 @@ export function ModalForm({ config, containerRef }: ModalFormProps) {
   }
 
   if (form.view === "success") {
-    return <ModalSuccess onResend={form.handleResend} name={form.successName} />;
+    return <ModalSuccess onResend={form.handleResend} name={form.successName} smsSent={form.smsSent} />;
   }
 
   // The form stays mounted while it submits, hidden behind the submitting

@@ -1,4 +1,5 @@
 import * as v from "valibot";
+import { usesCheckboxOptions } from "./checkbox-options.js";
 
 import type { ValidationResult, FormEmbedField, FormEmbedFieldType } from "./types.js";
 
@@ -60,10 +61,19 @@ export function getFieldSchema(
     maxLength?: number;
     fieldName?: string;
     errorMessage?: string;
+    options?: FormEmbedField["options"];
+    multiSelect?: boolean;
   }
 ): v.GenericSchema {
   const { required = false, minLength, maxLength, fieldName, errorMessage } = options ?? {};
   const requiredMessage = getRequiredMessage(fieldName, errorMessage);
+
+  if (usesCheckboxOptions({ type: fieldType, options: options?.options })) {
+    const actions: v.PipeAction<string[], string[], v.BaseIssue<unknown>>[] = [];
+    if (required) actions.push(v.minLength(1, requiredMessage));
+    if (options?.multiSelect === false) actions.push(v.maxLength(1, "Select only one option"));
+    return actions.length ? v.pipe(v.array(v.string()), ...actions) : v.array(v.string());
+  }
 
   switch (fieldType) {
     case "email": {
@@ -90,6 +100,7 @@ export function getFieldSchema(
     case "number":
       return v.pipe(
         v.union([v.string(), v.number()]),
+        v.check((val) => !required || String(val).trim() !== "", requiredMessage),
         v.transform(Number),
         v.number(MESSAGES.number),
       );
@@ -158,6 +169,8 @@ export function buildFormSchema(
       maxLength: field.maxLength,
       fieldName: field.name,
       errorMessage: field.errorMessage,
+      options: field.options,
+      multiSelect: field.multiSelect,
     });
 
     if (!isVisible) {

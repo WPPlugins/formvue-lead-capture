@@ -47,7 +47,7 @@ export function ContentForm({ config, containerRef }: ContentFormProps) {
   }
 
   if (form.view === "success") {
-    return <ContentSuccess onResend={form.handleResend} name={form.successName} />;
+    return <ContentSuccess onResend={form.handleResend} name={form.successName} smsSent={form.smsSent} />;
   }
 
   const showHeader = form.embedConfig!.config?.showHeader !== false;

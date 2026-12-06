@@ -2,7 +2,7 @@ import type { EmbedContext, ResolvedAttribution } from "./types.js";
 
 const trackedImpressions = new WeakSet<HTMLElement>();
 
-function buildPayload(
+export function buildPayload(
   type: "impression" | "click",
   formId: string,
   embed: EmbedContext,

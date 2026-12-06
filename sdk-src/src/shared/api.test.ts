@@ -35,4 +35,9 @@ describe("toCreateFormLinkBody", () => {
     expect(toCreateFormLinkBody({ ...payload, sendSMS: false }).sendSMS).toBe(false);
     expect(toCreateFormLinkBody(payload).sendSMS).toBeUndefined();
   });
+
+  it("passes sendReminderSMS through only when set", () => {
+    expect(toCreateFormLinkBody({ ...payload, sendReminderSMS: false }).sendReminderSMS).toBe(false);
+    expect(toCreateFormLinkBody(payload).sendReminderSMS).toBeUndefined();
+  });
 });

@@ -237,10 +237,32 @@ function graphScreenId(screen: FormEmbedScreen): string {
   return screen.id.split(":")[0];
 }
 
+function requiredScreenIds(embedConfig: FormEmbedConfig): string[] {
+  const ids: unknown = embedConfig.config?.requiredScreenIds;
+  return Array.isArray(ids) ? ids : [];
+}
+
+function isEmbedRequired(embedConfig: FormEmbedConfig, screen: FormEmbedScreen): boolean {
+  return requiredScreenIds(embedConfig).includes(graphScreenId(screen));
+}
+
+/** The embed with each screen it requires marked required. */
+export function withRequiredScreens(embedConfig: FormEmbedConfig): FormEmbedConfig {
+  if (requiredScreenIds(embedConfig).length === 0) return embedConfig;
+  return {
+    ...embedConfig,
+    screens: embedConfig.screens.map((screen) =>
+      isEmbedRequired(embedConfig, screen)
+        ? { ...screen, config: { ...screen.config, field: { ...screen.config.field, required: true } } }
+        : screen,
+    ),
+  };
+}
+
 /**
  * Names of the fields to show for the current answers. Every field shows for a
- * linear form. The phone field always shows: the submission can't go out
- * without it, whatever the graph says.
+ * linear form. The phone field and the screens the embed requires always show:
+ * the submission can't go out without them, whatever the graph says.
  */
 export function visibleFieldNames(
   embedConfig: FormEmbedConfig,
@@ -254,7 +276,12 @@ export function visibleFieldNames(
   const reached = reachableScreenIds(navigation, toAnswers(values, fields, prefill));
   return new Set(
     screens
-      .filter((s) => s.config.field.type === "phone" || reached.has(graphScreenId(s)))
+      .filter(
+        (s) =>
+          s.config.field.type === "phone" ||
+          isEmbedRequired(embedConfig, s) ||
+          reached.has(graphScreenId(s)),
+      )
       .map((s) => s.config.field.name),
   );
 }

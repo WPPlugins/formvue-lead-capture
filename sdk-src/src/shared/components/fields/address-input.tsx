@@ -252,7 +252,11 @@ export function AddressInput({
     commit(value);
     picked.current = true;
     pickedSuggestion.current = suggestion;
-    onPick?.(field.name, { value, components: suggestion.components });
+    onPick?.(field.name, {
+      value,
+      components: suggestion.components,
+      ...(suggestion.secondary_line.trim() ? { unit: suggestion.secondary_line.trim() } : {}),
+    });
     resetVerification();
     // The picked text is its own query; settle on it so the list does not
     // search again for an address that is already chosen.
@@ -421,7 +425,7 @@ export function AddressInput({
     // The unit joins the answer either way — the visitor typed it.
     const value = withUnit(originalTextRef.current, unit);
     commit(value);
-    if (picked.current) onPick?.(field.name, { value, components: original });
+    if (picked.current) onPick?.(field.name, { value, components: original, unit });
     if (!result) {
       // An outage never holds a lead — the unit stays in the address as typed.
       verifiedTextRef.current = value.trim();

@@ -5,12 +5,16 @@ import { useRef, useEffect } from "react";
 import { FormVue as FormVueInlineSDK } from "../inline/index.js";
 import { FormVue as FormVueModalSDK } from "../modal/index.js";
 import { FormVue as FormVueContactSDK } from "../contact/index.js";
+import { FormVue as FormVueCheckoutSDK } from "../checkout/index.js";
 import { FormVue as FormVueContentSDK } from "../content/index.js";
+import { FormVue as FormVueVisualizerSDK } from "../visualizer/index.js";
 import type {
   FormVueInlineOptions,
   FormVueModalOptions,
   FormVueContactOptions,
+  FormVueCheckoutOptions,
   FormVueContentOptions,
+  FormVueVisualizerOptions,
 } from "../shared/schema-types.js";
 
 export interface FormVueInlineProps extends Omit<FormVueInlineOptions, "formId"> {
@@ -25,6 +29,12 @@ export interface FormVueModalProps extends Omit<FormVueModalOptions, "formId"> {
   style?: React.CSSProperties;
 }
 
+export interface FormVueCheckoutProps extends Omit<FormVueCheckoutOptions, "formId"> {
+  formId: string;
+  className?: string;
+  style?: React.CSSProperties;
+}
+
 export interface FormVueContactProps extends Omit<FormVueContactOptions, "formId"> {
   formId: string;
   className?: string;
@@ -33,6 +43,14 @@ export interface FormVueContactProps extends Omit<FormVueContactOptions, "formId
 
 export interface FormVueContentProps extends Omit<FormVueContentOptions, "formId"> {
   formId: string;
+  className?: string;
+  style?: React.CSSProperties;
+}
+
+export interface FormVueVisualizerProps extends Omit<FormVueVisualizerOptions, "formId" | "id"> {
+  formId: string;
+  /** Short id of the visualizer form embed. */
+  id: string;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -124,6 +142,25 @@ export function FormVueContact({ className, style, ...options }: FormVueContactP
   return <div ref={ref} className={className} style={style} />;
 }
 
+export function FormVueCheckout({ className, style, ...options }: FormVueCheckoutProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const stable = useStableCallbacks(options);
+  const deps = useOptionsDeps(options);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    FormVueCheckoutSDK.render(el, stable);
+
+    return () => {
+      FormVueCheckoutSDK.destroy(el);
+    };
+  }, [deps]);
+
+  return <div ref={ref} className={className} style={style} />;
+}
+
 export function FormVueContent({ className, style, ...options }: FormVueContentProps) {
   const ref = useRef<HTMLDivElement>(null);
   const stable = useStableCallbacks(options);
@@ -143,9 +180,31 @@ export function FormVueContent({ className, style, ...options }: FormVueContentP
   return <div ref={ref} className={className} style={style} />;
 }
 
+/** A trigger button that opens the kitchen visualizer in a modal dialog. */
+export function FormVueVisualizer({ className, style, ...options }: FormVueVisualizerProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const stable = useStableCallbacks(options);
+  const deps = useOptionsDeps(options);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    FormVueVisualizerSDK.bind(el, stable);
+
+    return () => {
+      FormVueVisualizerSDK.destroy(el);
+    };
+  }, [deps]);
+
+  return <div ref={ref} className={className} style={style} />;
+}
+
 export type {
   FormVueInlineOptions,
   FormVueModalOptions,
   FormVueContactOptions,
   FormVueContentOptions,
+  FormVueCheckoutOptions,
+  FormVueVisualizerOptions,
 } from "../shared/schema-types.js";

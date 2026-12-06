@@ -1,0 +1,1164 @@
+{
+  "version": 1,
+  "surfaces": [
+    "embed_checkout",
+    "form_widget",
+    "form_success",
+    "checkout",
+    "order_page"
+  ],
+  "utmKeys": [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_id",
+    "utm_term",
+    "utm_content"
+  ],
+  "utmMaxLength": 200,
+  "tokenPrefixes": [
+    "wc_order_",
+    "phc_"
+  ],
+  "events": [
+    {
+      "name": "$pageview",
+      "channel": "browser",
+      "personless": false,
+      "props": [
+        {
+          "name": "workspace",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "surface",
+          "type": "enum",
+          "optional": false,
+          "values": [
+            "embed_checkout",
+            "form_widget",
+            "form_success",
+            "checkout",
+            "order_page"
+          ]
+        },
+        {
+          "name": "rail",
+          "type": "enum",
+          "optional": true,
+          "values": [
+            "shop",
+            "revenue",
+            "none"
+          ]
+        },
+        {
+          "name": "offer_key",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "journey_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_source",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_medium",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_campaign",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_term",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_content",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "campaign_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "adset_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "ad_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_host",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_path",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "checkout_started",
+      "channel": "browser",
+      "personless": false,
+      "props": [
+        {
+          "name": "workspace",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "surface",
+          "type": "enum",
+          "optional": false,
+          "values": [
+            "embed_checkout",
+            "form_widget",
+            "form_success",
+            "checkout",
+            "order_page"
+          ]
+        },
+        {
+          "name": "rail",
+          "type": "enum",
+          "optional": true,
+          "values": [
+            "shop",
+            "revenue",
+            "none"
+          ]
+        },
+        {
+          "name": "offer_key",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "journey_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_source",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_medium",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_campaign",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_term",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_content",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "campaign_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "adset_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "ad_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_host",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_path",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "checkout_redirected",
+      "channel": "browser",
+      "personless": false,
+      "props": [
+        {
+          "name": "workspace",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "surface",
+          "type": "enum",
+          "optional": false,
+          "values": [
+            "embed_checkout",
+            "form_widget",
+            "form_success",
+            "checkout",
+            "order_page"
+          ]
+        },
+        {
+          "name": "rail",
+          "type": "enum",
+          "optional": true,
+          "values": [
+            "shop",
+            "revenue",
+            "none"
+          ]
+        },
+        {
+          "name": "offer_key",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "journey_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_source",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_medium",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_campaign",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_term",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_content",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "campaign_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "adset_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "ad_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_host",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_path",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "checkout_submitted",
+      "channel": "browser",
+      "personless": false,
+      "props": [
+        {
+          "name": "workspace",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "surface",
+          "type": "enum",
+          "optional": false,
+          "values": [
+            "embed_checkout",
+            "form_widget",
+            "form_success",
+            "checkout",
+            "order_page"
+          ]
+        },
+        {
+          "name": "rail",
+          "type": "enum",
+          "optional": true,
+          "values": [
+            "shop",
+            "revenue",
+            "none"
+          ]
+        },
+        {
+          "name": "offer_key",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "journey_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_source",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_medium",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_campaign",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_term",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_content",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "campaign_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "adset_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "ad_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_host",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_path",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "form_opened",
+      "channel": "browser",
+      "personless": false,
+      "props": [
+        {
+          "name": "workspace",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "surface",
+          "type": "enum",
+          "optional": false,
+          "values": [
+            "embed_checkout",
+            "form_widget",
+            "form_success",
+            "checkout",
+            "order_page"
+          ]
+        },
+        {
+          "name": "rail",
+          "type": "enum",
+          "optional": true,
+          "values": [
+            "shop",
+            "revenue",
+            "none"
+          ]
+        },
+        {
+          "name": "offer_key",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "journey_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_source",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_medium",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_campaign",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_term",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_content",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "campaign_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "adset_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "ad_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_host",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_path",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "form_submitted",
+      "channel": "browser",
+      "personless": false,
+      "props": [
+        {
+          "name": "workspace",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "surface",
+          "type": "enum",
+          "optional": false,
+          "values": [
+            "embed_checkout",
+            "form_widget",
+            "form_success",
+            "checkout",
+            "order_page"
+          ]
+        },
+        {
+          "name": "rail",
+          "type": "enum",
+          "optional": true,
+          "values": [
+            "shop",
+            "revenue",
+            "none"
+          ]
+        },
+        {
+          "name": "offer_key",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "journey_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_source",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_medium",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_campaign",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_term",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_content",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "campaign_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "adset_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "ad_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_host",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_path",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "form_success_viewed",
+      "channel": "browser",
+      "personless": false,
+      "props": [
+        {
+          "name": "workspace",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "surface",
+          "type": "enum",
+          "optional": false,
+          "values": [
+            "embed_checkout",
+            "form_widget",
+            "form_success",
+            "checkout",
+            "order_page"
+          ]
+        },
+        {
+          "name": "rail",
+          "type": "enum",
+          "optional": true,
+          "values": [
+            "shop",
+            "revenue",
+            "none"
+          ]
+        },
+        {
+          "name": "offer_key",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "journey_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_source",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_medium",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_campaign",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_term",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_content",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "campaign_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "adset_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "ad_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_host",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_path",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "order_created",
+      "channel": "server",
+      "personless": true,
+      "props": [
+        {
+          "name": "workspace",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "surface",
+          "type": "enum",
+          "optional": false,
+          "values": [
+            "embed_checkout",
+            "form_widget",
+            "form_success",
+            "checkout",
+            "order_page"
+          ]
+        },
+        {
+          "name": "rail",
+          "type": "enum",
+          "optional": true,
+          "values": [
+            "shop",
+            "revenue",
+            "none"
+          ]
+        },
+        {
+          "name": "offer_key",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "journey_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_source",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_medium",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_campaign",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_term",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_content",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "campaign_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "adset_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "ad_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_host",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_path",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "order_id",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "origin",
+          "type": "enum",
+          "optional": false,
+          "values": [
+            "offer",
+            "operator",
+            "customer"
+          ]
+        },
+        {
+          "name": "sample",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "replaces",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "order_paid",
+      "channel": "server",
+      "personless": true,
+      "props": [
+        {
+          "name": "workspace",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "surface",
+          "type": "enum",
+          "optional": false,
+          "values": [
+            "embed_checkout",
+            "form_widget",
+            "form_success",
+            "checkout",
+            "order_page"
+          ]
+        },
+        {
+          "name": "rail",
+          "type": "enum",
+          "optional": true,
+          "values": [
+            "shop",
+            "revenue",
+            "none"
+          ]
+        },
+        {
+          "name": "offer_key",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "journey_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_source",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_medium",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_campaign",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_term",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_content",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "campaign_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "adset_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "ad_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_host",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_path",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "order_id",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "origin",
+          "type": "enum",
+          "optional": false,
+          "values": [
+            "offer",
+            "operator",
+            "customer"
+          ]
+        },
+        {
+          "name": "sample",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "replaces",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "installment",
+          "type": "enum",
+          "optional": false,
+          "values": [
+            "deposit",
+            "full"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "order_balance_paid",
+      "channel": "server",
+      "personless": true,
+      "props": [
+        {
+          "name": "workspace",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "surface",
+          "type": "enum",
+          "optional": false,
+          "values": [
+            "embed_checkout",
+            "form_widget",
+            "form_success",
+            "checkout",
+            "order_page"
+          ]
+        },
+        {
+          "name": "rail",
+          "type": "enum",
+          "optional": true,
+          "values": [
+            "shop",
+            "revenue",
+            "none"
+          ]
+        },
+        {
+          "name": "offer_key",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "journey_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_source",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_medium",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_campaign",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_term",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "utm_content",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "campaign_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "adset_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "ad_id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_host",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "landing_path",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "order_id",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "origin",
+          "type": "enum",
+          "optional": false,
+          "values": [
+            "offer",
+            "operator",
+            "customer"
+          ]
+        },
+        {
+          "name": "sample",
+          "type": "boolean",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "replaces",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "installment",
+          "type": "enum",
+          "optional": false,
+          "values": [
+            "balance"
+          ]
+        }
+      ]
+    }
+  ],
+  "vectors": {
+    "pii": {
+      "yes": [
+        "a@b.com",
+        "+1 618 464 5652",
+        "(618) 464-5652"
+      ],
+      "no": [
+        "spring_sale",
+        "meta",
+        "120210000000000",
+        "120210000000001",
+        "120210000000002",
+        "2026-11-23"
+      ]
+    },
+    "tokenLikeSegment": {
+      "yes": [
+        "k3Jd9sLq2mZx8PwT4vYb",
+        "wc_order_AbC123xyz"
+      ],
+      "no": [
+        "checkout",
+        "$token"
+      ]
+    }
+  }
+}

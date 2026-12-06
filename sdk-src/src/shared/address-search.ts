@@ -68,6 +68,14 @@ export interface AddressPick {
   /** The text the pick put in the field; a later edit makes it stale. */
   value: string;
   components: AddressComponents | null;
+  /**
+   * The apartment / suite / unit ("APT 5A") the pick carries — the
+   * suggestion's `secondary_line` or the unit the visitor typed at the unit
+   * prompt. Kept OFF `components` on purpose: the `_addressComponents`
+   * sidecar goes to the platform, which has its own unit key. Only the shop
+   * checkout reads it.
+   */
+  unit?: string;
 }
 
 /**
@@ -88,6 +96,27 @@ export function pickedAddressComponents(
     const value = values[field.name];
     if (pick?.components && typeof value === "string" && value.trim() === pick.value.trim()) {
       return pick.components;
+    }
+  }
+  return null;
+}
+
+/**
+ * The picked address as the shop checkout needs it: the same field
+ * `pickedAddressComponents` chooses, plus its unit.
+ */
+export function pickedAddressForCheckout(
+  fields: ReadonlyArray<{ name: string; type: string }>,
+  values: Record<string, unknown>,
+  picks: ReadonlyMap<string, AddressPick>,
+): { components: AddressComponents; unit?: string } | null {
+  for (const field of fields) {
+    if (field.type !== "address") continue;
+    const pick = picks.get(field.name);
+    const value = values[field.name];
+    if (pick?.components && typeof value === "string" && value.trim() === pick.value.trim()) {
+      const unit = pick.unit?.trim();
+      return unit ? { components: pick.components, unit } : { components: pick.components };
     }
   }
   return null;

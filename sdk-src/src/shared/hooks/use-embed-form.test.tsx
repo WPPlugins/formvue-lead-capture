@@ -11,7 +11,7 @@ vi.hoisted(() => {
 
 import { resolveContactConfig } from "../config.js";
 import type { FormEmbedConfig, FormEmbedField, FormLinkPayload } from "../types.js";
-import { useEmbedForm } from "./use-embed-form.js";
+import { resolveSmsSent, useEmbedForm } from "./use-embed-form.js";
 
 const FIELDS: FormEmbedField[] = [
   { name: "first name", type: "text", label: "First name", width: "full", required: true },
@@ -31,7 +31,7 @@ const FORM_CONFIG: FormEmbedConfig = {
 
 function submit(
   prefill: Record<string, string>,
-  values: Record<string, string>,
+  values: Record<string, unknown>,
   submittedFields: FormEmbedField[] = FIELDS,
 ): FormLinkPayload {
   const onPreviewSubmit = vi.fn();
@@ -98,4 +98,35 @@ describe("useEmbedForm submission", () => {
     expect(payload.preData).not.toHaveProperty("city");
     expect(payload.preData?.source).toBe("Google");
   });
+});
+
+describe("resolveSmsSent", () => {
+  const off = { config: { sendSMS: false } } as unknown as FormEmbedConfig;
+  const on = { config: {} } as unknown as FormEmbedConfig;
+  const plain = { couponMode: false, shouldRedirect: false };
+
+  it("follows the embed's SMS setting", () => {
+    expect(resolveSmsSent(on, plain)).toBe(true);
+    expect(resolveSmsSent(null, plain)).toBe(true);
+    expect(resolveSmsSent(off, plain)).toBe(false);
+  });
+
+  it("is true in coupon mode, which texts the link on confirm", () => {
+    expect(resolveSmsSent(off, { couponMode: true, shouldRedirect: false })).toBe(true);
+  });
+
+  it("is false when the mobile redirect skipped the SMS", () => {
+    expect(resolveSmsSent(on, { couponMode: false, shouldRedirect: true })).toBe(false);
+    expect(resolveSmsSent(on, { couponMode: true, shouldRedirect: true })).toBe(false);
+  });
+});
+
+
+it("keeps selected checkbox options as arrays in preData", () => {
+  const services: FormEmbedField = {
+    name: "services", type: "checkbox", label: "Services", required: false, width: "full",
+    options: [{ label: "Plumbing", value: "plumbing" }],
+  };
+  const payload = submit({}, { phone: "5126216356", services: ["plumbing"] }, [...FIELDS, services]);
+  expect(payload.preData.services).toEqual(["plumbing"]);
 });

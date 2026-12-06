@@ -4,7 +4,7 @@ import { render } from "preact";
 import { describe, expect, it, vi } from "vitest";
 import * as v from "valibot";
 
-import { evaluateCondition, reachableScreenIds, visibleFieldNames } from "./branching.js";
+import { evaluateCondition, reachableScreenIds, visibleFieldNames, withRequiredScreens } from "./branching.js";
 import { buildFormSchema } from "./validation.js";
 import { EmbedFormInner } from "./components/embed-form-inner.js";
 import type { FormEmbedConfig, FormEmbedField, FormEmbedNavigation } from "./types.js";
@@ -261,6 +261,47 @@ describe("visibleFieldNames", () => {
     const unreachable = { ...embedConfig, navigation: { entryScreenId: "nowhere", edges: [] } };
     expect([...visibleFieldNames(unreachable, {})]).toEqual(["phone"]);
   });
+
+  it("always shows a screen the embed requires", () => {
+    const required = { ...embedConfig, config: { requiredScreenIds: ["measuring"] } };
+    expect([...visibleFieldNames(required, { install: "pro" })]).toEqual(["install", "measuring", "phone"]);
+  });
+});
+
+describe("withRequiredScreens", () => {
+  const zip = screen("zip", { name: "zip", required: false });
+
+  it("marks the screens the embed requires as required, preview splits included", () => {
+    const result = withRequiredScreens({
+      ...embedConfig,
+      screens: [{ ...zip, id: "zip:0" }, embedConfig.screens[2]],
+      config: { requiredScreenIds: ["zip"] },
+    });
+    expect(result.screens.map((s) => s.config.field.required)).toEqual([true, true]);
+  });
+
+  it("leaves an embed without required screens unchanged", () => {
+    const plain = { ...embedConfig, screens: [zip] };
+    expect(withRequiredScreens(plain)).toBe(plain);
+  });
+
+  it("ignores a required list that is not an array", () => {
+    const bad = { ...embedConfig, config: { requiredScreenIds: "measuring" as unknown as string[] } };
+    expect(withRequiredScreens(bad)).toBe(bad);
+    expect(visibleFieldNames(bad, { install: "pro" }).has("measuring")).toBe(false);
+  });
+
+  it("blocks the submit while a required screen is blank", () => {
+    const fields = withRequiredScreens({
+      ...embedConfig,
+      navigation: null,
+      screens: [zip],
+      config: { requiredScreenIds: ["zip"] },
+    }).screens.map((s) => s.config.field);
+    const schema = buildFormSchema(fields);
+    expect(v.safeParse(schema, { zip: "" }).success).toBe(false);
+    expect(v.safeParse(schema, { zip: "78701" }).success).toBe(true);
+  });
 });
 
 describe("buildFormSchema with branching", () => {
@@ -359,5 +400,28 @@ describe("EmbedFormInner with branching", () => {
 
     const fields = onSubmit.mock.calls[0][1] as FormEmbedField[];
     expect(fields.map((f) => f.name)).toEqual(["install", "phone"]);
+  });
+});
+
+describe("checkbox option routing", () => {
+  const contains = (value: string) => ({ all: [{ fact: "formData", path: "$.services", operator: "contains", value }] });
+  const graph: FormEmbedNavigation = {
+    entryScreenId: "services",
+    edges: [
+      { id: "heating", sourceScreenId: "services", targetScreenId: "heating", priority: 2, condition: contains("heating") },
+      { id: "plumbing", sourceScreenId: "services", targetScreenId: "plumbing", priority: 1, condition: contains("plumbing") },
+      { id: "fallback", sourceScreenId: "services", targetScreenId: "fallback", priority: 3 },
+    ],
+  };
+
+  it("matches selected options and uses priority for multiple matches", () => {
+    const reached = reachableScreenIds(graph, { services: ["heating", "plumbing"] });
+    expect(reached.has("plumbing")).toBe(true);
+    expect(reached.has("heating")).toBe(false);
+    expect(reached.has("fallback")).toBe(false);
+  });
+
+  it("uses the fallback when no option is selected", () => {
+    expect(reachableScreenIds(graph, { services: [] }).has("fallback")).toBe(true);
   });
 });

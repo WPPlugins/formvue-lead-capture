@@ -1,0 +1,490 @@
+/*
+ * The checkout embed's own styles (injected by the checkout renderer only).
+ * Kept out of the shared Tailwind build so the other bundles do not carry
+ * them. Colours are the workspace theme's `--fv-theme-*` tokens.
+ */
+.fvc {
+  --fvc-p: var(--fv-theme-primary, #007145);
+  --fvc-pf: var(--fv-theme-primary-foreground, #fff);
+  --fvc-fg: var(--fv-theme-foreground, #0f172a);
+  --fvc-mf: var(--fv-theme-muted-foreground, #64748b);
+  --fvc-mu: var(--fv-theme-muted, #f8f9fb);
+  --fvc-bd: var(--fv-theme-border, #e2e6ec);
+  --fvc-bg: var(--fv-theme-card, #fff);
+  --fvc-r: var(--fv-theme-radius, 8px);
+  --fvc-r2: calc(var(--fvc-r) * 1.5);
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--fvc-bg);
+  color: var(--fvc-fg);
+  border: 1px solid var(--fvc-bd);
+  border-radius: calc(var(--fvc-r) * 2);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  font-family: var(--fv-theme-font, system-ui, -apple-system, sans-serif);
+}
+.fvc button:focus-visible,
+.fvc a:focus-visible,
+.fvc input[type="checkbox"]:focus-visible,
+.fvc-card:has(input:focus-visible) {
+  outline: 2px solid var(--fvc-p);
+  outline-offset: 2px;
+}
+.fvc-head {
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid var(--fvc-bd);
+}
+.fvc-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 700;
+  outline: none;
+}
+.fvc-desc {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--fvc-mf);
+}
+.fvc-bar {
+  display: flex;
+  gap: 6px;
+  margin: 18px 0 8px;
+}
+.fvc-bar span {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--fvc-bd);
+}
+.fvc-bar .on {
+  background: var(--fvc-p);
+}
+.fvc-step,
+.fvc-sub,
+.fvc-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--fvc-mf);
+}
+.fvc-secure b {
+  font-weight: 600;
+  color: var(--fvc-fg);
+}
+.fvc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px;
+}
+.fvc-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 24px 18px;
+}
+.fvc-row {
+  display: flex;
+  gap: 12px;
+}
+.fvc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--fvc-bd);
+  border-radius: var(--fvc-r);
+  background: var(--fvc-bg);
+  color: var(--fvc-fg);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.fvc-btn:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+.fvc-primary {
+  flex: 1;
+  border-color: var(--fvc-p);
+  background: var(--fvc-p);
+  color: var(--fvc-pf);
+}
+.fvc-btn:disabled {
+  border-color: var(--fvc-bd);
+  background: var(--fvc-mu);
+  color: var(--fvc-mf);
+  cursor: not-allowed;
+}
+.fvc-sm {
+  min-height: 38px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.fvc-secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--fvc-mf);
+  text-decoration: none;
+}
+.fvc-err {
+  font-size: 13px;
+  text-align: center;
+  color: var(--fv-theme-destructive, #ef4444);
+}
+.fvc-err:empty {
+  display: none;
+}
+
+/* Contact step: the shared form fields, dressed like the rest of the card. */
+.fvc-body [data-fv-field] input:not([type="checkbox"]):not([type="radio"]) {
+  min-height: 46px;
+  font-size: 16px;
+}
+.fvc-body .fv-focus-ring:focus {
+  border-color: var(--fvc-p);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fvc-p) 15%, transparent);
+}
+.fvc-body [data-fv-field] > label {
+  font-size: 15px;
+}
+.fvc-body [data-fv-field] > label > span {
+  display: none;
+}
+.fvc-body [data-fv-field] > label + span {
+  order: 1;
+  font-size: 13px;
+}
+.fvc-body [data-fv-field] > .relative > input {
+  padding-left: 38px;
+}
+.fvc-body [data-fv-field] > .relative::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 13px;
+  top: 15px;
+  width: 16px;
+  height: 16px;
+  background: var(--fvc-mf);
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Style and Color steps: a three-column grid of radio tiles. */
+.fvc-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.fvc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.fvc-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  /* A host page may style every `button` in the card (one sets a 46px height
+     on phones): the tile's own content sets its height. */
+  height: auto;
+  min-height: 56px;
+  padding: 14px 8px;
+  border: 1px solid var(--fvc-bd);
+  border-radius: var(--fvc-r2);
+  background: var(--fvc-bg);
+  color: var(--fvc-fg);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.fvc-tile[aria-checked="true"] {
+  padding: 13px 7px;
+  border: 2px solid var(--fvc-p);
+  background: color-mix(in srgb, var(--fvc-p) 6%, var(--fvc-bg));
+  font-weight: 600;
+}
+.fvc-tick {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--fvc-p);
+  color: var(--fvc-pf);
+}
+/*
+ * A picture tile: the framed picture IS the tile, its name sits under it.
+ * A one-column grid, not flex: as a flex item the picture could shrink to the
+ * tile's 56px minimum height, which squashed it to a strip on some phones. A
+ * grid row takes the picture's own height.
+ */
+.fvc-tile-m,
+.fvc-tile-m[aria-checked="true"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: 8px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.fvc-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  /* A door front's proportions; the photo is cropped to fill it. */
+  aspect-ratio: 17 / 25;
+  /* A door front has square corners. The selection outline inherits this. */
+  border-radius: 0;
+  /* Seen only while the photo loads or when a tile has none. */
+  background: color-mix(in srgb, var(--fvc-fg) 7%, var(--fvc-bg));
+  /* No overflow clip: the photo fills the frame exactly, and a clip would let
+     the grid row shrink below the picture. */
+}
+/* The selection outline, drawn on the picture's edge. */
+.fvc-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.fvc-tile-m[aria-checked="true"] .fvc-frame::after {
+  box-shadow: inset 0 0 0 2px var(--fvc-p);
+}
+.fvc-tile-m .fvc-tick {
+  top: 8px;
+  right: 8px;
+}
+.fvc-img,
+.fvc-sw,
+.fvc-swatch {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.fvc-img img,
+.fvc-sw img,
+.fvc-swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fvc-sep {
+  padding-top: 20px;
+  border-top: 1px solid var(--fvc-bd);
+}
+
+/* Offer step */
+/* What the visitor orders when they had nothing to choose (a fixed sample). */
+.fvc-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.fvc-item-pic {
+  position: relative;
+  flex: none;
+  width: 72px;
+  aspect-ratio: 17 / 25;
+  background: color-mix(in srgb, var(--fvc-fg) 7%, var(--fvc-bg));
+}
+.fvc-item-pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fvc-item-b {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+/* The embed sets every size itself: the host page's font size never reaches it. */
+.fvc-item-b b {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.fvc-sub {
+  font-size: 14px;
+  font-weight: 400;
+}
+.fvc-item-note {
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.fvc-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fvc-q {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.fvc-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--fvc-bd);
+  border-radius: var(--fvc-r2);
+  background: var(--fvc-bg);
+  cursor: pointer;
+}
+.fvc-card.on {
+  padding: 15px;
+  border: 2px solid var(--fvc-p);
+  background: color-mix(in srgb, var(--fvc-p) 5%, var(--fvc-bg));
+}
+.fvc input[type="radio"],
+.fvc input[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--fvc-p);
+  cursor: pointer;
+}
+.fvc-card-b {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.fvc-card-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.fvc-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--fvc-p);
+  color: var(--fvc-pf);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.fvc-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--fvc-mf);
+}
+.fvc-price b {
+  font-size: 30px;
+  line-height: 1;
+  color: var(--fvc-fg);
+}
+.fvc-card-h .fvc-price b {
+  font-size: 16px;
+}
+.fvc-price s {
+  font-size: 15px;
+}
+.fvc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.fvc-list li {
+  display: flex;
+  gap: 10px;
+}
+.fvc-list svg {
+  flex: none;
+  margin-top: 1px;
+}
+.fvc-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.fvc-terms a {
+  color: var(--fvc-fg);
+}
+.fvc-hint {
+  text-align: center;
+}
+
+/* Status screens (link sent, placing, failure) */
+.fvc-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 48px 24px 24px;
+  text-align: center;
+}
+.fvc-status h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+.fvc-status p {
+  margin: 0;
+  max-width: 320px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fvc-mf);
+}
+.fvc-status .fvc-btn {
+  width: 100%;
+  max-width: 320px;
+}
+.fvc-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fvc-p) 12%, transparent);
+  color: var(--fvc-p);
+}
+.fvc-spin {
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--fvc-bd);
+  border-top-color: var(--fvc-p);
+  border-radius: 50%;
+  animation: fv-spin 1s linear infinite;
+}

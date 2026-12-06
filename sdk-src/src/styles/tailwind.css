@@ -10,6 +10,7 @@
   --color-theme-border: var(--fv-theme-border, #e2e6ec);
   --color-theme-input: var(--fv-theme-input, #ddd);
   --color-theme-destructive: var(--fv-theme-destructive, #ef4444);
+  --color-theme-warning: var(--fv-theme-warning, #b45309);
   --color-theme-accent: var(--fv-theme-accent, #0f172a);
   --color-theme-accent-fg: var(--fv-theme-accent-foreground, #fff);
   --color-theme-card: var(--fv-theme-card, #fff);
@@ -22,6 +23,8 @@
   --radius-theme: var(--fv-theme-radius, 8px);
 
   --font-theme: var(--fv-theme-font, system-ui, -apple-system, sans-serif);
+  --font-display: var(--fv-display-font, var(--fv-theme-font, system-ui, -apple-system, sans-serif));
+  --color-theme-brand: var(--fv-theme-brand, var(--fv-theme-primary, #007145));
 }
 
 @layer base {
@@ -85,6 +88,16 @@
 
 @keyframes fv-spin {
   to { transform: rotate(360deg); }
+}
+
+@keyframes fv-scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(300%); }
+}
+
+@keyframes fv-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
 }
 
 /* ---- SVG animation classes ---- */

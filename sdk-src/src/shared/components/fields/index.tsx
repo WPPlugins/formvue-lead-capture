@@ -67,6 +67,7 @@ export function FieldRenderer({
       return <Select {...common} />;
     case "radio":
       return <RadioGroup {...common} form={form} />;
+    case "pillCheckbox":
     case "checkbox":
       return <Checkbox {...common} form={form} />;
     case "address":

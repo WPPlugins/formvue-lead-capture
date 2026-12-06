@@ -34,7 +34,7 @@ export function ContactForm({ config, containerRef }: ContactFormProps) {
   }
 
   if (form.view === "success") {
-    return <ContactSuccess onResend={form.handleResend} name={form.successName} />;
+    return <ContactSuccess onResend={form.handleResend} name={form.successName} smsSent={form.smsSent} />;
   }
 
   const showHeader = form.embedConfig!.config?.showHeader !== false;

@@ -21,6 +21,7 @@ const THEME_COLOR_KEYS = [
   "card-foreground",
   "ring",
   "destructive",
+  "warning",
 ] as const;
 
 export function replaceLegalLinks(text: string): string {

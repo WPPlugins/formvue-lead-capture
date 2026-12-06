@@ -89,6 +89,12 @@ export interface TriggerConfig {
     logo: string;
     logoIcon: string;
     label: string;
+    background?: string;
+    foreground?: string;
+    accent?: string;
+    muted?: string;
+    mutedForeground?: string;
+    border?: string;
   };
 }
 
@@ -101,6 +107,15 @@ export interface ContactConfig extends BaseConfig {
   id: string;
   /** On mobile, redirect to the form instead of sending the SMS. Default true. */
   mobileRedirect: boolean;
+}
+
+export interface VisualizerConfig extends BaseConfig {
+  id: string;
+  trigger: TriggerConfig;
+  /** Accept a local http visualizer origin. Set by the `dev` option. */
+  allowLocalOrigin: boolean;
+  fontFamily?: string;
+  displayFontFamily?: string;
 }
 
 export interface ContentConfig extends BaseConfig {
@@ -128,6 +143,8 @@ export interface FormLinkPayload {
   metadata: Record<string, unknown>;
   /** When false, the backend creates the form-link without sending the SMS. */
   sendSMS?: boolean;
+  /** When false, the backend schedules no reminder SMS for the form-link. */
+  sendReminderSMS?: boolean;
 }
 
 export type FormEmbedFieldType =
@@ -139,6 +156,7 @@ export type FormEmbedFieldType =
   | "select"
   | "radio"
   | "checkbox"
+  | "pillCheckbox"
   | "address";
 
 export interface FieldOption {
@@ -161,6 +179,7 @@ export interface FormEmbedField {
   max?: number;
   defaultValue?: number;
   options?: FieldOption[];
+  multiSelect?: boolean;
 }
 
 export interface FormEmbedScreen {
@@ -204,6 +223,7 @@ export interface CustomThemeColors {
   "card-foreground"?: string;
   ring?: string;
   destructive?: string;
+  warning?: string;
 }
 
 export interface CustomTheme {
@@ -231,6 +251,15 @@ export interface FormEmbedTextConfig {
   showHeader?: boolean;
   showSubheader?: boolean;
   coupon?: CouponTextConfig;
+  /** False when the embed is set to not text the visitor. Absent = SMS on. */
+  sendSMS?: boolean;
+  /** Checkout embeds: the Revenue shop offer this embed sells (`sample_door`). */
+  offerKey?: string;
+  /**
+   * Screens this embed requires, even when the form hides them or marks them
+   * optional. Required here only; the form visit does not read it.
+   */
+  requiredScreenIds?: string[];
 }
 
 export interface FormEmbedConfig {
@@ -243,6 +272,8 @@ export interface FormEmbedConfig {
   id: string;
   name: string;
   formId: string;
+  /** The embed's type on the platform (`inline` … `checkout`); absent on an older platform. */
+  type?: string;
   customTheme?: CustomTheme;
   screens: FormEmbedScreen[];
   /** Fields whose screen the visitor's answers don't reach are hidden. */

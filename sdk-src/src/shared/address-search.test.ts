@@ -82,3 +82,20 @@ describe("pickedAddressComponents", () => {
     expect(pickedAddressComponents(fields, { address: pick.value }, new Map())).toBeNull();
   });
 });
+
+describe("pickedAddressForCheckout", () => {
+  const fields = [{ name: "address", type: "address" }];
+  const components = { primary_line: "70 Washington St", city: "Brooklyn", state: "NY", zip_code: "11201" };
+
+  it("returns the picked parts with the unit, and nothing for a typed-over address", async () => {
+    const { pickedAddressForCheckout } = await import("./address-search.js");
+    const picks = new Map([["address", { value: "70 Washington St APT 5A, Brooklyn", components, unit: "APT 5A" }]]);
+    expect(pickedAddressForCheckout(fields, { address: "70 Washington St APT 5A, Brooklyn" }, picks)).toEqual({
+      components,
+      unit: "APT 5A",
+    });
+    expect(pickedAddressForCheckout(fields, { address: "somewhere else" }, picks)).toBeNull();
+    const noUnit = new Map([["address", { value: "70 Washington St", components }]]);
+    expect(pickedAddressForCheckout(fields, { address: "70 Washington St" }, noUnit)).toEqual({ components });
+  });
+});

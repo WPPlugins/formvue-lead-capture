@@ -5,6 +5,7 @@ import { validatePhoneNumber } from "../validation.js";
 import { pickedAddressComponents, type AddressPick } from "../address-search.js";
 import type { AddressVerificationRecordMap } from "../address-verification.js";
 import { applyTheme } from "../theme.js";
+import { withRequiredScreens } from "../branching.js";
 import { isDesktop } from "../detect.js";
 import {
   captureCallRail,
@@ -13,6 +14,7 @@ import {
 } from "../callrail.js";
 import type { BaseConfig, FormEmbedConfig, FormEmbedField } from "../types.js";
 import type { FormLinkResponse } from "../schema-types.js";
+import type { CheckoutJourney } from "../customer-analytics.js";
 
 export type View = "loading" | "form" | "submitting" | "success" | "error" | "coupon" | "resending";
 
@@ -33,9 +35,59 @@ interface UseEmbedFormOptions {
    * would contain). Desktop is unaffected — it keeps the SMS flow.
    */
   redirectOnMobile?: boolean;
+  /**
+   * The journey for the form link request (the checkout embed). It must answer
+   * quickly and never reject. If it gives undefined, the request has no journey.
+   */
+  journey?: () => Promise<CheckoutJourney | undefined>;
 }
 
-export function useEmbedForm({ config, containerRef, onSuccessView, onResendView, mode, redirectOnMobile }: UseEmbedFormOptions) {
+/**
+ * Per-submit choices for a widget whose buttons decide how the link goes out
+ * (the checkout embed's "send me the link" / "buy now"). Omitted = the hook's
+ * own behaviour, unchanged.
+ */
+export interface SubmitOptions {
+  /** Merged into `preData` after the answers (e.g. the checkout marker). */
+  preData?: Record<string, unknown>;
+  /** This submit's mobile redirect, in place of the hook's `redirectOnMobile`. */
+  redirectOnMobile?: boolean;
+  /** This submit's SMS flag. A mobile redirect or coupon mode still sends none. */
+  sendSMS?: boolean;
+  /** When false, the platform schedules no reminder SMS for this link. */
+  sendReminderSMS?: boolean;
+}
+
+/** Mobile redirect never texts. Coupon mode texts on confirm, even with SMS off. */
+export function resolveSmsSent(
+  embedConfig: FormEmbedConfig | null,
+  mode: { couponMode: boolean; shouldRedirect: boolean },
+): boolean {
+  if (mode.shouldRedirect) return false;
+  if (mode.couponMode) return true;
+  return embedConfig?.config?.sendSMS !== false;
+}
+
+/** The form a link opens: `shareUrl` with the form-link id as `tid`; null if `shareUrl` is invalid. */
+export function formLinkUrl(shareUrl: string, linkId: string): string | null {
+  try {
+    const url = new URL(shareUrl);
+    url.searchParams.set("tid", linkId);
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+export function useEmbedForm({
+  config,
+  containerRef,
+  onSuccessView,
+  onResendView,
+  mode,
+  redirectOnMobile,
+  journey,
+}: UseEmbedFormOptions) {
   const couponMode = mode === "coupon";
   // Resolve device once — `isDesktop()` reads the DOM and shouldn't re-run per render.
   const [isMobile] = useState(() => !isDesktop());
@@ -46,13 +98,16 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
   const [submitting, setSubmitting] = useState(false);
   const [successName, setSuccessName] = useState("");
   const [formLinkId, setFormLinkId] = useState("");
+  // Whether the last submit with per-submit options texted the link; null =
+  // no such submit (`smsSent` then follows the embed's setting as before).
+  const [submitSmsSent, setSubmitSmsSent] = useState<boolean | null>(null);
   // Full form-link response, kept so the coupon-redirect path can fire `onSuccess`.
   const formLinkDataRef = useRef<FormLinkResponse | null>(null);
 
   function loadForm() {
     // Builder preview: use the injected config and skip the network fetch.
     if (config._formConfig) {
-      setEmbedConfig(config._formConfig);
+      setEmbedConfig(withRequiredScreens(config._formConfig));
       if (containerRef.current) {
         applyTheme(containerRef.current, config._formConfig.customTheme);
       }
@@ -69,7 +124,7 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
 
     fetchFormEmbed(config.embedApiUrl, config.id)
       .then((data) => {
-        setEmbedConfig(data);
+        setEmbedConfig(withRequiredScreens(data));
 
         if (containerRef.current) {
           applyTheme(containerRef.current, data.customTheme);
@@ -90,25 +145,51 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
    * SMS would have contained (`shareUrl` + the new form-link id as `tid`).
    */
   function redirectToForm(linkId: string) {
-    try {
-      const url = new URL(config.shareUrl);
-      url.searchParams.set("tid", linkId);
-      window.location.href = url.toString();
-    } catch {
-      // Fallback if shareUrl is somehow invalid — show success so the user isn't stuck.
-      setSubmitting(false);
-      onSuccessView?.();
-      setView("success");
+    const url = formLinkUrl(config.shareUrl, linkId);
+    if (url) {
+      window.location.href = url;
+      return;
     }
+    // Fallback if shareUrl is somehow invalid — show success so the user isn't stuck.
+    setSubmitting(false);
+    onSuccessView?.();
+    setView("success");
   }
 
+  /**
+   * The form's submit as `EmbedFormInner.onSubmit`. Takes exactly these four
+   * arguments: the form passes more (the submit button), which must never be
+   * read as per-submit options — those go through `submitWithOptions`.
+   */
   function handleFormSubmit(
     values: Record<string, any>,
     fields: FormEmbedField[],
     addressPicks: ReadonlyMap<string, AddressPick> = new Map(),
     addressVerification?: AddressVerificationRecordMap,
   ) {
+    submit(values, fields, addressPicks, addressVerification, {});
+  }
+
+  /** A submit with its own SMS / redirect / preData choices (the checkout embed's two buttons). */
+  function submitWithOptions(
+    options: SubmitOptions,
+    values: Record<string, any>,
+    fields: FormEmbedField[],
+    addressPicks: ReadonlyMap<string, AddressPick> = new Map(),
+    addressVerification?: AddressVerificationRecordMap,
+  ) {
+    submit(values, fields, addressPicks, addressVerification, options);
+  }
+
+  function submit(
+    values: Record<string, any>,
+    fields: FormEmbedField[],
+    addressPicks: ReadonlyMap<string, AddressPick>,
+    addressVerification: AddressVerificationRecordMap | undefined,
+    options: SubmitOptions,
+  ) {
     if (submitting || !embedConfig) return;
+    const redirect = (options.redirectOnMobile ?? !!redirectOnMobile) && isMobile;
 
     setSubmitError("");
 
@@ -161,6 +242,7 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
     if (addressComponents) preData._addressComponents = addressComponents;
     // The widget's per-field USPS verification record, same shape and key.
     if (addressVerification) preData._addressVerification = addressVerification;
+    if (options.preData) Object.assign(preData, options.preData);
 
     const nameField = fields.find((f) => /first.?name|name/i.test(f.name) && f.type === "text");
     const rawName = nameField ? String(trimmed[nameField.name] ?? "").split(/\s+/)[0] : "";
@@ -186,8 +268,21 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
         ...config.attribution.metadata,
         ...(callRailCapture ? { callrail: callRailCapture.metadata } : {}),
       },
-      ...(couponMode || shouldRedirect ? { sendSMS: false } : {}),
+      ...(couponMode || redirect
+        ? { sendSMS: false }
+        : options.sendSMS !== undefined
+          ? { sendSMS: options.sendSMS }
+          : {}),
+      ...(options.sendReminderSMS !== undefined ? { sendReminderSMS: options.sendReminderSMS } : {}),
     };
+
+    if (Object.keys(options).length > 0) {
+      // No SMS when this submit turned it off, the embed's setting forces it
+      // off (the platform honours the stored flag), or there is no phone.
+      setSubmitSmsSent(
+        payload.sendSMS !== false && embedConfig.config?.sendSMS !== false && !!phoneFormatted,
+      );
+    }
 
     config.onSubmit?.(phoneFormatted ?? "");
 
@@ -207,7 +302,8 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
     setSubmitting(true);
     setView("submitting");
 
-    submitPhoneNumber(config.embedApiUrl, payload)
+    (journey ? journey().catch(() => undefined) : Promise.resolve(undefined))
+      .then((visit) => submitPhoneNumber(config.embedApiUrl, payload, visit))
       .then(async (data) => {
         const linkId = typeof data?.id === "string" ? data.id : "";
         setFormLinkId(linkId);
@@ -219,7 +315,7 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
           if (callRailResult) void callRailResult;
           setSubmitting(false);
           setView("coupon");
-        } else if (shouldRedirect && linkId) {
+        } else if (redirect && linkId) {
           // Give CallRail only its short bounded capture window before navigation.
           config.onSuccess?.(data);
           if (callRailResult) await callRailResult;
@@ -309,8 +405,10 @@ export function useEmbedForm({ config, containerRef, onSuccessView, onResendView
     successName,
     formLinkId,
     willRedirect: shouldRedirect,
+    smsSent: submitSmsSent ?? resolveSmsSent(embedConfig, { couponMode, shouldRedirect }),
     loadForm,
     handleFormSubmit,
+    submitWithOptions,
     clearSubmitError: () => setSubmitError(""),
     handleResend,
     submitResend,
